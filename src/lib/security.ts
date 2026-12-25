@@ -1,13 +1,16 @@
 import "server-only";
-import { createHmac } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import { db, t, transaction, utcNow } from "@/db";
 import { SITE_URL } from "./site";
 
 export function appSecret() {
   const secret = process.env.APP_SECRET;
-  if (!secret || secret.length < 32) throw new Error("APP_SECRET must be set to at least 32 characters");
-  return secret;
+  if (secret && secret.length >= 32) return secret;
+  if (secret) throw new Error("APP_SECRET must be at least 32 characters, or left out");
+  // The database address holds a password only this server knows, so a key made from it is private too.
+  if (!process.env.DATABASE_URL) throw new Error("Set DATABASE_URL first");
+  return createHash("sha256").update(`sampurna-app-secret:${process.env.DATABASE_URL}`).digest("hex");
 }
 
 export function clientIp(headers: Headers) {
