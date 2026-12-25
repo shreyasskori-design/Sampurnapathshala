@@ -7,7 +7,7 @@ import { areas, levels, months } from "./site";
 
 /** Public reads are cached and cleared together whenever an admin saves something. */
 const cached = <A extends unknown[], R>(name: string, fn: (...args: A) => Promise<R>) =>
-  unstable_cache(fn, [databaseKey, name], { tags: ["content"], revalidate: 600 });
+  unstable_cache(fn, [databaseKey, process.env.BUILD_STAMP ?? "", name], { tags: ["content"], revalidate: 600 });
 
 export const listCountries = cached("countries", () =>
   db.select({

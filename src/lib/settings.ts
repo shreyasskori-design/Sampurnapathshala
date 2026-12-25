@@ -10,6 +10,6 @@ export const getSettings = unstable_cache(
     for (const row of rows) if (row.key in merged) Object.assign(merged[row.key], row.value);
     return merged as unknown as Settings;
   },
-  [databaseKey, "settings"],
+  [databaseKey, process.env.BUILD_STAMP ?? "", "settings"],
   { tags: ["content"], revalidate: 600 },
 );

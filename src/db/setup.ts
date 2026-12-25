@@ -42,7 +42,6 @@ export const seedDatabase = () => locked(async () => {
     }
     if (await empty(t.courses)) await tx.insert(t.courses).values(courses);
     if (await empty(t.articles)) await tx.insert(t.articles).values(articles);
-    await syncBlog(tx);
     if (await empty(t.services)) await tx.insert(t.services).values(services.map((s, i) => ({ ...s, sortOrder: (i + 1) * 10 })));
     if (await empty(t.legalPages)) await tx.insert(t.legalPages).values(legalPages.map((p, i) => ({ ...p, body: p.body.trim(), sortOrder: (i + 1) * 10 })));
     const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
@@ -53,4 +52,6 @@ export const seedDatabase = () => locked(async () => {
       await tx.insert(t.users).values({ email, name: "Owner", role: "owner", passwordHash: await hashPassword(password) });
     }
   });
+  // Separate, so that a mistake in a post cannot undo the content above.
+  await db.transaction((tx) => syncBlog(tx));
 });

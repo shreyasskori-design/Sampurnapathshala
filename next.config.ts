@@ -15,10 +15,12 @@ if (isTestCopy || process.env.HIDE_FROM_SEARCH === "true") securityHeaders.push(
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Part of the key for cached content, so a new deployment never shows the previous one's pages.
+  env: { BUILD_STAMP: String(Date.now()) },
   reactStrictMode: true,
   // Images uploaded in the admin panel are served by /media/[id].
   images: { formats: ["image/avif", "image/webp"], localPatterns: [{ pathname: "/**" }] },
-  outputFileTracingIncludes: { "/**": ["./drizzle/**", "./src/content/seed/**"] },
+  outputFileTracingIncludes: { "/**": ["./drizzle/**", "./src/content/seed/**", "./src/content/blog/**"] },
   experimental: { serverActions: { bodySizeLimit: "6mb" } },
   async headers() {
     return [
