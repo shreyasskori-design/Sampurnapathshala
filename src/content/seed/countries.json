@@ -114,7 +114,8 @@
     "url": "https://questions-statements.parliament.uk/written-questions/detail/2026-11-02/40093",
     "checkedOn": "2026-12-25"
    }
-  ]
+  ],
+  "imageUrl": "/images/united-kingdom.jpg"
  },
  {
   "slug": "united-states",
@@ -204,7 +205,8 @@
     "url": "https://www.admissions.illinois.edu/tuition/",
     "checkedOn": "2026-12-25"
    }
-  ]
+  ],
+  "imageUrl": "/images/united-states.jpg"
  },
  {
   "slug": "canada",
@@ -290,7 +292,8 @@
     "url": "https://www.educanada.ca/study-plan-etudes/system-education-systeme.aspx?lang=eng",
     "checkedOn": "2026-12-25"
    }
-  ]
+  ],
+  "imageUrl": "/images/canada.jpg"
  },
  {
   "slug": "australia",
@@ -390,7 +393,8 @@
     "url": "https://study.unimelb.edu.au/find/courses/graduate/master-of-information-technology/fees/",
     "checkedOn": "2026-12-25"
    }
-  ]
+  ],
+  "imageUrl": "/images/australia.jpg"
  },
  {
   "slug": "new-zealand",
@@ -472,7 +476,8 @@
     "url": "https://www.auckland.ac.nz/en/study/fees-and-money-matters/tuition-fees/international-student-fees/postgraduate-international-fees.html",
     "checkedOn": "2026-12-25"
    }
-  ]
+  ],
+  "imageUrl": "/images/new-zealand.jpg"
  },
  {
   "slug": "germany",
@@ -552,7 +557,8 @@
     "url": "https://www.tum.de/en/studies/fees/tuition",
     "checkedOn": "2026-12-25"
    }
-  ]
+  ],
+  "imageUrl": "/images/germany.jpg"
  },
  {
   "slug": "france",
@@ -646,7 +652,8 @@
     "url": "https://www.inde.campusfrance.org/finding-the-right-program-1",
     "checkedOn": "2026-12-25"
    }
-  ]
+  ],
+  "imageUrl": "/images/france.jpg"
  },
  {
   "slug": "ireland",
@@ -722,7 +729,8 @@
     "url": "https://hea.ie/policy/internationalisation/goi-ies/",
     "checkedOn": "2026-12-25"
    }
-  ]
+  ],
+  "imageUrl": "/images/ireland.jpg"
  },
  {
   "slug": "italy",
@@ -802,7 +810,8 @@
     "url": "https://www.unibo.it/en/study/life-at-university-and-in-the-city/living-in-the-city/living-costs-in-bologna",
     "checkedOn": "2026-12-25"
    }
-  ]
+  ],
+  "imageUrl": "/images/italy.jpg"
  },
  {
   "slug": "netherlands",
@@ -901,7 +910,8 @@
     "url": "https://www.studyinnl.org/finances/nl-scholarship",
     "checkedOn": "2026-12-25"
    }
-  ]
+  ],
+  "imageUrl": "/images/netherlands.jpg"
  },
  {
   "slug": "singapore",
@@ -968,6 +978,7 @@
     "url": "https://www.ntu.edu.sg/business/admissions/graduate-studies/msc-business-analytics/admissions",
     "checkedOn": "2026-12-25"
    }
-  ]
+  ],
+  "imageUrl": "/images/singapore.jpg"
  }
 ]

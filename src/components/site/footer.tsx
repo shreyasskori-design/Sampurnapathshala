@@ -41,6 +41,7 @@ export function Footer({ countries, company }: { countries: { slug: string; name
         <div className="mt-16 border-t border-[#2a4664] pt-7 text-[.95rem] text-[#c4d3e2]">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {legalPages.map((p) => <li key={p.slug}><Link href={`/legal/${p.slug}`} className="hover:underline">{p.title}</Link></li>)}
+            <li><Link href="/photo-credits" className="hover:underline">Photo credits</Link></li>
             <li><CookieSettings enabled={!!process.env.NEXT_PUBLIC_GA_ID} /></li>
             {social.map((k) => <li key={k}><a href={company[k]} target="_blank" rel="noopener noreferrer" className="capitalize hover:underline">{k}</a></li>)}
           </ul>

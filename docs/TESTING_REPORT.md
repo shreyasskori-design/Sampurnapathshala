@@ -22,15 +22,15 @@
 - **Email:** team alert and student reply arrive, injected markup is escaped, and leads survive a mail outage.
 - **Security:** requests from other sites, spam traps, SQL injection text, rate limits, headers, closed dashboard, blocked repeat sign-ins.
 - **Dashboard:** forced password change, lead status, assignment, notes, scheduling in Indian time, CSV export, erasure, adding, editing and deleting content, picture upload, roles.
-- **Pages:** every page and internal link, titles, structured data, sitemap, filters, no sideways scrolling at 320, 390, 820 and 1366 pixels, use without JavaScript, reduced motion, keyboard use, and automated WCAG 2.1 AA checks on 19 pages.
+- **Pages:** every page and internal link, titles, structured data, sitemap, filters, no sideways scrolling at 320, 390, 820 and 1366 pixels, use without JavaScript, reduced motion, keyboard use, and automated WCAG 2.1 AA checks on 20 pages.
 
 ## Speed (Lighthouse 12, local)
 
 | Page | Performance | Accessibility | Best practices | SEO | Largest paint | Layout shift |
 |---|---|---|---|---|---|---|
-| Home, phone | 85 to 92 over two runs | 100 | 100 | 100 | 2.9 to 3.6 s | 0 |
+| Home, phone | 85 to 92 over three runs | 100 | 100 | 100 | 2.9 to 3.6 s | 0 |
 | Universities, phone | 92 to 94 | 100 | 100 | 100 | 3.0 to 3.1 s | 0 |
-| Germany, phone | 90 | 100 | 100 | 100 | 3.1 s | 0 |
+| Germany, phone, with photograph | 92 | 100 | 100 | 100 | 2.9 s | 0 |
 | Consultation, phone | 92 | 100 | 100 | 100 | 2.6 s | 0 |
 | Home, desktop | 100 | 100 | 100 | 100 | 0.7 s | 0 |
 

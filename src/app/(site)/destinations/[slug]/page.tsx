@@ -1,3 +1,4 @@
+import { photos } from "@/content/photos";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -35,6 +36,7 @@ export default async function CountryPage({ params }: Props) {
   const name = withThe(country.name);
   const crumbs = [{ name: "Destinations", href: "/destinations" }, { name: country.name, href: `/destinations/${country.slug}` }];
   const place = places[country.slug];
+  const photo = photos.find((p) => p.src === country.imageUrl);
   const areaSlug = (label: string) => Object.entries(areas).find(([, v]) => v.toLowerCase() === label.toLowerCase())?.[0];
   const checked = country.checkedOn && <p className="mb-5 w-fit rounded-md bg-sky px-3 py-1.5 text-[.95rem]">Checked against official sources on {formatDate(country.checkedOn)}. <a href="#sources" className="font-semibold text-blue underline underline-offset-2">See them</a></p>;
   const sections: [string, string][] = [["why", "Why study here"], ["system", "Education system"], ["universities", "Universities"], ["courses", "Popular courses"], ["admission", "Admission"], ["english", "English language"], ["costs", "Fees and living costs"], ["scholarships", "Scholarships"], ["visa", "Student visa"], ["work", "Work after study"], ["timeline", "Timeline"], ["faqs", "Questions"], ["enquire", "Ask a counsellor"]];
@@ -42,14 +44,21 @@ export default async function CountryPage({ params }: Props) {
   return (
     <>
       <PageHero title={`Study in ${name}`} crumbs={crumbs} lead={country.summary}
-        aside={country.imageUrl
-          ? <div className="relative aspect-[4/3] overflow-hidden rounded-lg"><Image src={country.imageUrl} alt="" fill priority sizes="(min-width: 1024px) 40vw, 92vw" className="object-cover" />{country.imageCredit && <p className="absolute bottom-0 right-0 bg-navy/75 px-2 py-0.5 text-xs text-white">{country.imageCredit}</p>}</div>
-          : <CountryShape slug={country.slug} marker className="enter mx-auto w-full max-w-[25rem]" />}>
+        aside={<CountryShape slug={country.slug} marker className="enter mx-auto w-full max-w-[25rem]" />}>
         <div className="flex flex-wrap gap-3"><ConsultButton destination={country.name} /><a href="#visa" className="btn btn-line bg-white">Visa guidance</a></div>
         <dl className="mt-9 flex flex-wrap gap-x-10 gap-y-3">
           {([["Capital", country.capital], ["Currency", country.currency], ["From Bengaluru", place ? `${distanceFromHome(place).toLocaleString("en-IN")} km to ${place.city}` : ""]] as const).map(([k, v]) => v && <div key={k}><dt className="text-[.95rem] text-slate">{k}</dt><dd className="font-semibold">{v}</dd></div>)}
         </dl>
       </PageHero>
+      {country.imageUrl && (
+        <figure className="wrap mt-6">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-lg sm:aspect-[21/9]"><Image src={country.imageUrl} alt={photo?.alt ?? ""} fill sizes="(min-width: 1360px) 80rem, 92vw" className="object-cover" /></div>
+          {(photo || country.imageCredit) && <figcaption className="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 text-[.95rem] text-slate">
+            {photo && <span>{photo.caption}</span>}
+            {photo ? <Link href="/photo-credits" className="link">Photo: {photo.author}, {photo.licence}</Link> : <span>{country.imageCredit}</span>}
+          </figcaption>}
+        </figure>
+      )}
       <div className="wrap grid gap-16 py-16 lg:grid-cols-[13rem_minmax(0,1fr)] lg:py-24">
         <OnThisPage items={sections} />
         <div>

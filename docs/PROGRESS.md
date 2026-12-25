@@ -13,7 +13,7 @@ Updated 25 December 2026
 | Testing | Done in Chromium. Safari and Firefox pending |
 | Legal pages | Drafted. Lawyer's review pending |
 | Company content | Waiting. See [CONTENT_REQUIREMENTS.md](CONTENT_REQUIREMENTS.md) |
-| Photography | Not started. Licensed pictures pending |
+| Photography | Destination and student stock photographs added, with credits. Own photographs pending |
 | Deployment | Guide written. Needs hosting, database and email accounts |
 
 ## Decisions needed

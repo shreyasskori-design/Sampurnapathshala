@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Search } from "lucide-react";
@@ -8,7 +9,7 @@ import { Globe } from "@/components/home/globe";
 import { ArticleItem, ScholarshipItem, Story, UniversityRow } from "@/components/site/cards";
 import { ConsultButton } from "@/components/site/consult";
 import { JourneyPreview } from "@/components/site/journey";
-import { RisingText, Swoosh } from "@/components/ui/bits";
+import { RisingText } from "@/components/ui/bits";
 import { totalSteps } from "@/content/journey";
 import { listArticles, listCountries, listCourses, listEvents, listScholarships, listTestimonials, listUniversities, universityFacets } from "@/lib/queries";
 import { getSettings } from "@/lib/settings";
@@ -47,9 +48,9 @@ export default async function Home() {
       </section>
 
       <section className="section wrap">
-        <div className="grid items-end gap-8 lg:grid-cols-[1.6fr_1fr] lg:gap-20">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.6fr_1fr] lg:gap-20">
           <p className="reveal font-display text-[clamp(1.7rem,3.4vw,2.95rem)] leading-[1.22]">Studying abroad is hundreds of small decisions. We sit with you and your family in Bengaluru and work through them in the right order.</p>
-          <div className="reveal"><Swoosh className="mb-6 w-52" /><p className="text-slate">From the first conversation about marks and money to your first week on campus, one team keeps the whole picture in view.</p><Link href="/about" className="link mt-4 inline-block font-semibold text-blue">How we counsel students</Link></div>
+          <div className="reveal"><figure className="mb-7"><div className="relative aspect-[4/3] overflow-hidden rounded-lg"><Image src="/images/students.jpg" alt="Three students working together at a table with books and a laptop" fill sizes="(min-width: 1024px) 30rem, 92vw" className="object-cover" /></div><figcaption className="mt-2 text-[.95rem] text-slate">Stock picture. We will add our own students with their permission.</figcaption></figure><p className="text-slate">From the first conversation about marks and money to your first week on campus, one team keeps the whole picture in view.</p><Link href="/about" className="link mt-4 inline-block font-semibold text-blue">How we counsel students</Link></div>
         </div>
       </section>
 

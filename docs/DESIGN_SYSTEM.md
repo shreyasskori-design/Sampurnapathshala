@@ -26,6 +26,8 @@ Both are open-licence fonts served from this site.
 
 ## Pieces
 
+Photographs are listed with author, source and licence in `src/content/photos.ts`, which feeds the photo credits page. Add an entry there for every picture shipped with the site.
+
 Classes in `src/app/globals.css`: `h-hero`, `h-page`, `h-section`, `h-sub`, `lead`, `btn` with `btn-primary`, `btn-line`, `btn-sm`, plus `link`, `tag`, `wrap` and `section`. Shared components are in `src/components/ui` and `src/components/site`.
 
 ## Motion

@@ -182,7 +182,7 @@ try {
 
   /* ---------------------------------------------------------------- pages */
   const pages = async () => {
-    const fixed = ["/", "/about", "/destinations", "/universities", "/courses", "/journey", "/scholarships", "/blog", "/events", "/student-stories", "/contact", "/consultation", "/study-abroad-consultants-bangalore", ...["privacy-policy", "terms-and-conditions", "cookie-policy", "disclaimer", "refund-and-cancellation-policy", "data-protection-and-consent"].map((s) => `/legal/${s}`)];
+    const fixed = ["/", "/about", "/destinations", "/universities", "/courses", "/journey", "/scholarships", "/blog", "/events", "/student-stories", "/photo-credits", "/contact", "/consultation", "/study-abroad-consultants-bangalore", ...["privacy-policy", "terms-and-conditions", "cookie-policy", "disclaimer", "refund-and-cancellation-policy", "data-protection-and-consent"].map((s) => `/legal/${s}`)];
     const all = [...fixed, ...(await slugs("countries")).map((s) => `/destinations/${s}`), ...(await slugs("courses")).map((s) => `/courses/${s}`), ...(await slugs("articles")).map((s) => `/blog/${s}`), ...(await slugs("universities")).map((s) => `/universities/${s}`), "/events/sample-webinar"];
     const html = new Map<string, string>();
     await check("Pages", "Every public page answers 200", async () => { for (let i = 0; i < all.length; i += 8) await Promise.all(all.slice(i, i + 8).map(async (path) => { const r = await fetch(base + path); equal(r.status, 200, path); html.set(path, await r.text()); })); return `${all.length} pages`; });

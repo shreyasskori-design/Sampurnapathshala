@@ -35,7 +35,7 @@ Each appears in square brackets on the draft pages.
 
 - Verified partner universities, with agreement and date. The site says "None listed yet".
 - Social media links.
-- Photographs of the office, team and events, and licensed campus pictures. The site uses country outlines until then.
+- Photographs of the office, team and events, and campus pictures. Destination pages use credited stock photographs from Pexels until then.
 - Guides written by the counselling team.
 
 ## Research gaps and dates
