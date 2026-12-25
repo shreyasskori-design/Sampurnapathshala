@@ -17,7 +17,7 @@ export const defaultSettings = {
     secondPhone: "+91 74834 37954",
     whatsapp: "+91 86183 34698",
     email: "info@sampurnapathshala.com",
-    hours: "",
+    hours: "10 am to 7 pm",
     mapQuery: "140C, 8th Main, Canara Bank Layout, Vidyaranyapura Post, Bengaluru 560097",
     instagram: "",
     facebook: "",
