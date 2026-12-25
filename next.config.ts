@@ -9,8 +9,9 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=31536000" },
 ];
 
-// A test copy on a temporary address must stay out of search engines.
-if (process.env.NEXT_PUBLIC_SITE_URL && new URL(process.env.NEXT_PUBLIC_SITE_URL).hostname !== "sampurnapathshala.com") securityHeaders.push({ key: "X-Robots-Tag", value: "noindex, nofollow" });
+// A test copy on a temporary address must stay out of search engines, and so must the real site until launch.
+const isTestCopy = process.env.NEXT_PUBLIC_SITE_URL && new URL(process.env.NEXT_PUBLIC_SITE_URL).hostname !== "sampurnapathshala.com";
+if (isTestCopy || process.env.HIDE_FROM_SEARCH === "true") securityHeaders.push({ key: "X-Robots-Tag", value: "noindex, nofollow" });
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,

@@ -9,6 +9,7 @@ Enter these in the host's settings panel. Never commit real values. Names starti
 | `DATABASE_CA_CERT` | No | Certificate for a database elsewhere |
 | `DATABASE_SSL_STRICT` | No | `false` encrypts without checking the server's identity. Use only if the certificate cannot be entered |
 | `NEXT_PUBLIC_SITE_URL` | Yes | `https://sampurnapathshala.com` |
+| `HIDE_FROM_SEARCH` | No | `true` keeps the real address out of search engines until launch. Remove it and redeploy to launch |
 | `APP_SECRET` | No | At least 32 random characters. Left out, the site makes a private key from `DATABASE_URL` |
 | `AUTO_MIGRATE` | First start | `true` creates tables and fills empty ones when the server starts. Safe to leave on |
 | `ADMIN_EMAIL` | First start | Email of the first dashboard owner |
