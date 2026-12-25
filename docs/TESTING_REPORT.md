@@ -1,6 +1,6 @@
 # Testing report
 
-25 December 2026. Tested on a development machine with a production build, a local MariaDB 10.11 database, a test mail server and Chromium. **Nothing has been tested on Hostinger, with a real email provider, or on the real domain.**
+25 December 2026. Tested on a development machine with a production build, a local MariaDB 10.11 database, a test mail server and Chromium. The main paths were then repeated on the Hostinger test site. **Nothing has been tested with a real email provider or on the real domain.**
 
 ## Results
 
@@ -16,6 +16,24 @@
 | Clean install with an empty database | Built without a database, then created its tables, 41 universities and first owner account |
 | Backup and restore | A backup was restored into an empty database, and five content tables matched exactly |
 | `www` address | Redirects to the root address |
+
+## On the Hostinger test site
+
+| Check | Result |
+|---|---|
+| Build and start on Hostinger, Node.js 22 | Passed after switching the build to Webpack |
+| Database connection, tables and starting content | Passed |
+| 56 public pages and files | All loaded. A missing page returns 404 |
+| Hidden from search engines, HTTPS and security headers | Passed |
+| Contact enquiry, saved and shown in the dashboard | Passed |
+| First sign-in and forced password change | Passed |
+| All 20 dashboard pages | All loaded |
+| Enquiry status and note | Saved |
+| Banner added, shown on the home page, and deleted | Passed |
+| 3.2 MB picture uploaded and deleted | Passed |
+| Email | Queued, waiting for the Google app password |
+
+The consultation, newsletter and event forms were tested locally only.
 
 ## What the browser tests cover
 
@@ -45,6 +63,7 @@ The phone figures simulate a slow phone on slow 4G. Google's "good" mark for lar
 - The home page failed when no destination existed.
 - Low contrast during one animation, and sideways scrolling on the privacy page at 390 pixels.
 - Saved dashboard values did not refresh, and edits could be lost if made before the page was ready.
+- Messages gave up after six tries while the email password was missing. They now wait.
 - A security header would have forced HTTPS on every company subdomain. It now covers this site only.
 
 ## Needs attention
@@ -52,11 +71,11 @@ The phone figures simulate a slow phone on slow 4G. Google's "good" mark for lar
 - Safari and Firefox were not available here. Check iPhone Safari in particular.
 - Automated checks do not replace a person using a screen reader.
 - No load test was run.
-- Not yet run on Hostinger's own MySQL server.
+- The backup script has not been run on Hostinger.
 - Turnstile, Google Analytics, the embedded map and Google email need accounts or a live address, and are untested against the real services.
 - Fees, visa rules and scholarship dates were taken from official pages on 25 December 2026 and need a person's review.
 - The dashboard has no two-step sign-in. Use long, unique passwords.
 
 ## Waiting on others
 
-Approval to deploy, an email app password, and the items in [CONTENT_REQUIREMENTS.md](CONTENT_REQUIREMENTS.md).
+An email app password, and the items in [CONTENT_REQUIREMENTS.md](CONTENT_REQUIREMENTS.md).

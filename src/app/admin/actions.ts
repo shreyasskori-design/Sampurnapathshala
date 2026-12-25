@@ -55,6 +55,7 @@ export async function changePassword(_: FormState, form: FormData): Promise<Form
   await db.update(t.users).set({ passwordHash: await hashPassword(next), mustChangePassword: false }).where(eq(t.users.id, me.id));
   await endSessions(me.id, true);
   await audit(me.id, "Changed own password");
+  refresh(); // clears the temporary password notice
   return { ok: true, message: "Password changed. Other devices have been signed out." };
 }
 

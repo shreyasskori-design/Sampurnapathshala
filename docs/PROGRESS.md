@@ -9,14 +9,16 @@ Updated 25 December 2026
 | Public website, with 15 services and WhatsApp | Done |
 | Forms, email queue, newsletter | Done. Awaits a real email account |
 | Dashboard: leads, content, services, banners, page text, legal pages | Done |
-| MySQL database, migrations, backup and restore | Done on MariaDB. Not yet run on Hostinger |
+| MySQL database, migrations, backup and restore | Running on Hostinger. Backup script not yet scheduled there |
 | SEO, accessibility, security | Done on the development machine |
 | Testing | Done in Chromium. Safari and Firefox pending |
 | Legal pages | Drafted. Lawyer's review pending |
 | Company content | Waiting. See [CONTENT_REQUIREMENTS.md](CONTENT_REQUIREMENTS.md) |
 | Hostinger inspection | Done. The plan supports the site |
-| DNS inspection | Done. SPF missing, no DKIM key found, DMARC too strict. Changes await approval |
-| Deployment | Awaits approval to create the app and database |
+| DNS inspection | SPF added and DMARC relaxed on 25 December 2026, both live. DKIM awaits the key from Google Admin |
+| Test site on Hostinger | Live on a temporary address, hidden from search engines. Forms and dashboard tested |
+| Website email | Awaits a Google app password |
+| Own domain | Not connected. Needs the owner's approval of the test site |
 
 ## Decisions made
 
@@ -27,10 +29,10 @@ Updated 25 December 2026
 
 ## Decisions needed
 
-1. Approval of the DNS changes, and the DKIM key from Google Admin.
-2. Approval to create the Hostinger app and database, and to connect GitHub.
+1. Approval of the test site, then of connecting the domain.
+2. The DKIM key from Google Admin, and a Google app password.
 3. Which lawyer will review the legal pages, and the refund terms.
 
 ## Next phase
 
-Deploy to a temporary Hostinger address, test there, add company content, then connect the domain.
+Add company content, connect website email, then connect the domain.

@@ -41,7 +41,9 @@ export async function queueEmail(tx: Tx, m: Message, options: { dedupeKey?: stri
   } else await query;
 }
 
-export const mailProvider = () => (process.env.RESEND_API_KEY ? "resend" : process.env.SMTP_HOST ? "smtp" : null);
+/** Without a password for the SMTP user nothing is tried, so messages wait in the queue instead of using up their attempts. */
+export const mailProvider = () =>
+  process.env.RESEND_API_KEY ? "resend" : process.env.SMTP_HOST && (!process.env.SMTP_USER || process.env.SMTP_PASSWORD) ? "smtp" : null;
 
 async function deliver(m: typeof t.emailOutbox.$inferSelect) {
   const from = process.env.MAIL_FROM ?? "Sampurna Pathshala <info@sampurnapathshala.com>";
