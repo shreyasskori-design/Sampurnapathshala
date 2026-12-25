@@ -64,5 +64,8 @@
   "engines": {
     "node": ">=20.9"
   },
-  "type": "module"
+  "type": "module",
+  "overrides": {
+    "esbuild": "^0.28.1"
+  }
 }
