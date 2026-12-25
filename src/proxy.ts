@@ -28,4 +28,4 @@ export function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: [{ source: "/((?!_next/static|_next/image|brand/|images/|media/|favicon.ico).*)" }] };
+export const config = { matcher: [{ source: "/((?!_next/static|_next/image|brand/|images/|media/|shapes/|world-110m.json|favicon.ico).*)" }] };

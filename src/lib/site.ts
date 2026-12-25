@@ -113,10 +113,10 @@ export const enquiryStatuses = {
 export type EnquiryStatus = keyof typeof enquiryStatuses;
 
 export const consentText =
-  "I agree that SAMPURNA PATHSHALA PRIVATE LIMITED may use these details to answer my enquiry by phone, WhatsApp or email, as described in the Privacy Policy. I can withdraw this consent at any time.";
+  "I am 18 or older, or I am the student's parent or guardian. I agree that SAMPURNA PATHSHALA PRIVATE LIMITED may use these details to answer my enquiry by phone, WhatsApp or email, as described in the Privacy Policy. I can withdraw this consent at any time.";
 export const marketingText = "Also send me admission deadlines and scholarship news by email. Optional.";
 export const newsletterConsentText =
-  "I agree to receive study abroad updates by email from SAMPURNA PATHSHALA PRIVATE LIMITED. I can unsubscribe at any time.";
+  "I am 18 or older. I agree to receive study abroad updates by email from SAMPURNA PATHSHALA PRIVATE LIMITED. I can unsubscribe at any time.";
 
 export const areaName = (slug: string) => areas[slug as keyof typeof areas] ?? slug;
 export const levelName = (slug: string) => levels[slug as keyof typeof levels] ?? slug;
