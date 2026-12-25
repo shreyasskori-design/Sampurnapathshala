@@ -165,6 +165,7 @@ export async function saveRecord(_: FormState, form: FormData): Promise<FormStat
   const key = text(form, "resource");
   const resource = Object.hasOwn(resources, key) ? resources[key] : null;
   if (!resource) return { message: "Unknown content type." };
+  if (resource.locked && (!can(me.role, "site") || !form.get("id"))) return { message: "Only an owner or admin can change this page." };
   const { values, errors } = parseForm(resource.fields, form);
   Object.assign(errors, publishingRules(key, values));
   if (key === "universities" && !can(me.role, "site")) {
@@ -200,6 +201,7 @@ export async function deleteRecord(_: FormState, form: FormData): Promise<FormSt
   const me = await requireUser("content");
   const key = text(form, "resource");
   if (!Object.hasOwn(resources, key)) return { message: "Unknown content type." };
+  if (resources[key].locked) return { message: "This page cannot be deleted." };
   if (key === "events" && !can(me.role, "site")) return { message: "Deleting an event also deletes its registrations. Ask an owner or admin." };
   const table = resources[key].table as unknown as typeof t.courses;
   try {

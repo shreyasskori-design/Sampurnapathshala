@@ -6,7 +6,7 @@ import { parseForm, publishingRules, toIstInput } from "@/lib/admin/parse";
 import type { Field } from "@/lib/admin/resources";
 import { enquirySchema, newsletterSchema, normalisePhone } from "@/lib/forms";
 import { hashPassword, passwordProblem, verifyPassword } from "@/lib/password";
-import { formatFees } from "@/lib/site";
+import { formatFees, isLive } from "@/lib/site";
 
 describe("phone numbers", () => {
   it.each([["98765 43210", "+919876543210"], ["098765-43210", "+919876543210"], ["+91 86183 34698", "+918618334698"], ["919876543210", "+919876543210"], ["+44 7911 123456", "+447911123456"], ["0044 7911 123456", "+447911123456"]])("accepts %s", (a, b) => expect(normalisePhone(a)).toBe(b));
@@ -38,7 +38,10 @@ describe("admin forms", () => {
   it("treats times as Indian time", () => { const f: Field[] = [{ name: "at", label: "At", type: "datetime" }]; const { values } = parseForm(f, form({ at: "2027-03-06T11:00" })); expect((values.at as Date).toISOString()).toBe("2027-03-06T05:30:00.000Z"); expect(toIstInput(values.at as Date)).toBe("2027-03-06T11:00"); });
   it("blocks script links", () => expect(parseForm([{ name: "u", label: "U", type: "url" }], form({ u: "javascript:alert(1)" })).errors.u).toBeTruthy());
   it("needs evidence for a partner", () => { const e = publishingRules("universities", { relationship: "partner" }); expect(e.partnerVerifiedOn && e.partnerEvidence).toBeTruthy(); expect(publishingRules("universities", { relationship: "guidance" })).toEqual({}); });
-  it("needs permission for a real story", () => { expect(publishingRules("testimonials", { published: true, isDemo: false }).permissionOnFile).toBeTruthy(); expect(publishingRules("testimonials", { published: true, isDemo: true })).toEqual({}); });
+  it("needs permission for a real story", () => { expect(publishingRules("testimonials", { published: true }).permissionOnFile).toBeTruthy(); expect(publishingRules("testimonials", { published: true, permissionOnFile: true })).toEqual({}); });
+  it("keeps a legal page as a draft while points are open", () => { expect(publishingRules("legal", { reviewed: true, body: "Pay within [days to be confirmed]." }).reviewed).toContain("days to be confirmed"); expect(publishingRules("legal", { reviewed: true, body: "See [Services](/services)." })).toEqual({}); });
+  it("shows banners only between their dates", () => { const at = Date.parse("2027-01-10T00:00:00Z"); expect(isLive({ startsAt: null, endsAt: null }, at)).toBe(true); expect(isLive({ startsAt: "2027-01-11T00:00:00Z", endsAt: null }, at)).toBe(false); expect(isLive({ startsAt: null, endsAt: "2027-01-10T00:00:00Z" }, at)).toBe(false); });
+  it("accepts banner links to this site and https only", () => { const f: Field[] = [{ name: "linkUrl", label: "Link", type: "link" }]; const go = (v: string) => { const d = new FormData(); d.set("linkUrl", v); return parseForm(f, d).errors.linkUrl; }; expect(go("/scholarships")).toBeUndefined(); expect(go("https://example.org")).toBeUndefined(); for (const bad of ["javascript:alert(1)", "//evil.example", "/\\evil.example"]) expect(go(bad)).toBeTruthy(); });
 });
 
 describe("content facts", () => {

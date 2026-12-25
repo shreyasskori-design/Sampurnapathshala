@@ -10,10 +10,13 @@ const ConsultationForm = dynamic(() => import("../forms/consultation-form").then
 
 type Prefill = { destination?: string; course?: string; subject?: string };
 const Context = createContext<(prefill?: Prefill) => void>(() => {});
+const WhatsApp = createContext("");
+/** The company's WhatsApp number, or an empty string when chat is switched off. */
+export const useWhatsApp = () => useContext(WhatsApp);
 const SEEN = "sp_invited";
 
 /** Holds the one consultation dialog for the whole site and decides when it may open by itself. */
-export function ConsultProvider({ children, destinations, popup }: { children: ReactNode; destinations: string[]; popup: { delayed: boolean; delaySeconds: number; exitIntent: boolean } }) {
+export function ConsultProvider({ children, destinations, popup, whatsapp }: { children: ReactNode; whatsapp: string; destinations: string[]; popup: { delayed: boolean; delaySeconds: number; exitIntent: boolean } }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const pathname = usePathname();
   const [prefill, setPrefill] = useState<Prefill | null>(null);
@@ -51,7 +54,7 @@ export function ConsultProvider({ children, destinations, popup }: { children: R
 
   return (
     <Context.Provider value={open}>
-      {children}
+      <WhatsApp.Provider value={whatsapp}>{children}
       <dialog ref={dialog} aria-labelledby="consult-title" data-lenis-prevent className="consult-dialog" onClick={(e) => { if (e.target === dialog.current) close(); }}>
         <div className="grid min-h-full md:grid-cols-[17rem_1fr]">
           <div className="on-navy relative hidden flex-col justify-between overflow-hidden p-8 md:flex">
@@ -70,7 +73,7 @@ export function ConsultProvider({ children, destinations, popup }: { children: R
             {prefill && <ConsultationForm key={`${round}-${JSON.stringify(prefill)}`} destinations={destinations} {...prefill} onDone={() => { close(); setRound((r) => r + 1); }} />}
           </div>
         </div>
-      </dialog>
+      </dialog></WhatsApp.Provider>
     </Context.Provider>
   );
 }

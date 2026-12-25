@@ -61,7 +61,6 @@ export function Story({ s }: { s: Testimonial }) {
   const video = youtubeId(s.videoUrl);
   return (
     <figure className="flex h-full flex-col">
-      {s.isDemo && <p className="mb-4 w-fit rounded bg-gold/25 px-2 py-0.5 text-sm font-semibold">Sample, not a real student</p>}
       <blockquote className="font-display text-[1.45rem] leading-snug">{s.quote}</blockquote>
       {s.story && <p className="mt-4 whitespace-pre-line text-slate">{s.story}</p>}
       {video && <iframe title={`Video from ${s.name}`} src={`https://www.youtube-nocookie.com/embed/${video}`} loading="lazy" allowFullScreen className="mt-5 aspect-video w-full rounded-lg border-0" />}

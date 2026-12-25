@@ -210,7 +210,6 @@ export const events = mysqlTable("events", {
   // Emailed to registrants only, never shown on the public page.
   meetingUrl: text("meeting_url").notNull().default(sql`('')`),
   capacity: int(),
-  isDemo: boolean("is_demo").notNull().default(false),
   published: boolean().notNull().default(false),
   updatedAt: now("updated_at"),
 });
@@ -239,7 +238,6 @@ export const testimonials = mysqlTable("testimonials", {
   videoUrl: text("video_url").notNull().default(sql`('')`),
   // A real testimonial can only be published once permission is recorded.
   permissionOnFile: boolean("permission_on_file").notNull().default(false),
-  isDemo: boolean("is_demo").notNull().default(true),
   sortOrder: int("sort_order").notNull().default(100),
   published: boolean().notNull().default(false),
   updatedAt: now("updated_at"),

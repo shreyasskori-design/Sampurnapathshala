@@ -4,7 +4,7 @@ import { JsonLd, PageHero } from "@/components/ui/bits";
 import { totalSteps } from "@/content/journey";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta("/journey", "Our process: the study abroad journey in 20 steps", "See every step from first consultation to arrival on campus, and exactly who does what: our counsellors, you, or an outside provider.");
+export const metadata = pageMeta("/journey", "Our process: the study abroad journey in 20 steps", "See every step from first consultation to arrival on campus, and exactly who does what: our team, you, or one of our partners.");
 const crumbs = [{ name: "Our process", href: "/journey" }];
 
 export default function Journey() {

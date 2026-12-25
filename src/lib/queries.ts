@@ -100,7 +100,7 @@ export const readingMinutes = (words: number | null) => Math.max(1, Math.round((
 
 const publicEvent = {
   id: t.events.id, slug: t.events.slug, title: t.events.title, kind: t.events.kind, summary: t.events.summary, body: t.events.body, startsAt: t.events.startsAt, endsAt: t.events.endsAt,
-  mode: t.events.mode, location: t.events.location, capacity: t.events.capacity, isDemo: t.events.isDemo, updatedAt: t.events.updatedAt,
+  mode: t.events.mode, location: t.events.location, capacity: t.events.capacity, updatedAt: t.events.updatedAt,
 };
 export const listEvents = cache((past = false) =>
   db.select(publicEvent).from(t.events).where(and(eq(t.events.published, true), past ? lte(t.events.startsAt, new Date()) : gt(t.events.startsAt, new Date())))
@@ -112,10 +112,13 @@ export const getEvent = cache(async (slug: string) => {
   return { ...event, full: event.capacity != null && taken >= event.capacity };
 });
 
-/** Real testimonials appear only with recorded permission. Samples are used only while there are none. */
-export const listTestimonials = cached("testimonials", async () => {
-  const rows = await db.select().from(t.testimonials).where(and(eq(t.testimonials.published, true), or(eq(t.testimonials.isDemo, true), eq(t.testimonials.permissionOnFile, true)))).orderBy(asc(t.testimonials.sortOrder));
-  const real = rows.filter((r) => !r.isDemo);
-  return real.length ? real : rows;
-});
+/** A story appears only with the student's recorded permission. */
+export const listTestimonials = cached("testimonials", () =>
+  db.select().from(t.testimonials).where(and(eq(t.testimonials.published, true), eq(t.testimonials.permissionOnFile, true))).orderBy(asc(t.testimonials.sortOrder)));
 
+export const listServices = cached("services", () => db.select().from(t.services).where(eq(t.services.published, true)).orderBy(asc(t.services.sortOrder), asc(t.services.id)));
+/** Every published banner. The page compares the dates itself, so a cached copy still starts and ends on time. */
+export const listBanners = cached("banners", () => db.select().from(t.banners).where(eq(t.banners.published, true)).orderBy(asc(t.banners.sortOrder), desc(t.banners.id)));
+
+export const listLegalPages = cached("legal-pages", () => db.select({ slug: t.legalPages.slug, title: t.legalPages.title, reviewed: t.legalPages.reviewed }).from(t.legalPages).orderBy(asc(t.legalPages.sortOrder)));
+export const getLegalPage = cached("legal-page", async (slug: string) => (await db.select().from(t.legalPages).where(eq(t.legalPages.slug, slug)))[0] ?? null);

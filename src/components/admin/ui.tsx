@@ -42,7 +42,7 @@ function Rows({ field, value }: { field: Extract<Field, { type: "rows" }>; value
       <input type="hidden" name={field.name} value={JSON.stringify(rows.map((x) => x.r))} />
       {rows.map(({ key, r }, i) => (
         <div key={key} className="flex flex-wrap items-end gap-3 rounded-md bg-ivory p-3">
-          {field.columns.map((c) => <label key={c.key} className="min-w-44 flex-1 text-sm">{c.label}{c.key === "a" ? <textarea rows={3} className="field mt-1" value={r[c.key] ?? ""} onChange={(e) => set(key, c.key, e.target.value)} /> : <input type={c.type ?? "text"} className="field mt-1" value={r[c.key] ?? ""} onChange={(e) => set(key, c.key, e.target.value)} />}</label>)}
+          {field.columns.map((c) => <label key={c.key} className="min-w-44 flex-1 text-sm">{c.label}{c.long ? <textarea rows={3} className="field mt-1" value={r[c.key] ?? ""} onChange={(e) => set(key, c.key, e.target.value)} /> : <input type={c.type ?? "text"} className="field mt-1" value={r[c.key] ?? ""} onChange={(e) => set(key, c.key, e.target.value)} />}</label>)}
           <button type="button" className="btn btn-sm text-danger" onClick={() => setRows(rows.filter((x) => x.key !== key))}>Remove<span className="sr-only"> row {i + 1}</span></button>
         </div>
       ))}

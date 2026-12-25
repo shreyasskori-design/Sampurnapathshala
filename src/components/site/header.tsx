@@ -7,10 +7,10 @@ import { useEffect, useRef, useState } from "react";
 import { ConsultButton } from "./consult";
 
 const links = [
-  ["Universities", "/universities"], ["Courses", "/courses"], ["Our process", "/journey"],
+  ["Universities", "/universities"], ["Courses", "/courses"], ["Services", "/services"],
   ["Scholarships", "/scholarships"], ["Guides", "/blog"], ["About", "/about"],
 ] as const;
-const more = [["Events", "/events"], ["Student stories", "/student-stories"], ["Contact", "/contact"]] as const;
+const more = [["Our process", "/journey"], ["Events", "/events"], ["Contact", "/contact"]] as const;
 
 export function Header({ countries }: { countries: { slug: string; name: string; capital: string }[] }) {
   const pathname = usePathname();

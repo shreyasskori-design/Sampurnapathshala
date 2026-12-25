@@ -8,7 +8,7 @@ export default async function Panel({ children }: { children: React.ReactNode })
   const me = await requireUser(undefined, true);
   const groups: [string, Permission, [string, string][]][] = [
     ["Students", "leads", [["Enquiries", "/admin/enquiries"], ["Consultations", "/admin/calendar"], ["Subscribers", "/admin/subscribers"]]],
-    ["Content", "content", [...Object.entries(resources).map(([k, r]) => [r.title, `/admin/content/${k}`] as [string, string]), ["Media", "/admin/media"]]],
+    ["Content", "content", [...Object.entries(resources).filter(([, r]) => !r.locked || can(me.role, "site")).map(([k, r]) => [r.title, `/admin/content/${k}`] as [string, string]), ["Media", "/admin/media"]]],
     ["Website", "site", [["Settings", "/admin/settings"], ["Email and logs", "/admin/system"]]],
     ["Access", "users", [["Team", "/admin/team"]]],
   ];

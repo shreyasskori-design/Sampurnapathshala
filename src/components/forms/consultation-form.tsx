@@ -9,6 +9,7 @@ import { contactStep, studyFields } from "@/lib/forms";
 import { areas, marketingText } from "@/lib/site";
 import { Area, Consent, Guards, Input, Problem, Select } from "./fields";
 import { budgets, degrees, englishTests, experience, intakes, qualifications } from "./options";
+import { WhatsAppFollowUp } from "./whatsapp-follow-up";
 import { campaign, useSubmit } from "./use-submit";
 
 const schema = contactStep.extend(studyFields);
@@ -72,7 +73,7 @@ export function ConsultationForm({ destinations, destination = "", course = "", 
       <h2 ref={heading} tabIndex={-1} className="h-sub mt-5 outline-none">Your request is with our counsellors</h2>
       <p className="mt-3 text-slate">We will contact you on the number you gave us. Your reference is <strong className="text-navy">{reference}</strong>.</p>
       <p className="mt-3 text-slate">Before we speak, keep your marksheets, any test score and a rough budget to hand.</p>
-      {onDone && <button type="button" onClick={onDone} className="btn btn-primary mt-6">Close</button>}
+      <div className="mt-1 flex flex-wrap items-end gap-3"><WhatsAppFollowUp reference={reference} />{onDone && <button type="button" onClick={onDone} className="btn btn-primary">Close</button>}</div>
     </div>
   );
 

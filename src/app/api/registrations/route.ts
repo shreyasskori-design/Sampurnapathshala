@@ -10,7 +10,7 @@ export const POST = publicForm("registration", registrationSchema, { max: 8, sec
   const outcome = await transaction(async (tx) => {
     // Locking the event keeps two people from taking the last seat.
     const [event] = await tx.select().from(t.events)
-      .where(and(eq(t.events.id, eventId), eq(t.events.published, true), eq(t.events.isDemo, false), gt(t.events.startsAt, new Date()))).for("update");
+      .where(and(eq(t.events.id, eventId), eq(t.events.published, true), gt(t.events.startsAt, new Date()))).for("update");
     if (!event) return { ok: false as const, message: "Registration for this event is closed." };
     const [already] = await tx.select({ id: t.eventRegistrations.id }).from(t.eventRegistrations)
       .where(and(eq(t.eventRegistrations.eventId, eventId), eq(t.eventRegistrations.email, email)));

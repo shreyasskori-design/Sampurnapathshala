@@ -14,14 +14,11 @@ export const defaultSettings = {
     postcode: "560097",
     region: "Karnataka",
     phone: "+91 86183 34698",
-    // Printed on the promotional poster. Shown publicly only after confirmation in Admin > Settings.
     secondPhone: "+91 74834 37954",
-    secondPhoneConfirmed: false,
-    whatsapp: "+91 80504 22849",
-    whatsappConfirmed: false,
+    whatsapp: "+91 86183 34698",
     email: "info@sampurnapathshala.com",
     hours: "",
-    mapQuery: "Canara Bank Layout, Vidyaranyapura Post, Bengaluru 560097",
+    mapQuery: "140C, 8th Main, Canara Bank Layout, Vidyaranyapura Post, Bengaluru 560097",
     instagram: "",
     facebook: "",
     linkedin: "",
@@ -31,12 +28,48 @@ export const defaultSettings = {
     headline: "Your Global Education Journey Starts Here.",
     subline:
       "From choosing the right university to stepping onto your international campus, Sampurna Pathshala guides you at every step.",
-    announcement: "",
-    announcementLink: "",
+    statement: "Studying abroad is hundreds of small decisions. We sit with you and your family in Bengaluru and work through them in the right order.",
+    statementNote: "From the first conversation about marks and money to your first week on campus, one team keeps the whole picture in view.",
+    servicesHeading: "One team, from first question to first week abroad",
+    servicesText: "Studying abroad usually means dealing with a counsellor, a bank, a visa desk, a travel agent and a landlord separately. We manage these services through our own operations, teams and established partnerships, so you deal with one office.",
+    reasons: [
+      { title: "An honest reading first", text: "We tell you how your marks, gaps and budget are likely to be read, even when the answer is not the one you hoped for." },
+      { title: "One office for everything", text: "Applications, loans, visa papers, a room and a flight affect each other. The same team keeps all of them on one timeline." },
+      { title: "Sources you can open", text: "Visa and work rules on this site link to the official page and show the date we checked it." },
+      { title: "Your words, your documents", text: "We give feedback on your statement. We never write a false one, and we never submit a paper that is not genuine." },
+    ],
+    closingHeading: "Your first conversation costs nothing",
+    closingText: "Tell us where you are today. We will tell you what is realistic, and what to do next.",
+  },
+  about: {
+    title: "Complete guidance, in the full sense of the word",
+    intro: "Sampurna means complete, and pathshala means a place of learning. SAMPURNA PATHSHALA PRIVATE LIMITED is an overseas education consultancy in Bengaluru for Indian students who want to study abroad.",
+    vision: "Every capable student in India should be able to weigh a global education on clear facts, whatever school or city they come from.",
+    mission: "To guide students and their families through choosing, applying for, funding and beginning an education abroad, with honest advice and practical help at each step.",
+    philosophy: "The best university for you is the one where your mind, your budget and your life all fit. A ranking knows nothing about two of those.",
+    approach: [
+      { title: "Listen", text: "The first conversation is about the student, not about a country or a commission." },
+      { title: "Check", text: "We compare your profile with published entry rules and tell you where the gaps are." },
+      { title: "Compare", text: "Two or three routes, side by side, with full costs and the risks of each." },
+      { title: "Prepare", text: "Deadlines, documents, funding, visa and travel, with one checklist that you and your parents can both follow." },
+    ],
+    values: [
+      { title: "Honesty", text: "We say what is unlikely as clearly as we say what is possible." },
+      { title: "Care", text: "This is a family decision. We make time for everyone in it." },
+      { title: "Accuracy", text: "We go to the official source and write down the date." },
+      { title: "Your choice", text: "You decide on the university, the loan and the flight. We explain each choice, then handle the work." },
+    ],
+    commitments: [
+      "Tell you which services our own team provides and which we provide with a partner",
+      "Tell you about any fee in writing before you agree to it",
+      "Never promise admission, a scholarship, a visa or a job",
+      "Never submit a false or altered document",
+      "Keep your personal information private, and delete it when you ask, as the law allows",
+    ],
   },
   founder: { name: "", title: "", photoUrl: "", biography: "", background: "", message: "", published: false },
   popup: { delayed: true, delaySeconds: 60, exitIntent: true },
-  legal: { reviewed: false, grievanceContact: "", effectiveDate: "" },
+  legal: { grievanceContact: "", effectiveDate: "" },
 };
 export type Settings = typeof defaultSettings;
 export type SettingsKey = keyof Settings;
@@ -120,6 +153,21 @@ export const newsletterConsentText =
 
 export const areaName = (slug: string) => areas[slug as keyof typeof areas] ?? slug;
 export const levelName = (slug: string) => levels[slug as keyof typeof levels] ?? slug;
+export const serviceStages = {
+  plan: { name: "Plan", line: "Decide what to study, where, and at which universities." },
+  apply: { name: "Apply", line: "Send complete applications and answer every offer on time." },
+  fund: { name: "Fund", line: "Scholarships and loans, worked out before the deposit is due." },
+  visa: { name: "Visa", line: "A complete, truthful file and a calm interview." },
+  travel: { name: "Travel and arrive", line: "A room, a flight, and someone to call when you land." },
+} as const;
+export const serviceDelivery = { own: "Our own team", partners: "With our partners" } as const;
+/** True while a notice or promotion is inside its dates. */
+export const isLive = (b: { startsAt: Date | string | null; endsAt: Date | string | null }, at = Date.now()) =>
+  (!b.startsAt || new Date(b.startsAt).getTime() <= at) && (!b.endsAt || new Date(b.endsAt).getTime() > at);
+
+export const fullAddress = (c: { addressLine: string; city: string; postcode: string; region: string }) =>
+  `${c.addressLine}, ${c.city} – ${c.postcode}, ${c.region}, India`;
+
 export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 export const waHref = (phone: string, text: string) =>
   `https://wa.me/${phone.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;

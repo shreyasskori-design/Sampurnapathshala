@@ -4,7 +4,8 @@ import { migrate } from "drizzle-orm/mysql2/migrator";
 import type { MySqlTable } from "drizzle-orm/mysql-core";
 import type { RowDataPacket } from "mysql2";
 import { hashPassword, passwordProblem } from "../lib/password";
-import { articles, courses, demoEvents, demoTestimonials } from "../content/seed";
+import { articles, courses, services } from "../content/seed";
+import { legalPages } from "../content/seed/legal";
 import { importResearch } from "./import-research";
 import { db, pool, t } from "./index";
 
@@ -31,8 +32,8 @@ export const seedDatabase = () => locked(async () => {
     if (await empty(t.countries)) await importResearch(tx, path.join(process.cwd(), "src/content/seed"), false);
     if (await empty(t.courses)) await tx.insert(t.courses).values(courses);
     if (await empty(t.articles)) await tx.insert(t.articles).values(articles);
-    if (await empty(t.events)) await tx.insert(t.events).values(demoEvents);
-    if (await empty(t.testimonials)) await tx.insert(t.testimonials).values(demoTestimonials);
+    if (await empty(t.services)) await tx.insert(t.services).values(services.map((s, i) => ({ ...s, sortOrder: (i + 1) * 10 })));
+    if (await empty(t.legalPages)) await tx.insert(t.legalPages).values(legalPages.map((p, i) => ({ ...p, body: p.body.trim(), sortOrder: (i + 1) * 10 })));
     const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
     const password = process.env.ADMIN_INITIAL_PASSWORD;
     if (email && password && (await empty(t.users))) {

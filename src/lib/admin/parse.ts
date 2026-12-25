@@ -29,6 +29,7 @@ export function parseForm(fields: Field[], form: FormData) {
       case "date": if (raw && !isDate(raw)) fail("Use a valid date"); else values[f.name] = raw || null; break;
       case "datetime": { const d = raw ? new Date(`${raw}:00+05:30`) : null; if (d && Number.isNaN(d.getTime())) fail("Use a valid date and time"); else values[f.name] = d; break; }
       case "url": if (raw && !okUrl(raw)) fail("Start the link with https://"); else values[f.name] = raw; break;
+      case "link": if (raw && !/^\/(?![/\\])/.test(raw) && !okUrl(raw)) fail("Use a page such as /scholarships, or a link that starts with https://"); else values[f.name] = raw; break;
       case "image": if (raw && !/^\/(media|images)\/[\w.-]+$/.test(raw)) fail("Choose an uploaded image"); else values[f.name] = raw || null; break;
       case "lines": values[f.name] = raw.split("\n").map((x) => x.trim()).filter(Boolean); break;
       case "rows": {
@@ -57,7 +58,12 @@ export function publishingRules(resource: string, v: Record<string, unknown>): E
     if (typeof v.tuitionMin === "number" && typeof v.tuitionMax === "number" && v.tuitionMax < v.tuitionMin) e.tuitionMax = "This is lower than the lowest fee";
     if ((v.tuitionMin != null || v.tuitionMax != null) && !v.currency) e.currency = "Add the currency for these fees";
   }
-  if (resource === "testimonials" && v.published && !v.isDemo && !v.permissionOnFile) e.permissionOnFile = "Record the student's written permission before this goes live";
+  if (resource === "testimonials" && v.published && !v.permissionOnFile) e.permissionOnFile = "Record the student's written permission before this goes live";
+  if (resource === "banners" && v.linkUrl && !v.linkLabel) e.linkLabel = "Say what the link does, such as “See the details”";
+  if (resource === "banners" && v.endsAt && v.startsAt && (v.endsAt as Date) <= (v.startsAt as Date)) e.endsAt = "This is before the start";
+  // A page cannot be marked as approved while it still holds open points in square brackets.
+  const open = resource === "legal" && v.reviewed ? /\[[^\]]+\](?!\()/.exec(String(v.body)) : null;
+  if (open) e.reviewed = `Settle this open point first: ${open[0].slice(0, 120)}`;
   if (resource === "events" && v.mode === "in_person" && !v.location) e.location = "Add the address";
   if (resource === "events" && v.endsAt && v.startsAt && (v.endsAt as Date) <= (v.startsAt as Date)) e.endsAt = "This is before the start";
   return e;

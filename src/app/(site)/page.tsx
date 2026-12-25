@@ -9,27 +9,23 @@ import { Globe } from "@/components/home/globe";
 import { ArticleItem, ScholarshipItem, Story, UniversityRow } from "@/components/site/cards";
 import { ConsultButton } from "@/components/site/consult";
 import { JourneyPreview } from "@/components/site/journey";
+import { Promotions } from "@/components/home/promotions";
+import { ServicesOverview } from "@/components/home/services-overview";
 import { RisingText } from "@/components/ui/bits";
 import { totalSteps } from "@/content/journey";
-import { listArticles, listCountries, listCourses, listEvents, listScholarships, listTestimonials, listUniversities, universityFacets } from "@/lib/queries";
+import { listArticles, listBanners, listCountries, listCourses, listEvents, listScholarships, listServices, listTestimonials, listUniversities, universityFacets } from "@/lib/queries";
 import { getSettings } from "@/lib/settings";
-import { areas, formatDateTime } from "@/lib/site";
+import { areas, formatDateTime, isLive } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-const promises = [
-  ["An honest reading first", "We tell you how your marks, gaps and budget are likely to be read, even when the answer is not the one you hoped for."],
-  ["Sources you can open", "Visa and work rules on this site link to the official page and show the date we checked it."],
-  ["Clear about who does what", "Every step says whether we do it, guide you through it, or refer you to an outside provider."],
-  ["Your words, your documents", "We give feedback on your statement. We never write a false one, and we never submit a paper that is not genuine."],
-] as const;
-
 export default async function Home() {
-  const [countries, courses, universities, facets, scholarships, stories, articles, events, { home }] = await Promise.all([
-    listCountries(), listCourses(), listUniversities({}, 5), universityFacets(), listScholarships(), listTestimonials(), listArticles(), listEvents(), getSettings(),
+  const [countries, courses, universities, facets, scholarships, stories, articles, events, { home }, services, banners] = await Promise.all([
+    listCountries(), listCourses(), listUniversities({}, 5), universityFacets(), listScholarships(), listTestimonials(), listArticles(), listEvents(), getSettings(), listServices(), listBanners(),
   ]);
   const partners = facets.statuses.partner ?? 0;
   const nextEvent = events[0];
+  const promos = banners.filter((b) => b.placement === "promo" && isLive(b)).slice(0, 2);
   return (
     <>
       <section className="hero">
@@ -47,14 +43,18 @@ export default async function Home() {
         </div>
       </section>
 
+      <Promotions items={promos} />
+
       <section className="section wrap">
         <div className="grid items-center gap-8 lg:grid-cols-[1.6fr_1fr] lg:gap-20">
-          <p className="reveal font-display text-[clamp(1.7rem,3.4vw,2.95rem)] leading-[1.22]">Studying abroad is hundreds of small decisions. We sit with you and your family in Bengaluru and work through them in the right order.</p>
-          <div className="reveal"><figure className="mb-7"><div className="relative aspect-[4/3] overflow-hidden rounded-lg"><Image src="/images/students.jpg" alt="Three students working together at a table with books and a laptop" fill sizes="(min-width: 1024px) 30rem, 92vw" className="object-cover" /></div><figcaption className="mt-2 text-[.95rem] text-slate">Stock picture. We will add our own students with their permission.</figcaption></figure><p className="text-slate">From the first conversation about marks and money to your first week on campus, one team keeps the whole picture in view.</p><Link href="/about" className="link mt-4 inline-block font-semibold text-blue">How we counsel students</Link></div>
+          <p className="reveal font-display text-[clamp(1.7rem,3.4vw,2.95rem)] leading-[1.22]">{home.statement}</p>
+          <div className="reveal"><figure className="mb-7"><div className="relative aspect-[4/3] overflow-hidden rounded-lg"><Image src="/images/students.jpg" alt="Three students working together at a table with books and a laptop" fill sizes="(min-width: 1024px) 30rem, 92vw" className="object-cover" /></div><figcaption className="mt-2 text-[.95rem] text-slate">Stock photograph</figcaption></figure><p className="text-slate">{home.statementNote}</p><Link href="/about" className="link mt-4 inline-block font-semibold text-blue">How we counsel students</Link></div>
         </div>
       </section>
 
-      {countries.length > 0 && <section className="wrap pb-[clamp(4.5rem,9vw,8.5rem)]" aria-labelledby="destinations">
+      <ServicesOverview services={services} heading={home.servicesHeading} text={home.servicesText} />
+
+      {countries.length > 0 && <section className="wrap section pb-[clamp(4.5rem,9vw,8.5rem)]" aria-labelledby="destinations">
         <h2 id="destinations" className="h-section mb-10 max-w-[18ch]">Where could you study?</h2>
         <DestinationIndex countries={countries.map(({ slug, name, summary }) => ({ slug, name, summary }))} />
       </section>}
@@ -97,7 +97,7 @@ export default async function Home() {
       <section className="section wrap" aria-labelledby="why">
         <h2 id="why" className="h-section max-w-[16ch]">Why Sampurna Pathshala?</h2>
         <dl className="mt-12 grid gap-x-16 gap-y-12 md:grid-cols-2">
-          {promises.map(([title, text], i) => <div key={title} className={`reveal ${i % 2 ? "md:mt-14" : ""}`}><dt className="h-sub font-display">{title}</dt><dd className="mt-3 max-w-md text-slate">{text}</dd></div>)}
+          {home.reasons.map(({ title, text }, i) => <div key={title} className={`reveal ${i % 2 ? "md:mt-14" : ""}`}><dt className="h-sub font-display">{title}</dt><dd className="mt-3 max-w-md text-slate">{text}</dd></div>)}
         </dl>
       </section>
 
@@ -118,20 +118,19 @@ export default async function Home() {
           <div>
             <p className="lead">We label every university in our directory. “Official partner” appears only after an agreement with Sampurna Pathshala has been verified. All others are listed because we can guide you in applying to them.</p>
             <ul className="mt-7 border-t">
-              <li className="border-b"><Link href="/universities?status=partner" className="flex justify-between gap-4 py-4 hover:text-blue"><span className="font-semibold">Official partner universities</span><span>{partners || "None listed yet"}</span></Link></li>
+              {partners > 0 && <li className="border-b"><Link href="/universities?status=partner" className="flex justify-between gap-4 py-4 hover:text-blue"><span className="font-semibold">Official partner universities</span><span>{partners}</span></Link></li>}
               <li className="border-b"><Link href="/universities?status=guidance" className="flex justify-between gap-4 py-4 hover:text-blue"><span className="font-semibold">Available for student guidance</span><span>{facets.statuses.guidance ?? 0}</span></Link></li>
             </ul>
           </div>
         </div>
       </section>
 
-      <section className="section bg-sky" aria-labelledby="stories">
+      {stories.length > 0 && <section className="section bg-sky" aria-labelledby="stories">
         <div className="wrap">
           <div className="flex flex-wrap items-end justify-between gap-5"><h2 id="stories" className="h-section">Student stories</h2><Link href="/student-stories" className="link font-semibold text-blue">Read student stories</Link></div>
-          {stories.some((s) => s.isDemo) && <p className="mt-4 max-w-2xl text-slate">We are collecting stories and written permissions from students. Until then, these samples show where they will go.</p>}
           <ul className="mt-10 grid gap-10 md:grid-cols-3">{stories.slice(0, 3).map((s) => <li key={s.id} className="border-t-2 border-navy pt-6"><Story s={s} /></li>)}</ul>
         </div>
-      </section>
+      </section>}
 
       <section className="section wrap" aria-labelledby="insights">
         <div className="grid gap-14 lg:grid-cols-[1.7fr_1fr] lg:gap-20">
@@ -144,8 +143,7 @@ export default async function Home() {
           <aside aria-labelledby="events" className="h-fit rounded-lg bg-navy p-7 text-white on-navy lg:p-9">
             <h2 id="events" className="h-sub">Events and webinars</h2>
             {nextEvent ? <>
-              {nextEvent.isDemo && <p className="mt-4 w-fit rounded bg-gold px-2 py-0.5 text-sm font-semibold text-navy">Sample listing</p>}
-              <p className="mt-4 text-[#c4d3e2]">{nextEvent.isDemo ? "Date to be announced" : formatDateTime(nextEvent.startsAt)}</p>
+              <p className="mt-4 text-[#c4d3e2]">{formatDateTime(nextEvent.startsAt)}</p>
               <h3 className="mt-1 text-2xl leading-tight">{nextEvent.title}</h3><p className="mt-3 text-[#c4d3e2]">{nextEvent.summary}</p>
               <Link href={`/events/${nextEvent.slug}`} className="btn btn-leaf mt-6">See the details</Link>
             </> : <><p className="mt-4 text-[#c4d3e2]">No sessions are scheduled right now. Subscribe below and we will tell you about the next one.</p><Link href="/events" className="btn btn-line mt-6">Events page</Link></>}
@@ -155,7 +153,7 @@ export default async function Home() {
 
       <section className="relative overflow-clip bg-leaf py-16 lg:py-24" aria-labelledby="talk">
         <div className="wrap flex flex-wrap items-center justify-between gap-8">
-          <div><h2 id="talk" className="h-section max-w-[20ch]">Your first conversation costs nothing</h2><p className="mt-4 max-w-xl text-lg">Tell us where you are today. We will tell you what is realistic, and what to do next.</p></div>
+          <div><h2 id="talk" className="h-section max-w-[20ch]">{home.closingHeading}</h2><p className="mt-4 max-w-xl text-lg">{home.closingText}</p></div>
           <ConsultButton className="btn bg-navy px-8 text-lg text-white hover:bg-deep" />
         </div>
       </section>

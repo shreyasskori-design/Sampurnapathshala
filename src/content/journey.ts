@@ -1,9 +1,9 @@
 export type Delivery = "direct" | "guided" | "partner";
 
 export const deliveryLabels: Record<Delivery, { label: string; meaning: string }> = {
-  direct: { label: "We do this", meaning: "Our counsellors carry out this work with you." },
-  guided: { label: "We guide you", meaning: "You or an official body takes the step. We prepare you for it." },
-  partner: { label: "With an outside provider", meaning: "A bank, travel or housing provider delivers this. We help you compare and prepare. Their terms apply." },
+  direct: { label: "Our team", meaning: "We carry out this work with you, from our own office." },
+  guided: { label: "Our team and you", meaning: "We prepare everything. You sign, pay or attend in person where the rules ask for it." },
+  partner: { label: "With our partners", meaning: "We arrange this through an established partnership. The bank or housing provider sets its own terms." },
 };
 
 type Step = { title: string; text: string; you: string; delivery: Delivery };
@@ -21,22 +21,22 @@ export const phases: { name: string; line: string; steps: Step[] }[] = [
   { name: "Apply", line: "Send complete, honest applications, on time.", steps: [
     { title: "Application preparation", text: "A calendar of deadlines, and feedback on your statement and CV.", you: "Write in your own words.", delivery: "direct" },
     { title: "Documentation assistance", text: "A checklist of transcripts, references and certificates, checked before anything is sent.", you: "Supply genuine documents.", delivery: "direct" },
-    { title: "Application submission", text: "We help you submit through each university's own route and keep track of every one.", you: "Approve each form and pay any application fee.", delivery: "guided" },
-    { title: "Offer letter assistance", text: "We follow progress and help you answer requests for more information.", you: "Tell us when a university writes to you.", delivery: "guided" },
+    { title: "Application submission", text: "We submit with you through each university's own route and keep track of every one.", you: "Approve each form and pay any application fee.", delivery: "guided" },
+    { title: "Offer letter processing", text: "We follow progress, answer requests for more information with you, and handle the acceptance papers.", you: "Tell us when a university writes to you.", delivery: "guided" },
     { title: "Offer evaluation", text: "Conditions, deposits, refund terms and deadlines compared before you accept.", you: "Choose the offer.", delivery: "direct" },
   ] },
   { name: "Fund and visa", line: "Plan the money, then prepare the file.", steps: [
     { title: "Financial planning", text: "A full first-year budget with tuition, living costs, insurance, travel and exchange rates.", you: "Share what your family can commit.", delivery: "direct" },
-    { title: "Scholarship guidance", text: "Awards you can genuinely apply for, with their official links and deadlines.", you: "Apply early.", delivery: "guided" },
-    { title: "Education loan guidance", text: "Questions to ask lenders, and the papers they usually want.", you: "Choose a lender and sign directly with them.", delivery: "partner" },
+    { title: "Scholarship assistance", text: "Awards you can genuinely apply for, with their official links and deadlines.", you: "Apply early.", delivery: "guided" },
+    { title: "Education loans", text: "Secured and unsecured loans through our partnerships with national banks, with the file prepared by us.", you: "Choose a loan and sign with the bank.", delivery: "partner" },
     { title: "Visa documentation", text: "A document checklist built from the official government guidance for your country.", you: "Provide accurate papers.", delivery: "guided" },
-    { title: "Visa application", text: "Help with understanding forms, appointments and interviews. The decision belongs to the government.", you: "Submit and attend in person where required.", delivery: "guided" },
+    { title: "Visa application and interview", text: "Forms, appointments and practice interviews. The decision belongs to the government.", you: "Submit and attend in person where required.", delivery: "guided" },
   ] },
   { name: "Go", line: "Leave prepared. Arrive with a plan.", steps: [
     { title: "Pre-departure orientation", text: "Packing, money, health cover, phone and what to carry in your hand baggage.", you: "Join with your family.", delivery: "direct" },
-    { title: "Accommodation guidance", text: "University halls and private rooms compared, with the warning signs of rental fraud.", you: "Sign your own housing contract.", delivery: "partner" },
-    { title: "Travel preparation", text: "Timing, baggage, transit rules and arrival documents.", you: "Book with a provider you choose.", delivery: "partner" },
-    { title: "Arrival and settling in", text: "A first-week list covering registration, bank, transport and who to call.", you: "Message us once you land.", delivery: "guided" },
+    { title: "Accommodation arrangements", text: "University halls and private rooms compared, then arranged through our partnerships before you fly.", you: "Choose a room and sign the contract.", delivery: "partner" },
+    { title: "Flights and travel", text: "Flight booking planned around enrolment and visa dates, with baggage, transit rules and arrival documents checked.", you: "Approve the itinerary and pay the fare.", delivery: "direct" },
+    { title: "Arrival and settling in", text: "Support in your first week with registration, bank, transport and anything unexpected.", you: "Message us once you land.", delivery: "guided" },
   ] },
 ];
 export const totalSteps = phases.reduce((n, p) => n + p.steps.length, 0);

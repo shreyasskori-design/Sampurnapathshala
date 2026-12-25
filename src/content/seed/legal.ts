@@ -33,8 +33,8 @@ We rely on your consent, which you give by ticking a box that is never ticked in
 We share only what is needed, with:
 
 - universities, application portals and visa service providers, when you ask us to help you apply
-- lenders, accommodation or travel providers, only when you ask us to introduce you
-- service providers who run our hosting, database and email under contract: [Hostinger, hosting; database provider, to be confirmed; email provider, to be confirmed; Google Workspace, office email]
+- banks, accommodation providers, airlines and travel services, when you ask us to arrange a loan, a room or a journey
+- service providers who run our hosting, database and email under contract: Hostinger (website, database and backups) and Google Workspace (email)
 - authorities, where the law requires it
 
 We do not sell personal data.
@@ -93,7 +93,7 @@ These terms apply to this website and to guidance given by ${company}. If you si
 
 ## What we do
 
-We provide information and counselling about studying abroad. This may cover profile evaluation, country, course and university selection, application preparation, document checklists, scholarship and loan guidance, visa preparation and departure support. The page called "Our process" shows which steps we do ourselves, which we guide, and which outside providers deliver.
+We provide information and counselling about studying abroad. This may cover profile evaluation, country, course and university selection, applications, documentation, scholarship and loan assistance, visa preparation, accommodation, flights, orientation and arrival support. Our [Services](/services) page shows which services our own team provides and which we provide with a partner.
 
 ## What you agree to do
 
@@ -115,9 +115,9 @@ Universities decide who is admitted, on what conditions and with what funding. W
 
 Only a government can grant a visa. Rules change, sometimes without notice. We help you understand official guidance and organise your papers. We cannot promise a visa, a processing time, or permission to work or settle. [Lawyer to confirm which countries restrict paid immigration advice to licensed advisers, and how our service should be described for each.]
 
-## Outside providers
+## Partners and other providers
 
-Banks, insurers, landlords, airlines, test centres and others have their own terms. Your contract is with them. We will tell you if we receive a commission or other benefit from a university or provider in connection with your case. [Company to confirm its practice.]
+We arrange some services through partnerships, including education loans and accommodation. Banks, landlords, airlines, insurers and test centres have their own terms, and your contract is with them. We will tell you if we receive a commission or other benefit from a university or provider in connection with your case. [Company to confirm its practice.]
 
 ## Fees
 
@@ -181,9 +181,9 @@ We show when visa and work information was last checked. Rules, fees and deadlin
 
 Universities are listed so that students can discover them and ask us for guidance. A listing is not an endorsement, a partnership or an agency relationship. Only those marked "Official partner university" have a verified agreement with us.
 
-## Sample content
+## Loans, rooms and travel
 
-Anything marked "Sample" is there to show the layout. It does not describe a real student or a real event.
+We work with banks and accommodation providers through partnerships. Each of them decides on its own approval, price and terms.
 
 ## External links
 

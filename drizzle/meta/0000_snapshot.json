@@ -1,7 +1,7 @@
 {
   "version": "5",
   "dialect": "mysql",
-  "id": "897c27d3-880a-4614-ad51-dd2eafadf6e7",
+  "id": "9357da62-4366-491b-af00-b2d92f9b8663",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "appointments": {
@@ -1535,14 +1535,6 @@
           "notNull": false,
           "autoincrement": false
         },
-        "is_demo": {
-          "name": "is_demo",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": false
-        },
         "published": {
           "name": "published",
           "type": "boolean",
@@ -2442,14 +2434,6 @@
           "notNull": true,
           "autoincrement": false,
           "default": false
-        },
-        "is_demo": {
-          "name": "is_demo",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": true
         },
         "sort_order": {
           "name": "sort_order",

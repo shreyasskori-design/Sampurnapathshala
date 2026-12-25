@@ -2,7 +2,8 @@
 import Link from "next/link";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { waHref } from "@/lib/site";
 
 /** Lenis, on devices with a mouse and only when motion is welcome. Phones keep their native scrolling. */
 export function SmoothScroll() {
@@ -61,6 +62,19 @@ export function Analytics({ id, nonce }: { id?: string; nonce?: string }) {
 export function CookieSettings({ enabled }: { enabled: boolean }) {
   if (!enabled) return null;
   return <button type="button" className="hover:underline" onClick={() => { try { localStorage.removeItem(KEY); } catch { /* ignore */ } dispatchEvent(new Event(CHANGE)); }}>Cookie settings</button>;
+}
+
+/** Opens a WhatsApp chat with a first message that names the page the visitor is reading. */
+export function WhatsAppLink({ number, children, className, label }: { number: string; children: ReactNode; className?: string; label?: string }) {
+  const hello = "Hello Sampurna Pathshala, I would like to ask about studying abroad.";
+  return (
+    <a href={waHref(number, hello)} target="_blank" rel="noopener noreferrer" aria-label={label} className={className}
+      onClick={(e) => { e.currentTarget.href = waHref(number, location.pathname === "/" ? hello : `${hello}\nI am reading: ${document.title.split(" | ")[0]}`); }}>{children}</a>
+  );
+}
+
+export function WhatsAppIcon({ className = "size-6" }: { className?: string }) {
+  return <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}><path d="M12 2a9.9 9.9 0 0 0-8.500 15L2 22l5.150-1.450A9.950 9.950 0 1 0 12 2Zm0 18.100a8.100 8.100 0 0 1-4.150-1.140l-.3-.18-3.050.86.830-2.970-.2-.310A8.100 8.100 0 1 1 12 20.100Zm4.450-6.060c-.240-.120-1.440-.710-1.670-.790-.220-.080-.390-.120-.550.120-.160.250-.630.790-.770.960-.140.160-.280.180-.530.060a6.650 6.650 0 0 1-3.330-2.910c-.250-.430.250-.400.720-1.330.080-.170.040-.310-.020-.430-.060-.120-.550-1.330-.760-1.820-.200-.480-.400-.410-.550-.420h-.470a.9.900 0 0 0-.650.300c-.220.250-.850.840-.850 2.040s.870 2.370.990 2.530c.120.160 1.720 2.620 4.160 3.670 1.550.670 2.150.720 2.920.610.470-.070 1.440-.590 1.650-1.160.200-.570.200-1.060.140-1.160-.060-.100-.220-.160-.470-.280Z" /></svg>;
 }
 
 /** Google Maps loads on request, so opening the page shares nothing with Google. */
