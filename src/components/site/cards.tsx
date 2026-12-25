@@ -10,14 +10,14 @@ import { ConsultButton } from "./consult";
 export function UniversityRow({ u }: { u: UniversityCardData }) {
   const fee = formatFees(u);
   return (
-    <li className="group relative grid gap-x-8 gap-y-3 border-b py-6 transition-colors hover:bg-[linear-gradient(90deg,transparent,var(--color-sky)_12%,var(--color-sky)_88%,transparent)] md:grid-cols-[1.5fr_1fr_1fr_auto] md:items-center">
+    <li className="group relative grid gap-x-8 gap-y-3 border-b py-6 transition-colors hover:bg-[linear-gradient(90deg,transparent,var(--color-sky)_12%,var(--color-sky)_88%,transparent)] md:grid-cols-[1.4fr_1fr_1.25fr_auto] md:items-center">
       <div>
         <h3 className="h-sub leading-tight"><Link href={`/universities/${u.slug}`} className="after:absolute after:inset-0">{u.name}</Link></h3>
         <p className="mt-1 text-slate">{[u.city, u.country].filter(Boolean).join(", ")}</p>
         <span className={`tag mt-2.5 ${u.relationship === "partner" ? "bg-leaf text-navy" : ""}`}>{relationships[u.relationship].label}</span>
       </div>
       <p className="text-[.98rem] text-slate"><span className="block font-semibold text-navy">{u.levels.map(levelName).join(", ") || "Levels on request"}</span>{u.areas.slice(0, 3).map(areaName).join(", ")}{u.areas.length > 3 ? ` and ${u.areas.length - 3} more` : ""}</p>
-      <p className="text-[.98rem] text-slate"><span className="block font-semibold text-navy">{fee ?? "Fee: confirm with a counsellor"}</span>{u.intakes.length ? `Starts in ${u.intakes.join(", ")}` : "Ask us about intakes"}</p>
+      <p className="text-[.98rem] text-slate"><span className="block font-semibold text-navy">{fee ?? "Fee: confirm with a counsellor"}</span>{fee && u.tuitionNote && <span className="line-clamp-2">{u.tuitionNote}</span>}{u.intakes.length ? `Starts in ${u.intakes.join(", ")}` : "Ask us about intakes"}</p>
       <ArrowUpRight aria-hidden="true" className="hidden transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 md:block" />
     </li>
   );
@@ -44,7 +44,7 @@ export function ScholarshipItem({ s }: { s: Scholarship }) {
         <p className="mt-3">{s.eligibility}</p>
       </div>
       <dl className="space-y-2 border-l-[3px] border-gold pl-5 text-[1rem]">
-        {([["Value", s.amount], ["Level", s.level], ["Deadline", s.deadline]] as const).map(([k, v]) => v && <div key={k}><dt className="text-sm text-slate">{k}</dt><dd className="font-semibold">{v}</dd></div>)}
+        {([["Value", s.amount], ["Level", s.level && levelName(s.level)], ["Deadline", s.deadline]] as const).map(([k, v]) => v && <div key={k}><dt className="text-sm text-slate">{k}</dt><dd className="font-semibold">{v}</dd></div>)}
       </dl>
       <div className="flex flex-col items-start gap-3 md:items-end">
         {s.url && <a href={s.url} target="_blank" rel="noopener noreferrer" className="btn btn-line btn-sm">Official page<span className="sr-only"> for {s.name}</span> <ArrowUpRight size={16} aria-hidden="true" /></a>}

@@ -26,7 +26,7 @@ export default async function UniversityPage({ params }: Props) {
   const similar = (await listUniversities({ country: country.slug }, 4)).filter((x) => x.slug !== u.slug).slice(0, 3);
   const crumbs = [{ name: "Universities", href: "/universities" }, { name: u.name, href: `/universities/${u.slug}` }];
   const facts: [string, string][] = [
-    ["Tuition", formatFees(u) ?? "Confirm with a counsellor"], ["Intakes", u.intakes.join(", ") || "Confirm with a counsellor"],
+    ["Tuition", formatFees(u) ? `${formatFees(u)}${u.tuitionNote ? ". See the note below" : ""}` : "Confirm with a counsellor"], ["Intakes", u.intakes.join(", ") || "Confirm with a counsellor"],
     ["Levels", u.levels.map(levelName).join(", ") || "Confirm with a counsellor"], ["Location", [u.city, country.name].filter(Boolean).join(", ")],
   ];
   return (

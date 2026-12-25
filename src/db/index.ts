@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import * as schema from "./schema";
@@ -16,6 +17,9 @@ function createPool() {
 
 export const pool = globalForDb.sampurnaPool ?? createPool();
 globalForDb.sampurnaPool = pool;
+
+/** Part of every cache key, so pages cached from one database are never shown for another. */
+export const databaseKey = createHash("sha256").update(process.env.DATABASE_URL ?? "").digest("hex").slice(0, 12);
 
 export const db = drizzle(pool, { schema });
 export * as t from "./schema";

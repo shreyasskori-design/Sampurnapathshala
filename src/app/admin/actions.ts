@@ -1,7 +1,7 @@
 "use server";
 import { randomBytes } from "node:crypto";
 import { eq } from "drizzle-orm";
-import { updateTag } from "next/cache";
+import { refresh, updateTag } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import sharp from "sharp";
@@ -69,7 +69,8 @@ export async function saveUser(_: FormState, form: FormData): Promise<FormState>
     await db.update(t.users).set({ role, active }).where(eq(t.users.id, target));
     await endSessions(target);
     await audit(me.id, `Set role ${role}, ${active ? "active" : "blocked"}`, `user ${target}`);
-    return { ok: true, message: "Saved. They will need to sign in again." };
+    refresh();
+  return { ok: true, message: "Saved. They will need to sign in again." };
   }
   const email = z.email().safeParse(text(form, "email", 200).toLowerCase());
   const name = text(form, "name", 100);
@@ -78,6 +79,7 @@ export async function saveUser(_: FormState, form: FormData): Promise<FormState>
   const [added] = await db.insert(t.users).values({ email: email.data, name, role, passwordHash: await hashPassword(password) }).onConflictDoNothing().returning({ id: t.users.id });
   if (!added) return { errors: { email: "This person already has an account" } };
   await audit(me.id, `Added ${role}`, email.data);
+  refresh();
   return { ok: true, message: `Account ready. Temporary password, shown once: ${password}` };
 }
 export async function resetPassword(_: FormState, form: FormData): Promise<FormState> {
@@ -106,6 +108,7 @@ export async function updateEnquiry(_: FormState, form: FormData): Promise<FormS
     if (before.status !== status) await tx.insert(t.enquiryNotes).values({ enquiryId, userId: me.id, kind: "status", body: `${enquiryStatuses[before.status]} → ${enquiryStatuses[status]}` });
     return true;
   });
+  refresh();
   return found ? { ok: true, message: "Saved" } : { message: "This enquiry no longer exists." };
 }
 export async function addNote(_: FormState, form: FormData): Promise<FormState> {
@@ -113,6 +116,7 @@ export async function addNote(_: FormState, form: FormData): Promise<FormState> 
   const body = text(form, "body", 4000);
   if (!body) return { message: "Write something first." };
   await db.insert(t.enquiryNotes).values({ enquiryId: id(form), userId: me.id, body });
+  refresh();
   return { ok: true, message: "Note added" };
 }
 export async function addAppointment(_: FormState, form: FormData): Promise<FormState> {
@@ -131,6 +135,7 @@ export async function addAppointment(_: FormState, form: FormData): Promise<Form
       await tx.insert(t.enquiryNotes).values({ enquiryId, userId: me.id, kind: "status", body: `${enquiryStatuses[e.status]} → ${enquiryStatuses.counselling_scheduled}` });
     }
   });
+  refresh();
   return { ok: true, message: "Consultation scheduled" };
 }
 export async function setAppointmentStatus(form: FormData) {
@@ -219,6 +224,7 @@ export async function uploadImage(_: FormState, form: FormData): Promise<FormSta
     return { message: "This file could not be read as a photo. Use JPG, PNG or WebP." };
   }
   await audit(me.id, "Uploaded image", file.name);
+  refresh();
   return { ok: true, message: "Uploaded. You can now choose it on any content page." };
 }
 export async function deleteImage(form: FormData) {
@@ -254,5 +260,6 @@ export async function sendQueuedEmail(): Promise<FormState> {
   if (!mailProvider()) return { message: "No email provider is connected yet. Messages stay in the queue." };
   await db.update(t.emailOutbox).set({ status: "queued", attempts: 0, nextAttemptAt: new Date() }).where(eq(t.emailOutbox.status, "failed"));
   const result = await processOutbox(50);
+  refresh();
   return { ok: true, message: `${result.sent} sent, ${result.failed} failed` };
 }

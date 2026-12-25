@@ -1,10 +1,17 @@
 "use client";
-import { startTransition, useActionState, useId, useState, type ReactNode } from "react";
+import { startTransition, useActionState, useId, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { FormState } from "@/app/admin/actions";
 import type { Field } from "@/lib/admin/resources";
 
 type Action = (s: FormState, f: FormData) => Promise<FormState>;
 type Options = Record<string, { id: number | string; name: string }[]>;
+
+const never = () => () => {};
+/** Keeps fields locked until the page is interactive. A choice made earlier would be lost without warning. */
+function Ready({ children }: { children: ReactNode }) {
+  const ready = useSyncExternalStore(never, () => true, () => false);
+  return <fieldset disabled={!ready} className="contents">{children}</fieldset>;
+}
 
 export function Notice({ state }: { state: FormState }) {
   if (!state?.message) return null;
@@ -15,13 +22,14 @@ export function Notice({ state }: { state: FormState }) {
 export function ActionForm({ action, children, button, className = "", tone = "btn-primary", hidden = {} }: { action: Action; children?: ReactNode; button: string; className?: string; tone?: string; hidden?: Record<string, string | number> }) {
   const [state, run, busy] = useActionState(action, null);
   return (
-    <form action={run} className={`space-y-4 ${className}`}>
+    // Before the page is interactive the form still posts normally. Afterwards, submitting by hand keeps what was typed.
+    <form action={run} onSubmit={(e) => { e.preventDefault(); const data = new FormData(e.currentTarget, (e.nativeEvent as SubmitEvent).submitter); startTransition(() => run(data)); }} className={className}><Ready><div className="space-y-4">
       {Object.entries(hidden).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
       {children}
       {state?.errors && <ul className="space-y-1 text-sm font-semibold text-danger">{Object.values(state.errors).map((e) => <li key={e}>{e}</li>)}</ul>}
       <Notice state={state} />
       <button disabled={busy} className={`btn btn-sm ${tone}`}>{busy ? "Working..." : button}</button>
-    </form>
+    </div></Ready></form>
   );
 }
 
@@ -67,7 +75,7 @@ export function RecordForm({ action, fields, values, options, hidden }: { action
   const base = useId();
   return (
     // Submitting by hand keeps what was typed when the server rejects a field.
-    <form onSubmit={(e) => { e.preventDefault(); const data = new FormData(e.currentTarget); startTransition(() => run(data)); }} className="grid gap-x-6 gap-y-5 md:grid-cols-2">
+    <form action={run} onSubmit={(e) => { e.preventDefault(); const data = new FormData(e.currentTarget); startTransition(() => run(data)); }} className="grid gap-x-6 gap-y-5 md:grid-cols-2"><Ready>
       {Object.entries(hidden).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
       {fields.map((f) => {
         const id = `${base}-${f.name}`, error = state?.errors?.[f.name];
@@ -77,7 +85,7 @@ export function RecordForm({ action, fields, values, options, hidden }: { action
         return <div key={f.name} role={group ? "group" : undefined} aria-labelledby={group ? `${id}-label` : undefined} className={f.wide ? "md:col-span-2" : ""}>{group ? <p id={`${id}-label`} className="mb-1.5 font-semibold">{f.label}</p> : <label htmlFor={id} className="mb-1.5 block font-semibold">{f.label}{f.required && <span className="text-slate"> (required)</span>}</label>}<Control f={f} value={values[f.name]} options={options} id={id} invalid={!!error} />{note}</div>;
       })}
       <div className="sticky bottom-0 flex flex-wrap items-center gap-4 border-t bg-white py-4 md:col-span-2"><button disabled={busy} className="btn btn-primary">{busy ? "Saving..." : "Save"}</button><Notice state={state} /></div>
-    </form>
+    </Ready></form>
   );
 }
 

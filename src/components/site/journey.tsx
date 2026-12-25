@@ -6,7 +6,9 @@ import { deliveryLabels, phases, type Delivery } from "@/content/journey";
 
 /** Home page version: five phases, each opening to its steps. */
 export function JourneyPreview() {
-  const [open, setOpen] = useState(0);
+  const [open, setPhase] = useState(0);
+  const [moved, setMoved] = useState(false);
+  const setOpen = (i: number) => { setPhase(i); setMoved(true); };
   const phase = phases[open];
   const start = phases.slice(0, open).reduce((n, p) => n + p.steps.length, 0);
   return (
@@ -29,7 +31,7 @@ export function JourneyPreview() {
         ))}
       </div>
       <div id="phase-panel" role="tabpanel" aria-labelledby={`phase-tab-${open}`} className="pt-9">
-        <motion.div key={open} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
+        <div key={open} className={moved ? "enter" : ""}>
           <p className="lead">{phase.line}</p>
           <ol start={start + 1} className="mt-7 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(13rem,1fr))] lg:min-h-40">
             {phase.steps.map((s, i) => (
@@ -39,7 +41,7 @@ export function JourneyPreview() {
               </li>
             ))}
           </ol>
-        </motion.div>
+        </div>
       </div>
     </div>
   );

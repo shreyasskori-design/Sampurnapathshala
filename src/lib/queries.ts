@@ -2,12 +2,12 @@ import "server-only";
 import { and, arrayContains, asc, count, desc, eq, gt, ilike, isNull, lte, or, sql, type SQL } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
-import { db, t } from "@/db";
+import { databaseKey, db, t } from "@/db";
 import { areas, levels, months } from "./site";
 
 /** Public reads are cached and cleared together whenever an admin saves something. */
 const cached = <A extends unknown[], R>(name: string, fn: (...args: A) => Promise<R>) =>
-  unstable_cache(fn, [name], { tags: ["content"], revalidate: 600 });
+  unstable_cache(fn, [databaseKey, name], { tags: ["content"], revalidate: 600 });
 
 export const listCountries = cached("countries", () =>
   db.select({
@@ -22,7 +22,7 @@ export const getCountry = cached("country", async (slug: string) =>
 const cardFields = {
   id: t.universities.id, slug: t.universities.slug, name: t.universities.name, city: t.universities.city, country: t.countries.name, countrySlug: t.countries.slug,
   relationship: t.universities.relationship, levels: t.universities.levels, areas: t.universities.areas, intakes: t.universities.intakes,
-  tuitionMin: t.universities.tuitionMin, tuitionMax: t.universities.tuitionMax, currency: t.universities.currency, imageUrl: t.universities.imageUrl,
+  tuitionMin: t.universities.tuitionMin, tuitionMax: t.universities.tuitionMax, currency: t.universities.currency, tuitionNote: t.universities.tuitionNote, imageUrl: t.universities.imageUrl,
 };
 const visible = and(eq(t.universities.published, true), eq(t.countries.published, true));
 const cards = () => db.select(cardFields).from(t.universities).innerJoin(t.countries, eq(t.countries.id, t.universities.countryId)).$dynamic();
@@ -48,7 +48,7 @@ export async function searchUniversities(f: UniversityFilters) {
   if (f.intake && (months as readonly string[]).includes(f.intake)) where.push(arrayContains(t.universities.intakes, [f.intake]));
   // Fees are compared within one currency only, so no exchange rate is implied.
   const max = Number(f.maxFee);
-  if (f.currency && f.maxFee && Number.isFinite(max) && max >= 0 && max < 1e8) where.push(eq(t.universities.currency, f.currency), lte(t.universities.tuitionMin, Math.round(max)));
+  if (f.currency && f.maxFee && Number.isFinite(max) && max >= 0 && max < 1e8) where.push(eq(t.universities.currency, f.currency), lte(sql`coalesce(${t.universities.tuitionMin}, ${t.universities.tuitionMax})`, Math.round(max)));
   if (f.status === "partner" || f.status === "guidance" || f.status === "discussion") where.push(eq(t.universities.relationship, f.status));
   const [{ total }] = await db.select({ total: count() }).from(t.universities).innerJoin(t.countries, eq(t.countries.id, t.universities.countryId)).where(and(...where));
   const pages = Math.max(1, Math.ceil(total / PAGE));
@@ -60,7 +60,7 @@ export async function searchUniversities(f: UniversityFilters) {
 export const universityFacets = cached("facets", async () => {
   const [cities, currencies, statuses] = await Promise.all([
     db.selectDistinct({ city: t.universities.city, country: t.countries.slug }).from(t.universities).innerJoin(t.countries, eq(t.countries.id, t.universities.countryId)).where(visible).orderBy(asc(t.universities.city)),
-    db.selectDistinct({ currency: t.universities.currency }).from(t.universities).where(and(eq(t.universities.published, true), sql`${t.universities.tuitionMin} is not null and ${t.universities.currency} <> ''`)),
+    db.selectDistinct({ currency: t.universities.currency }).from(t.universities).where(and(eq(t.universities.published, true), sql`coalesce(${t.universities.tuitionMin}, ${t.universities.tuitionMax}) is not null and ${t.universities.currency} <> ''`)),
     db.select({ status: t.universities.relationship, n: count() }).from(t.universities).where(eq(t.universities.published, true)).groupBy(t.universities.relationship),
   ]);
   return { cities: cities.filter((c) => c.city), currencies: currencies.map((c) => c.currency).sort(), statuses: Object.fromEntries(statuses.map((s) => [s.status, s.n])) as Record<string, number> };

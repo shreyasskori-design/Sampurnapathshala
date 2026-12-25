@@ -1,6 +1,6 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
-import { db, t } from "@/db";
+import { databaseKey, db, t } from "@/db";
 import { defaultSettings, type Settings } from "./site";
 
 export const getSettings = unstable_cache(
@@ -10,6 +10,6 @@ export const getSettings = unstable_cache(
     for (const row of rows) if (row.key in merged) Object.assign(merged[row.key], row.value);
     return merged as unknown as Settings;
   },
-  ["settings"],
+  [databaseKey, "settings"],
   { tags: ["content"], revalidate: 600 },
 );

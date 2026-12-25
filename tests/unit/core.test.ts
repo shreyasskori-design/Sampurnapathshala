@@ -44,5 +44,5 @@ describe("admin forms", () => {
 describe("content facts", () => {
   it("has twenty steps in five phases", () => { expect(totalSteps).toBe(20); expect(phases).toHaveLength(5); });
   it("measures real distances", () => expect(distanceFromHome(places["united-kingdom"])).toBeGreaterThan(7900));
-  it("formats fees", () => { expect(formatFees({ tuitionMin: null, tuitionMax: null, currency: "GBP" })).toBeNull(); expect(formatFees({ tuitionMin: 20000, tuitionMax: 30000, currency: "GBP" })).toBe("GBP 20,000 to 30,000 a year"); expect(formatFees({ tuitionMin: 0, tuitionMax: null, currency: "EUR" })).toBe("No tuition fee"); });
+  it("formats fees", () => { expect(formatFees({ tuitionMin: null, tuitionMax: null, currency: "GBP" })).toBeNull(); expect(formatFees({ tuitionMin: 20000, tuitionMax: 30000, currency: "GBP" })).toBe("GBP 20,000 to 30,000 a year"); expect(formatFees({ tuitionMin: 0, tuitionMax: null, currency: "EUR" })).toBe("No extra tuition fee"); expect(formatFees({ tuitionMin: null, tuitionMax: 3943, currency: "EUR" })).toBe("Up to EUR 3,943 a year"); });
 });

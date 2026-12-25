@@ -53,10 +53,10 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="wrap pb-[clamp(4.5rem,9vw,8.5rem)]" aria-labelledby="destinations">
+      {countries.length > 0 && <section className="wrap pb-[clamp(4.5rem,9vw,8.5rem)]" aria-labelledby="destinations">
         <h2 id="destinations" className="h-section mb-10 max-w-[18ch]">Where could you study?</h2>
         <DestinationIndex countries={countries.map(({ slug, name, summary }) => ({ slug, name, summary }))} />
-      </section>
+      </section>}
 
       <section className="section bg-sky" aria-labelledby="find">
         <div className="wrap">

@@ -164,7 +164,7 @@ If you press "Show the map", Google may set its own cookies. If you play a video
 
 Use "Cookie settings" at the foot of the page when analytics is in use. You can also clear or block cookies in your browser.` },
 
-  { slug: "disclaimer", title: "Disclaimer", intro: "What this information is, and what it cannot be.", body: `
+  { slug: "disclaimer", title: "Disclaimer", intro: "What the information on this site is, and what it cannot promise.", body: `
 ## General information
 
 This website gives general information about studying abroad. It is not legal, immigration, financial or tax advice, and it cannot replace the official source.

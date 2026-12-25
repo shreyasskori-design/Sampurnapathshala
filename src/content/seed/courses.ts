@@ -51,7 +51,7 @@ export const courses = [
     ["Nursing", "Public health", "Physiotherapy", "Healthcare management", "Nutrition", "Pharmacy", "Psychology"],
     "Biology at Class 12 for most clinical bachelor's programmes. Clinical courses usually ask for higher English scores than others.",
     ["Nursing", "Public health", "Hospital administration", "Rehabilitation", "Health research"],
-    "Registration rules differ by country. Check both the country where you will study and India's own council if you plan to return."),
+    "Registration rules differ by country. Check with the regulator in the country where you plan to work, and with India's own council if you plan to return."),
   c(7, "medicine", "Medicine", degree,
     "The longest route on this list, and the one where checking the rules first matters most.",
     "Medicine abroad needs careful planning. Entry is competitive, places for international students are limited, and practising in India afterwards has its own conditions. In some countries, such as the United States and Canada, medicine is a postgraduate degree.",

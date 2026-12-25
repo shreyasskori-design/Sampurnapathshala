@@ -32,19 +32,19 @@ export default async function Enquiry({ params }: { params: Promise<{ id: string
             <details className="mt-5 text-[.95rem] text-slate"><summary>Consent given {formatDateTime(e.consentAt)}</summary><p className="mt-2">{e.consentText}</p><p className="mt-2">Marketing emails: {e.marketingConsent ? "agreed" : "not agreed"}</p></details>
           </Card>
           <Card title="Notes and history">
-            <ActionForm action={addNote} button="Add note" hidden={{ id }}><textarea name="body" required rows={3} aria-label="New note" placeholder="What was discussed, and what happens next?" className="field" /></ActionForm>
+            <ActionForm key={notes.length} action={addNote} button="Add note" hidden={{ id }}><textarea name="body" required rows={3} aria-label="New note" placeholder="What was discussed, and what happens next?" className="field" /></ActionForm>
             <ol className="mt-6 space-y-5 border-l-[3px] border-line pl-5">{notes.map(({ n, by }) => <li key={n.id}><p className="text-sm text-slate">{by ?? "Former user"}, {formatDateTime(n.createdAt)}</p><p className={`whitespace-pre-wrap break-words ${n.kind === "status" ? "font-semibold" : ""}`}>{n.body}</p></li>)}<li><p className="text-sm text-slate">{formatDateTime(e.createdAt)}</p><p className="font-semibold">Enquiry received</p></li></ol>
           </Card>
         </div>
         <div className="space-y-6">
-          <Card title="Progress"><ActionForm key={`${e.status}-${e.assignedTo}-${e.followUpOn}`} action={updateEnquiry} button="Save progress" hidden={{ id }}>
+          <Card title="Progress"><ActionForm key={`p${meetings.length}`} action={updateEnquiry} button="Save progress" hidden={{ id }}>
             <label className="block font-semibold">Status<select name="status" defaultValue={e.status} className="field mt-1.5 font-normal">{Object.entries(enquiryStatuses).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
             <label className="block font-semibold">Counsellor<select name="assignedTo" defaultValue={e.assignedTo ?? ""} className="field mt-1.5 font-normal"><option value="">Not assigned</option>{people}</select></label>
             <label className="block font-semibold">Follow up on<input name="followUpOn" type="date" defaultValue={e.followUpOn ?? ""} className="field mt-1.5 font-normal" /></label>
           </ActionForm></Card>
           <Card title="Consultations">
             {meetings.length > 0 && <ul className="mb-6">{meetings.map(({ a, by }) => <li key={a.id} className="border-b py-3"><p className="font-semibold">{formatDateTime(a.startsAt)}</p><p className="text-slate">{[a.mode, by, a.status].filter(Boolean).join(", ")}</p>{a.details && <p className="break-words">{a.details}</p>}{a.status === "scheduled" && <form action={setAppointmentStatus} className="mt-2 flex flex-wrap gap-2"><input type="hidden" name="id" value={a.id} /><input type="hidden" name="back" value={`/admin/enquiries/${id}`} />{["completed", "missed", "cancelled"].map((s) => <button key={s} name="status" value={s} className="text-sm font-semibold capitalize text-blue underline">{s}</button>)}</form>}</li>)}</ul>}
-            <ActionForm action={addAppointment} button="Schedule consultation" hidden={{ id }}>
+            <ActionForm key={`a${meetings.length}`} action={addAppointment} button="Schedule consultation" hidden={{ id }}>
               <label className="block font-semibold">Date and time (IST)<input name="startsAt" type="datetime-local" required className="field mt-1.5 font-normal" /></label>
               <label className="block font-semibold">How<select name="mode" className="field mt-1.5 font-normal"><option value="phone">Phone</option><option value="video">Video</option><option value="office">At the office</option></select></label>
               <label className="block font-semibold">Counsellor<select name="counsellorId" defaultValue={e.assignedTo ?? me.id} className="field mt-1.5 font-normal">{people}</select></label>

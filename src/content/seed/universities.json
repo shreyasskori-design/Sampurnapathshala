@@ -1,1 +1,2426 @@
-[]
+[
+  {
+    "slug": "university-of-manchester",
+    "name": "University of Manchester",
+    "countrySlug": "united-kingdom",
+    "city": "Manchester",
+    "website": "https://www.manchester.ac.uk",
+    "overview": "A UK university in Manchester with undergraduate, master's and doctoral study across science, engineering, medicine, business, law and the humanities.",
+    "levels": [
+      "undergraduate",
+      "postgraduate",
+      "doctoral"
+    ],
+    "areas": [
+      "computer-science",
+      "engineering",
+      "data-science",
+      "business-management",
+      "finance",
+      "accounting",
+      "law",
+      "medicine",
+      "healthcare",
+      "architecture",
+      "social-sciences",
+      "sciences"
+    ],
+    "intakes": [
+      "September"
+    ],
+    "tuitionMin": 41400,
+    "tuitionMax": 41400,
+    "currency": "GBP",
+    "tuitionNote": "International fee for the MSc Advanced Computer Science, 2027 entry. Other courses differ.",
+    "entryRequirements": "For the MSc Advanced Computer Science: from India, a First with Distinction with at least 65%.",
+    "englishRequirements": "IELTS 7.0 with 6.5 in each part (MSc Advanced Computer Science).",
+    "deadlines": "MSc Advanced Computer Science, staged deadlines: 6 November 2026, 1 January, 26 February and 21 May 2027.",
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "MSc Advanced Computer Science",
+        "area": "computer-science",
+        "level": "postgraduate",
+        "duration": "12 months",
+        "url": "https://www.manchester.ac.uk/study/masters/courses/list/21573/msc-advanced-computer-science/"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Manchester: MSc Advanced Computer Science",
+        "url": "https://www.manchester.ac.uk/study/masters/courses/list/21573/msc-advanced-computer-science/",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "Manchester: undergraduate courses 2027",
+        "url": "https://www.manchester.ac.uk/study/undergraduate/courses/2027/",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "university-of-birmingham",
+    "name": "University of Birmingham",
+    "countrySlug": "united-kingdom",
+    "city": "Birmingham",
+    "website": "https://www.birmingham.ac.uk",
+    "overview": "A UK university in Birmingham offering taught and research degrees in business, computing, engineering, law, medicine, health and the sciences.",
+    "levels": [
+      "undergraduate",
+      "postgraduate",
+      "doctoral"
+    ],
+    "areas": [
+      "computer-science",
+      "data-science",
+      "business-management",
+      "finance",
+      "accounting",
+      "law",
+      "engineering",
+      "medicine",
+      "healthcare",
+      "media-communication",
+      "social-sciences",
+      "sciences"
+    ],
+    "intakes": [
+      "September",
+      "January"
+    ],
+    "tuitionMin": null,
+    "tuitionMax": null,
+    "currency": "GBP",
+    "tuitionNote": "The 2027 international fee was not shown on the course page we read.",
+    "entryRequirements": "MSc Computer Science (conversion course): a 2:1 honours degree in any subject other than computing.",
+    "englishRequirements": "IELTS 6.5 with 6.0 in each part (MSc Computer Science).",
+    "deadlines": null,
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "MSc Computer Science (conversion)",
+        "area": "computer-science",
+        "level": "postgraduate",
+        "duration": "1 year",
+        "url": "https://www.birmingham.ac.uk/study/postgraduate/subjects/computer-science-and-data-science-courses/computer-science-msc"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Birmingham: Computer Science MSc",
+        "url": "https://www.birmingham.ac.uk/study/postgraduate/subjects/computer-science-and-data-science-courses/computer-science-msc",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "Birmingham: postgraduate subjects",
+        "url": "https://www.birmingham.ac.uk/study/postgraduate/subjects",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "university-of-leeds",
+    "name": "University of Leeds",
+    "countrySlug": "united-kingdom",
+    "city": "Leeds",
+    "website": "https://www.leeds.ac.uk",
+    "overview": "A UK university in Leeds with undergraduate and master's courses in business, finance, analytics, design, media and science.",
+    "levels": [
+      "undergraduate",
+      "postgraduate"
+    ],
+    "areas": [
+      "business-management",
+      "data-science",
+      "finance",
+      "accounting",
+      "law",
+      "design",
+      "media-communication",
+      "sciences"
+    ],
+    "intakes": [
+      "September"
+    ],
+    "tuitionMin": 34400,
+    "tuitionMax": 34400,
+    "currency": "GBP",
+    "tuitionNote": "International fee for the MSc Business Analytics and Decision Sciences, 2027/28. Other courses differ.",
+    "entryRequirements": "MSc Business Analytics and Decision Sciences: a 2:1 honours degree or equivalent.",
+    "englishRequirements": "IELTS 6.5 with 6.0 in each part (MSc Business Analytics and Decision Sciences).",
+    "deadlines": null,
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "MSc Business Analytics and Decision Sciences",
+        "area": "data-science",
+        "level": "postgraduate",
+        "duration": "12 months",
+        "url": "https://courses.leeds.ac.uk/g503/business-analytics-and-decision-sciences-msc"
+      },
+      {
+        "title": "BSc Accounting and Finance",
+        "area": "accounting",
+        "level": "undergraduate",
+        "duration": null,
+        "url": "https://courses.leeds.ac.uk/f834/accounting-and-finance-bsc"
+      },
+      {
+        "title": "MSc Law and Finance",
+        "area": "law",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://courses.leeds.ac.uk/g085/law-and-finance-msc"
+      },
+      {
+        "title": "MA Communication and Media",
+        "area": "media-communication",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://courses.leeds.ac.uk/g636/communication-and-media-ma"
+      },
+      {
+        "title": "MA Design",
+        "area": "design",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://courses.leeds.ac.uk/a672/design-ma"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Leeds: Business Analytics and Decision Sciences MSc",
+        "url": "https://courses.leeds.ac.uk/g503/business-analytics-and-decision-sciences-msc",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "university-of-glasgow",
+    "name": "University of Glasgow",
+    "countrySlug": "united-kingdom",
+    "city": "Glasgow",
+    "website": "https://www.gla.ac.uk",
+    "overview": "A Scottish university in Glasgow with degrees in computing, engineering, medicine, law, accountancy, health and the social sciences.",
+    "levels": [
+      "undergraduate",
+      "postgraduate"
+    ],
+    "areas": [
+      "data-science",
+      "artificial-intelligence",
+      "computer-science",
+      "engineering",
+      "business-management",
+      "finance",
+      "accounting",
+      "law",
+      "medicine",
+      "healthcare",
+      "media-communication",
+      "social-sciences",
+      "sciences"
+    ],
+    "intakes": [
+      "September"
+    ],
+    "tuitionMin": 34815,
+    "tuitionMax": 34815,
+    "currency": "GBP",
+    "tuitionNote": "International fee for the MSc Data Science and Artificial Intelligence, 2027-28. A £2,000 deposit applies. Other courses differ.",
+    "entryRequirements": null,
+    "englishRequirements": "IELTS 6.5 overall, with specific minimums in each part, for the MSc Data Science and Artificial Intelligence.",
+    "deadlines": "International applications for this course are handled in rounds. See the course page.",
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "MSc Data Science and Artificial Intelligence",
+        "area": "data-science",
+        "level": "postgraduate",
+        "duration": "12 months",
+        "url": "https://www.gla.ac.uk/postgraduate/taught/data-science-artificial-intelligence/"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Glasgow: Data Science and Artificial Intelligence",
+        "url": "https://www.gla.ac.uk/postgraduate/taught/data-science-artificial-intelligence/",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "Glasgow: undergraduate degrees 2027",
+        "url": "https://www.gla.ac.uk/undergraduate/degrees/",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "university-of-surrey",
+    "name": "University of Surrey",
+    "countrySlug": "united-kingdom",
+    "city": "Guildford",
+    "website": "https://www.surrey.ac.uk",
+    "overview": "A UK university in Guildford with master's courses in hotel, events and business management.",
+    "levels": [
+      "undergraduate",
+      "postgraduate"
+    ],
+    "areas": [
+      "hospitality",
+      "business-management"
+    ],
+    "intakes": [
+      "February",
+      "September"
+    ],
+    "tuitionMin": 20700,
+    "tuitionMax": 20700,
+    "currency": "GBP",
+    "tuitionNote": "Overseas fee for the MSc International Hotel Management, 2027-28. Other courses differ.",
+    "entryRequirements": "MSc International Hotel Management: a 2:2 UK honours degree or a recognised equivalent.",
+    "englishRequirements": "IELTS 6.5 with 6.0 in each part (MSc International Hotel Management).",
+    "deadlines": "Overseas applications for September 2027 close on 23 July 2027. February 2027 is closed.",
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "MSc International Hotel Management",
+        "area": "hospitality",
+        "level": "postgraduate",
+        "duration": "1 year",
+        "url": "https://www.surrey.ac.uk/postgraduate/international-hotel-management-msc"
+      },
+      {
+        "title": "MSc International Events Management",
+        "area": "hospitality",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://www.surrey.ac.uk/postgraduate/international-events-management-msc"
+      },
+      {
+        "title": "MSc International Business Management",
+        "area": "business-management",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://www.surrey.ac.uk/postgraduate/international-business-management-msc"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Surrey: International Hotel Management MSc",
+        "url": "https://www.surrey.ac.uk/postgraduate/international-hotel-management-msc",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "kings-college-london",
+    "name": "King's College London",
+    "countrySlug": "united-kingdom",
+    "city": "London",
+    "website": "https://www.kcl.ac.uk",
+    "overview": "A university in London. Its Dickson Poon School of Law offers the Master of Laws (LLM).",
+    "levels": [
+      "postgraduate"
+    ],
+    "areas": [
+      "law"
+    ],
+    "intakes": [],
+    "tuitionMin": 40600,
+    "tuitionMax": 40600,
+    "currency": "GBP",
+    "tuitionNote": "International full-time fee for the Master of Laws LLM, 2027/28. A £2,000 deposit applies. Other courses differ.",
+    "entryRequirements": "LLM: a high 2:1 (at least 65%) in law, or a degree with at least 70% law content. Some professional experience routes exist.",
+    "englishRequirements": "English language band B. See King's for the matching test scores.",
+    "deadlines": "Applications are partly held and compared together, so some decisions come after February.",
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "Master of Laws LLM",
+        "area": "law",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://www.kcl.ac.uk/study/postgraduate-taught/courses/master-of-laws-llm/fees"
+      }
+    ],
+    "sources": [
+      {
+        "label": "King's: LLM fees",
+        "url": "https://www.kcl.ac.uk/study/postgraduate-taught/courses/master-of-laws-llm/fees",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "King's: LLM entry requirements",
+        "url": "https://www.kcl.ac.uk/study/postgraduate-taught/courses/master-of-laws-llm/requirements",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "university-of-the-arts-london",
+    "name": "University of the Arts London",
+    "countrySlug": "united-kingdom",
+    "city": "London",
+    "website": "https://www.arts.ac.uk",
+    "overview": "A London university for art, design, fashion and communication.",
+    "levels": [
+      "postgraduate"
+    ],
+    "areas": [
+      "design",
+      "media-communication"
+    ],
+    "intakes": [
+      "September"
+    ],
+    "tuitionMin": 31510,
+    "tuitionMax": 31510,
+    "currency": "GBP",
+    "tuitionNote": "International fee for the MA Design for Visual Communication, 2027/28. Other courses differ.",
+    "entryRequirements": "MA Design for Visual Communication: an honours degree showing aptitude in graphic design or a related practice, plus a portfolio and video task.",
+    "englishRequirements": "IELTS 6.5 with 5.5 in each part (MA Design for Visual Communication).",
+    "deadlines": "MA Design for Visual Communication: round 1 closed on 1 December 2026; round 2 closes on 17 February 2027.",
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "MA Design for Visual Communication",
+        "area": "design",
+        "level": "postgraduate",
+        "duration": "12 months",
+        "url": "https://www.arts.ac.uk/subjects/communication-and-graphic-design/postgraduate/ma-design-for-visual-communication-lcc"
+      },
+      {
+        "title": "MA Design Management",
+        "area": "design",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://www.arts.ac.uk/subjects/business-and-management-and-science/postgraduate/ma-design-management-lcc"
+      }
+    ],
+    "sources": [
+      {
+        "label": "UAL: MA Design for Visual Communication",
+        "url": "https://www.arts.ac.uk/subjects/communication-and-graphic-design/postgraduate/ma-design-for-visual-communication-lcc",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "arizona-state-university",
+    "name": "Arizona State University",
+    "countrySlug": "united-states",
+    "city": "Tempe",
+    "website": "https://www.asu.edu",
+    "overview": "A public university in Arizona. Its computing school offers master's degrees in computer science, artificial intelligence and data science.",
+    "levels": [
+      "undergraduate",
+      "postgraduate"
+    ],
+    "areas": [
+      "computer-science",
+      "artificial-intelligence",
+      "data-science",
+      "engineering"
+    ],
+    "intakes": [],
+    "tuitionMin": 40234,
+    "tuitionMax": 43750,
+    "currency": "USD",
+    "tuitionNote": "International base tuition per year: $40,234 undergraduate and $43,750 graduate. The page's year labels conflict, so confirm the year.",
+    "entryRequirements": "MS Computer Science: GPA of 3.25.",
+    "englishRequirements": "Average scores of admitted computing graduate students, not minimums: IELTS 7, TOEFL 90, PTE 65, Duolingo 115.",
+    "deadlines": "Fall and spring starts. MS Computer Science: 1 December (fall), 1 August (spring). MS Artificial Intelligence: 15 December, 15 August. MS Data Science: 15 January, 15 September.",
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "MS Computer Science",
+        "area": "computer-science",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://scai.engineering.asu.edu/graduate-admissions/"
+      },
+      {
+        "title": "MS Artificial Intelligence",
+        "area": "artificial-intelligence",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://scai.engineering.asu.edu/graduate-admissions/"
+      },
+      {
+        "title": "MS Data Science, Analytics and Engineering",
+        "area": "data-science",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://scai.engineering.asu.edu/graduate-admissions/"
+      }
+    ],
+    "sources": [
+      {
+        "label": "ASU: tuition",
+        "url": "https://students.asu.edu/yourtuition",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "ASU: computing graduate admissions",
+        "url": "https://scai.engineering.asu.edu/graduate-admissions/",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "northeastern-university",
+    "name": "Northeastern University",
+    "countrySlug": "united-states",
+    "city": "Boston",
+    "website": "https://www.northeastern.edu",
+    "overview": "A university based in Boston with master's degrees in computer science and artificial intelligence.",
+    "levels": [
+      "postgraduate"
+    ],
+    "areas": [
+      "computer-science",
+      "artificial-intelligence"
+    ],
+    "intakes": [],
+    "tuitionMin": null,
+    "tuitionMax": null,
+    "currency": "USD",
+    "tuitionNote": "MS Computer Science in Boston: $61,504 for the whole 2-year programme.",
+    "entryRequirements": null,
+    "englishRequirements": null,
+    "deadlines": "Fall and spring starts. Check the programme page for dates.",
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "MS Computer Science",
+        "area": "computer-science",
+        "level": "postgraduate",
+        "duration": "2 years",
+        "url": "https://graduate.northeastern.edu/programs/mscs-computer-science/master-of-science-in-computer-science-boston/"
+      },
+      {
+        "title": "MS Artificial Intelligence",
+        "area": "artificial-intelligence",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://graduate.northeastern.edu/programs/ms-artificial-intelligence/master-of-science-in-artificial-intelligence/"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Northeastern: MS Computer Science, Boston",
+        "url": "https://graduate.northeastern.edu/programs/mscs-computer-science/master-of-science-in-computer-science-boston/",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "Northeastern: MS Artificial Intelligence",
+        "url": "https://graduate.northeastern.edu/programs/ms-artificial-intelligence/master-of-science-in-artificial-intelligence/",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "university-of-texas-at-dallas",
+    "name": "University of Texas at Dallas",
+    "countrySlug": "united-states",
+    "city": "Richardson",
+    "website": "https://www.utdallas.edu",
+    "overview": "A public university in Richardson, Texas, offering 93 master's and doctoral programmes, including a STEM-designated MS in business analytics and AI.",
+    "levels": [
+      "postgraduate",
+      "doctoral"
+    ],
+    "areas": [
+      "data-science",
+      "artificial-intelligence",
+      "business-management"
+    ],
+    "intakes": [],
+    "tuitionMin": null,
+    "tuitionMax": null,
+    "currency": "USD",
+    "tuitionNote": null,
+    "entryRequirements": "Graduate study: GPA of 3.0. Three-year bachelor's degrees are considered.",
+    "englishRequirements": "Graduate study: IELTS 6.5, TOEFL 80 (4 on the new scale), PTE 67 or Duolingo 105.",
+    "deadlines": null,
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "MS Business Analytics and Artificial Intelligence",
+        "area": "data-science",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://academics.utdallas.edu/fact-sheets/jindal/ms-business-analytics-and-artificial-intelligence/"
+      }
+    ],
+    "sources": [
+      {
+        "label": "UT Dallas: MS Business Analytics and AI",
+        "url": "https://academics.utdallas.edu/fact-sheets/jindal/ms-business-analytics-and-artificial-intelligence/",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "UT Dallas: international graduate applicants",
+        "url": "https://graduate-admissions.utdallas.edu/apply-to-ut-dallas/international-students/",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "university-of-illinois-urbana-champaign",
+    "name": "University of Illinois Urbana-Champaign",
+    "countrySlug": "united-states",
+    "city": "Urbana-Champaign",
+    "website": "https://illinois.edu",
+    "overview": "A public research university in Illinois with a wide catalogue of bachelor's, master's and doctoral programmes, from engineering and computing to business, law, media and medicine.",
+    "levels": [
+      "undergraduate",
+      "postgraduate",
+      "doctoral",
+      "certificate"
+    ],
+    "areas": [
+      "engineering",
+      "computer-science",
+      "data-science",
+      "business-management",
+      "accounting",
+      "finance",
+      "law",
+      "hospitality",
+      "architecture",
+      "design",
+      "media-communication",
+      "medicine",
+      "healthcare",
+      "social-sciences",
+      "sciences"
+    ],
+    "intakes": [],
+    "tuitionMin": 42248,
+    "tuitionMax": 53078,
+    "currency": "USD",
+    "tuitionNote": "Undergraduate international tuition and fees, 2026-27, depending on the programme. Food and housing are estimated at $15,858 more.",
+    "entryRequirements": null,
+    "englishRequirements": null,
+    "deadlines": null,
+    "scholarships": null,
+    "programmes": [],
+    "sources": [
+      {
+        "label": "Illinois: undergraduate tuition",
+        "url": "https://www.admissions.illinois.edu/tuition/",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "Illinois: 2026-27 programme catalogue",
+        "url": "https://catalog.illinois.edu/degree-programs/",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "university-of-british-columbia",
+    "name": "University of British Columbia",
+    "countrySlug": "canada",
+    "city": "Vancouver",
+    "website": "https://www.ubc.ca",
+    "overview": "A public research university in Vancouver with bachelor's degrees in arts, science, applied science, commerce, nursing and music.",
+    "levels": [
+      "undergraduate"
+    ],
+    "areas": [
+      "engineering",
+      "business-management",
+      "healthcare",
+      "sciences",
+      "social-sciences"
+    ],
+    "intakes": [
+      "September"
+    ],
+    "tuitionMin": 43041,
+    "tuitionMax": 66678,
+    "currency": "CAD",
+    "tuitionNote": "International undergraduate fees per 30 credits for students starting from summer 2026, for six programmes: Music (lowest) to Commerce (highest). Student fees are extra.",
+    "entryRequirements": null,
+    "englishRequirements": "IELTS 6.5 with 6.0 in each part, TOEFL 90 or PTE 65.",
+    "deadlines": "Undergraduate applications for September 2027 close on 15 January 2027.",
+    "scholarships": "The deadline for the International Scholars programme was 2 December 2026.",
+    "programmes": [
+      {
+        "title": "Bachelor of Commerce",
+        "area": "business-management",
+        "level": "undergraduate",
+        "duration": null,
+        "url": "https://vancouver.calendar.ubc.ca/fees/tuition-fees/undergraduate"
+      },
+      {
+        "title": "Bachelor of Applied Science (Engineering)",
+        "area": "engineering",
+        "level": "undergraduate",
+        "duration": null,
+        "url": "https://vancouver.calendar.ubc.ca/fees/tuition-fees/undergraduate"
+      },
+      {
+        "title": "Bachelor of Science",
+        "area": "sciences",
+        "level": "undergraduate",
+        "duration": null,
+        "url": "https://vancouver.calendar.ubc.ca/fees/tuition-fees/undergraduate"
+      },
+      {
+        "title": "Bachelor of Science in Nursing",
+        "area": "healthcare",
+        "level": "undergraduate",
+        "duration": null,
+        "url": "https://vancouver.calendar.ubc.ca/fees/tuition-fees/undergraduate"
+      }
+    ],
+    "sources": [
+      {
+        "label": "UBC: undergraduate tuition",
+        "url": "https://vancouver.calendar.ubc.ca/fees/tuition-fees/undergraduate",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "UBC: dates and deadlines",
+        "url": "https://you.ubc.ca/applying-ubc/dates-deadlines/",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "UBC: English requirements",
+        "url": "https://you.ubc.ca/applying-ubc/requirements/english-language-competency/",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "university-of-waterloo",
+    "name": "University of Waterloo",
+    "countrySlug": "canada",
+    "city": "Waterloo",
+    "website": "https://uwaterloo.ca",
+    "overview": "A Canadian university in Ontario with co-op options and undergraduate programmes in engineering, computing, mathematics, accounting, architecture and health.",
+    "levels": [
+      "undergraduate"
+    ],
+    "areas": [
+      "computer-science",
+      "engineering",
+      "finance",
+      "accounting",
+      "business-management",
+      "architecture",
+      "design",
+      "healthcare",
+      "sciences",
+      "social-sciences"
+    ],
+    "intakes": [
+      "September"
+    ],
+    "tuitionMin": 51000,
+    "tuitionMax": 75000,
+    "currency": "CAD",
+    "tuitionNote": "Estimated tuition and incidental fees for two terms, for students starting in September 2026. Books and supplies are extra.",
+    "entryRequirements": null,
+    "englishRequirements": null,
+    "deadlines": "September 2027: Engineering 15 January 2027; other programmes 1 February 2027.",
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "Computer Science",
+        "area": "computer-science",
+        "level": "undergraduate",
+        "duration": null,
+        "url": "https://uwaterloo.ca/future-students/financing/tuition"
+      },
+      {
+        "title": "Engineering, Software Engineering",
+        "area": "engineering",
+        "level": "undergraduate",
+        "duration": null,
+        "url": "https://uwaterloo.ca/future-students/financing/tuition"
+      },
+      {
+        "title": "Accounting and Financial Management",
+        "area": "accounting",
+        "level": "undergraduate",
+        "duration": null,
+        "url": "https://uwaterloo.ca/future-students/financing/tuition"
+      },
+      {
+        "title": "Architecture",
+        "area": "architecture",
+        "level": "undergraduate",
+        "duration": null,
+        "url": "https://uwaterloo.ca/future-students/financing/tuition"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Waterloo: first-year tuition",
+        "url": "https://uwaterloo.ca/future-students/financing/tuition",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "Waterloo: deadlines",
+        "url": "https://uwaterloo.ca/future-students/admissions/deadlines",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "university-of-toronto",
+    "name": "University of Toronto",
+    "countrySlug": "canada",
+    "city": "Toronto",
+    "website": "https://www.utoronto.ca",
+    "overview": "A three-campus university in the Toronto area with undergraduate study in arts, science, engineering, commerce, architecture and information.",
+    "levels": [
+      "undergraduate"
+    ],
+    "areas": [
+      "engineering",
+      "business-management",
+      "architecture",
+      "design",
+      "sciences",
+      "social-sciences"
+    ],
+    "intakes": [
+      "September"
+    ],
+    "tuitionMin": 54053,
+    "tuitionMax": 76075,
+    "currency": "CAD",
+    "tuitionNote": "International undergraduate fees, 2026-27, including CAD 948 health cover. Fees for 2027-28 come out in summer 2027.",
+    "entryRequirements": "Grade 12 with English. Requirements vary by programme and school system.",
+    "englishRequirements": "IELTS 6.5 with 6.0 in each part, Duolingo 120 or PTE 65. TOEFL uses a new scale for tests from 21 January 2026.",
+    "deadlines": "Undergraduate applications for 2027-28 close on 15 January 2027.",
+    "scholarships": "The Lester B. Pearson International Scholarship covers tuition and living costs for four years. Admission awards are considered automatically.",
+    "programmes": [
+      {
+        "title": "Applied Science and Engineering",
+        "area": "engineering",
+        "level": "undergraduate",
+        "duration": null,
+        "url": "https://future.utoronto.ca/media/1081/download"
+      },
+      {
+        "title": "Commerce and Management",
+        "area": "business-management",
+        "level": "undergraduate",
+        "duration": null,
+        "url": "https://future.utoronto.ca/media/1081/download"
+      },
+      {
+        "title": "Architecture, Landscape and Design",
+        "area": "architecture",
+        "level": "undergraduate",
+        "duration": null,
+        "url": "https://future.utoronto.ca/media/1081/download"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Toronto: 2027-28 International Admissions Bulletin",
+        "url": "https://future.utoronto.ca/media/1081/download",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "university-of-alberta",
+    "name": "University of Alberta",
+    "countrySlug": "canada",
+    "city": "Edmonton",
+    "website": "https://www.ualberta.ca",
+    "overview": "A Canadian public university in Alberta with undergraduate programmes in business, engineering, computing, science, arts and nursing.",
+    "levels": [
+      "undergraduate"
+    ],
+    "areas": [
+      "business-management",
+      "engineering",
+      "computer-science",
+      "healthcare",
+      "sciences",
+      "social-sciences"
+    ],
+    "intakes": [
+      "September"
+    ],
+    "tuitionMin": 22795,
+    "tuitionMax": 52700,
+    "currency": "CAD",
+    "tuitionNote": "International undergraduate tuition for Fall 2027 entry, held at the same rate for years 1 to 4. The lowest figure is for a French-language campus.",
+    "entryRequirements": null,
+    "englishRequirements": "IELTS 6.5 with 6.0 in each part, PTE 61 with 60 in each skill, or Duolingo 120 with no subscore below 100.",
+    "deadlines": "Most programmes close on 1 March 2027. Scholarship applications close on 10 January 2027.",
+    "scholarships": "International Admission Scholarship up to CAD 10,000; Regional Excellence Scholarship up to CAD 5,000; President's International Distinction Scholarship of CAD 120,000 over four years (25 a year).",
+    "programmes": [
+      {
+        "title": "Business (Alberta School of Business)",
+        "area": "business-management",
+        "level": "undergraduate",
+        "duration": null,
+        "url": "https://www.ualberta.ca/en/admissions/media-library/international/viewbook-international_8-5x11_digital_spreads.pdf"
+      },
+      {
+        "title": "Engineering",
+        "area": "engineering",
+        "level": "undergraduate",
+        "duration": null,
+        "url": "https://www.ualberta.ca/en/admissions/media-library/international/viewbook-international_8-5x11_digital_spreads.pdf"
+      },
+      {
+        "title": "BSc Computing Science",
+        "area": "computer-science",
+        "level": "undergraduate",
+        "duration": null,
+        "url": "https://www.ualberta.ca/en/admissions/media-library/international/viewbook-international_8-5x11_digital_spreads.pdf"
+      },
+      {
+        "title": "Nursing",
+        "area": "healthcare",
+        "level": "undergraduate",
+        "duration": null,
+        "url": "https://www.ualberta.ca/en/admissions/media-library/international/viewbook-international_8-5x11_digital_spreads.pdf"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Alberta: international viewbook 2027",
+        "url": "https://www.ualberta.ca/en/admissions/media-library/international/viewbook-international_8-5x11_digital_spreads.pdf",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "humber-polytechnic",
+    "name": "Humber Polytechnic",
+    "countrySlug": "canada",
+    "city": "Toronto",
+    "website": "https://humber.ca",
+    "overview": "A polytechnic in Toronto offering diplomas, certificates, Ontario graduate certificates and degrees.",
+    "levels": [
+      "undergraduate",
+      "postgraduate",
+      "diploma",
+      "certificate"
+    ],
+    "areas": [
+      "finance",
+      "business-management",
+      "media-communication"
+    ],
+    "intakes": [
+      "January",
+      "September"
+    ],
+    "tuitionMin": null,
+    "tuitionMax": null,
+    "currency": "CAD",
+    "tuitionNote": null,
+    "entryRequirements": null,
+    "englishRequirements": null,
+    "deadlines": null,
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "Financial Technology (Ontario graduate certificate)",
+        "area": "finance",
+        "level": "certificate",
+        "duration": "2 semesters",
+        "url": "https://humber.ca/explore-programs/programs/financial-technology"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Humber: Financial Technology",
+        "url": "https://humber.ca/explore-programs/programs/financial-technology",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "university-of-melbourne",
+    "name": "University of Melbourne",
+    "countrySlug": "australia",
+    "city": "Melbourne",
+    "website": "https://www.unimelb.edu.au",
+    "overview": "An Australian university in Melbourne with study in business, engineering, computing, law, medicine, design and the sciences.",
+    "levels": [
+      "undergraduate",
+      "postgraduate"
+    ],
+    "areas": [
+      "computer-science",
+      "engineering",
+      "business-management",
+      "law",
+      "medicine",
+      "healthcare",
+      "architecture",
+      "design",
+      "social-sciences",
+      "sciences"
+    ],
+    "intakes": [
+      "March",
+      "July"
+    ],
+    "tuitionMin": 68480,
+    "tuitionMax": 68480,
+    "currency": "AUD",
+    "tuitionNote": "First-year fee for the Master of Information Technology, indicative for 2027. Other courses differ.",
+    "entryRequirements": "Master of Information Technology: a bachelor's degree in any subject with an average of 65%, plus one programming subject.",
+    "englishRequirements": null,
+    "deadlines": null,
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "Master of Information Technology",
+        "area": "computer-science",
+        "level": "postgraduate",
+        "duration": "2 years (shorter with relevant study)",
+        "url": "https://study.unimelb.edu.au/find/courses/graduate/master-of-information-technology/"
+      },
+      {
+        "title": "Juris Doctor",
+        "area": "law",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://study.unimelb.edu.au/find/courses/graduate/juris-doctor/"
+      },
+      {
+        "title": "Doctor of Medicine",
+        "area": "medicine",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://study.unimelb.edu.au/find/courses/graduate/doctor-of-medicine/"
+      },
+      {
+        "title": "Master of Engineering Management",
+        "area": "engineering",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://study.unimelb.edu.au/find/courses/graduate/master-of-engineering-management/"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Melbourne: Master of IT fees",
+        "url": "https://study.unimelb.edu.au/find/courses/graduate/master-of-information-technology/fees/",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "Melbourne: Master of IT entry requirements",
+        "url": "https://study.unimelb.edu.au/find/courses/graduate/master-of-information-technology/entry-requirements/",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "Melbourne: undergraduate courses",
+        "url": "https://study.unimelb.edu.au/study-with-us/undergraduate-courses",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "monash-university",
+    "name": "Monash University",
+    "countrySlug": "australia",
+    "city": "Melbourne",
+    "website": "https://www.monash.edu",
+    "overview": "An Australian university in Melbourne with graduate courses in business, IT, engineering, health, law, design and media.",
+    "levels": [
+      "undergraduate",
+      "postgraduate",
+      "certificate"
+    ],
+    "areas": [
+      "data-science",
+      "artificial-intelligence",
+      "computer-science",
+      "business-management",
+      "finance",
+      "accounting",
+      "engineering",
+      "medicine",
+      "healthcare",
+      "law",
+      "architecture",
+      "design",
+      "media-communication",
+      "social-sciences"
+    ],
+    "intakes": [
+      "February",
+      "July"
+    ],
+    "tuitionMin": 57540,
+    "tuitionMax": 57540,
+    "currency": "AUD",
+    "tuitionNote": "International fee for the Master of Data Science per full-time year, 2027. Other courses differ.",
+    "entryRequirements": "Most graduate courses ask for a bachelor's degree with an average of 60% or 65%.",
+    "englishRequirements": "IELTS 6.5 with 6.0 in each part, or PTE 58 with 50 in each skill (Master of Data Science).",
+    "deadlines": null,
+    "scholarships": "International Study Grants of up to AUD 10,000 are listed on the course page.",
+    "programmes": [
+      {
+        "title": "Master of Data Science",
+        "area": "data-science",
+        "level": "postgraduate",
+        "duration": "1.5 or 2 years",
+        "url": "https://www.monash.edu/study/courses/find-a-course/data-science-c6004?international=true"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Monash: Master of Data Science",
+        "url": "https://www.monash.edu/study/courses/find-a-course/data-science-c6004?international=true",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "Monash: international graduate course guide",
+        "url": "https://www.monash.edu/__data/assets/pdf_file/0010/3945205/graduate-international-course-guide.pdf",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "unsw-sydney",
+    "name": "UNSW Sydney",
+    "countrySlug": "australia",
+    "city": "Sydney",
+    "website": "https://www.unsw.edu.au",
+    "overview": "An Australian university in Sydney with degrees in business, engineering, computing, law, medicine, architecture, design and media.",
+    "levels": [
+      "undergraduate",
+      "postgraduate",
+      "doctoral",
+      "diploma",
+      "certificate"
+    ],
+    "areas": [
+      "computer-science",
+      "data-science",
+      "engineering",
+      "business-management",
+      "finance",
+      "accounting",
+      "law",
+      "medicine",
+      "healthcare",
+      "architecture",
+      "design",
+      "media-communication",
+      "social-sciences",
+      "sciences"
+    ],
+    "intakes": [],
+    "tuitionMin": 65500,
+    "tuitionMax": 65500,
+    "currency": "AUD",
+    "tuitionNote": "First-year fee for the Master of Information Technology, indicative for 2027; AUD 136,500 for the full programme. Other courses differ.",
+    "entryRequirements": null,
+    "englishRequirements": "Most programmes: IELTS 6.5 with 6.0 in each part. Many business, law and engineering programmes ask for 7.0.",
+    "deadlines": "The Master of Information Technology can start in Term 1, 2 or 3.",
+    "scholarships": "International Scientia Coursework Scholarship (up to full tuition, or AUD 20,000 a year); Australia's Global University Award (AUD 10,000); International Student Award (20% of tuition, eligible countries only).",
+    "programmes": [
+      {
+        "title": "Master of Information Technology",
+        "area": "computer-science",
+        "level": "postgraduate",
+        "duration": "2 years",
+        "url": "https://www.unsw.edu.au/study/postgraduate/master-of-information-technology"
+      }
+    ],
+    "sources": [
+      {
+        "label": "UNSW: Master of Information Technology",
+        "url": "https://www.unsw.edu.au/study/postgraduate/master-of-information-technology",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "UNSW: 2027 international guide",
+        "url": "https://www.unsw.edu.au/content/dam/pdfs/future-students/2027-INT-Guide.pdf",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "university-of-queensland",
+    "name": "University of Queensland",
+    "countrySlug": "australia",
+    "city": "Brisbane",
+    "website": "https://www.uq.edu.au",
+    "overview": "An Australian university in Brisbane with degrees in business, engineering, computing, medicine, law, tourism, design and journalism.",
+    "levels": [
+      "undergraduate",
+      "postgraduate"
+    ],
+    "areas": [
+      "data-science",
+      "computer-science",
+      "engineering",
+      "business-management",
+      "finance",
+      "law",
+      "medicine",
+      "healthcare",
+      "hospitality",
+      "architecture",
+      "design",
+      "media-communication",
+      "social-sciences"
+    ],
+    "intakes": [],
+    "tuitionMin": 60952,
+    "tuitionMax": 60952,
+    "currency": "AUD",
+    "tuitionNote": "International fee for the Master of Data Science, 2027. Other courses differ.",
+    "entryRequirements": null,
+    "englishRequirements": "Standard requirement: IELTS 6.5 with 6.0 in each part. Some programmes ask for more.",
+    "deadlines": null,
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "Master of Data Science",
+        "area": "data-science",
+        "level": "postgraduate",
+        "duration": "1.5 or 2 years",
+        "url": "https://study.uq.edu.au/study-options/programs/master-data-science-5660?year=2027"
+      },
+      {
+        "title": "Master of Tourism, Hotel and Event Management",
+        "area": "hospitality",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://study.uq.edu.au/study-options/programs/master-tourism-hotel-and-event-management-5585"
+      },
+      {
+        "title": "Bachelor of Tourism, Hospitality and Event Management",
+        "area": "hospitality",
+        "level": "undergraduate",
+        "duration": null,
+        "url": "https://study.uq.edu.au/study-options/programs/bachelor-tourism-hospitality-and-event-management-2473"
+      }
+    ],
+    "sources": [
+      {
+        "label": "UQ: Master of Data Science",
+        "url": "https://study.uq.edu.au/study-options/programs/master-data-science-5660?year=2027",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "UQ: international guide 2027",
+        "url": "https://study.uq.edu.au/sites/default/files/2023-05/international-guide-undergraduate-postgraduate.pdf",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "university-of-auckland",
+    "name": "University of Auckland",
+    "countrySlug": "new-zealand",
+    "city": "Auckland",
+    "website": "https://www.auckland.ac.nz",
+    "overview": "New Zealand university in Auckland with postgraduate study in science, engineering, business, law, architecture, design, education and health.",
+    "levels": [
+      "postgraduate"
+    ],
+    "areas": [
+      "data-science",
+      "engineering",
+      "business-management",
+      "accounting",
+      "law",
+      "medicine",
+      "healthcare",
+      "architecture",
+      "design",
+      "social-sciences",
+      "sciences"
+    ],
+    "intakes": [
+      "March",
+      "July"
+    ],
+    "tuitionMin": 44329,
+    "tuitionMax": 86560,
+    "currency": "NZD",
+    "tuitionNote": "Estimated postgraduate international fees for 2027: lowest for the teaching diploma, highest for some medical and health courses. Science, engineering, design and architecture are NZD 58,257.",
+    "entryRequirements": null,
+    "englishRequirements": null,
+    "deadlines": "Master of Data Science starts on 1 March and 19 July 2027; the longer version starts in March only.",
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "Master of Data Science",
+        "area": "data-science",
+        "level": "postgraduate",
+        "duration": null,
+        "url": null
+      }
+    ],
+    "sources": [
+      {
+        "label": "Auckland: postgraduate international fees",
+        "url": "https://www.auckland.ac.nz/en/study/fees-and-money-matters/tuition-fees/international-student-fees/postgraduate-international-fees.html",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "university-of-otago",
+    "name": "University of Otago",
+    "countrySlug": "new-zealand",
+    "city": "Dunedin",
+    "website": "https://www.otago.ac.nz",
+    "overview": "New Zealand university in Dunedin with science degrees including computer science and data science.",
+    "levels": [
+      "undergraduate"
+    ],
+    "areas": [
+      "computer-science",
+      "data-science",
+      "sciences"
+    ],
+    "intakes": [],
+    "tuitionMin": 44520,
+    "tuitionMax": 50925,
+    "currency": "NZD",
+    "tuitionNote": "Annual international fees for the Bachelor of Science, 2027. Computer Science is NZD 47,145 and Data Science NZD 47,250.",
+    "entryRequirements": null,
+    "englishRequirements": null,
+    "deadlines": "Starts in Semester 1 or Semester 2.",
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "Bachelor of Science (Computer Science)",
+        "area": "computer-science",
+        "level": "undergraduate",
+        "duration": "3 years",
+        "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences"
+      },
+      {
+        "title": "Bachelor of Science (Data Science)",
+        "area": "data-science",
+        "level": "undergraduate",
+        "duration": "3 years",
+        "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Otago: international science fees",
+        "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "university-of-canterbury",
+    "name": "University of Canterbury",
+    "countrySlug": "new-zealand",
+    "city": "Christchurch",
+    "website": "https://www.canterbury.ac.nz",
+    "overview": "New Zealand university in Christchurch with taught master's degrees in AI, data science, engineering, business, finance, health and product design.",
+    "levels": [
+      "postgraduate"
+    ],
+    "areas": [
+      "artificial-intelligence",
+      "data-science",
+      "computer-science",
+      "engineering",
+      "business-management",
+      "finance",
+      "accounting",
+      "law",
+      "healthcare",
+      "design",
+      "media-communication",
+      "social-sciences"
+    ],
+    "intakes": [],
+    "tuitionMin": null,
+    "tuitionMax": null,
+    "currency": "NZD",
+    "tuitionNote": "Fees for the whole programme, 2027: Artificial Intelligence, Applied Data Science, Professional Accounting and Commerce are NZD 59,400 (180 points); engineering master's NZD 54,600 (120 points); Public Health NZD 71,400 (180 points).",
+    "entryRequirements": null,
+    "englishRequirements": null,
+    "deadlines": null,
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "Master of Artificial Intelligence",
+        "area": "artificial-intelligence",
+        "level": "postgraduate",
+        "duration": "180 points",
+        "url": "https://www.canterbury.ac.nz/study/getting-started/study-and-living-costs/study-costs/international-tuition-fees/masters"
+      },
+      {
+        "title": "Master of Applied Data Science",
+        "area": "data-science",
+        "level": "postgraduate",
+        "duration": "180 points",
+        "url": "https://www.canterbury.ac.nz/study/getting-started/study-and-living-costs/study-costs/international-tuition-fees/masters"
+      },
+      {
+        "title": "Master of Professional Accounting",
+        "area": "accounting",
+        "level": "postgraduate",
+        "duration": "180 points",
+        "url": "https://www.canterbury.ac.nz/study/getting-started/study-and-living-costs/study-costs/international-tuition-fees/masters"
+      },
+      {
+        "title": "Master of Financial Engineering",
+        "area": "finance",
+        "level": "postgraduate",
+        "duration": "180 points",
+        "url": "https://www.canterbury.ac.nz/study/getting-started/study-and-living-costs/study-costs/international-tuition-fees/masters"
+      },
+      {
+        "title": "Master of Public Health",
+        "area": "healthcare",
+        "level": "postgraduate",
+        "duration": "180 points",
+        "url": "https://www.canterbury.ac.nz/study/getting-started/study-and-living-costs/study-costs/international-tuition-fees/masters"
+      },
+      {
+        "title": "Master of Civil Engineering",
+        "area": "engineering",
+        "level": "postgraduate",
+        "duration": "120 points",
+        "url": "https://www.canterbury.ac.nz/study/getting-started/study-and-living-costs/study-costs/international-tuition-fees/masters"
+      },
+      {
+        "title": "Master of Strategic Communication",
+        "area": "media-communication",
+        "level": "postgraduate",
+        "duration": "180 points",
+        "url": "https://www.canterbury.ac.nz/study/getting-started/study-and-living-costs/study-costs/international-tuition-fees/masters"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Canterbury: international master's fees",
+        "url": "https://www.canterbury.ac.nz/study/getting-started/study-and-living-costs/study-costs/international-tuition-fees/masters",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "technical-university-of-munich",
+    "name": "Technical University of Munich",
+    "countrySlug": "germany",
+    "city": "Munich",
+    "website": "https://www.tum.de",
+    "overview": "A German technical university in Munich with degrees in informatics, engineering, design and management.",
+    "levels": [
+      "undergraduate",
+      "postgraduate"
+    ],
+    "areas": [
+      "computer-science",
+      "engineering",
+      "business-management"
+    ],
+    "intakes": [],
+    "tuitionMin": 4600,
+    "tuitionMax": 13600,
+    "currency": "EUR",
+    "tuitionNote": "Yearly fees for students from outside the EU from winter 2027/28: €4,600 or €6,800 for most bachelor's and €9,200 or €13,600 for most master's. Waivers are possible.",
+    "entryRequirements": null,
+    "englishRequirements": null,
+    "deadlines": "MSc Informatics: 1 February to 31 May for winter, 1 October to 30 November for summer.",
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "MSc Informatics",
+        "area": "computer-science",
+        "level": "postgraduate",
+        "duration": "4 semesters",
+        "url": "https://www.tum.de/en/studies/degree-programs/detail/informatics-master-of-science-msc"
+      },
+      {
+        "title": "BSc Management and Technology",
+        "area": "business-management",
+        "level": "undergraduate",
+        "duration": null,
+        "url": "https://www.tum.de/en/studies/degree-programs/detail/management-and-technology-bachelor-of-science-bsc"
+      },
+      {
+        "title": "MSc Mechanical Engineering",
+        "area": "engineering",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://www.ed.tum.de/en/ed/studies/degree-programs/mechanical-engineering-m-sc/"
+      }
+    ],
+    "sources": [
+      {
+        "label": "TUM: tuition fees",
+        "url": "https://www.tum.de/en/studies/fees/tuition",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "TUM: MSc Informatics",
+        "url": "https://www.tum.de/en/studies/degree-programs/detail/informatics-master-of-science-msc",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "heidelberg-university",
+    "name": "Heidelberg University",
+    "countrySlug": "germany",
+    "city": "Heidelberg",
+    "website": "https://www.uni-heidelberg.de",
+    "overview": "A German university in Heidelberg with faculties of medicine, law, economics and social sciences, engineering sciences, mathematics and computer science.",
+    "levels": [
+      "undergraduate",
+      "postgraduate"
+    ],
+    "areas": [
+      "computer-science",
+      "data-science",
+      "engineering",
+      "medicine",
+      "law",
+      "social-sciences",
+      "sciences"
+    ],
+    "intakes": [],
+    "tuitionMin": 3000,
+    "tuitionMax": 3000,
+    "currency": "EUR",
+    "tuitionNote": "€1,500 per semester for students from outside the EU on bachelor's and consecutive master's courses, plus about €170 semester fee.",
+    "entryRequirements": null,
+    "englishRequirements": null,
+    "deadlines": null,
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "MSc Data and Computer Science (taught in English)",
+        "area": "data-science",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://www.mathinf.uni-heidelberg.de/en/studies/application-master-programs"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Heidelberg: financing your studies",
+        "url": "https://www.uni-heidelberg.de/en/study/international-studies/study-in-heidelberg/financing-your-studies",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "Heidelberg: mathematics and computer science master's",
+        "url": "https://www.mathinf.uni-heidelberg.de/en/studies/application-master-programs",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "Heidelberg: faculties",
+        "url": "https://www.uni-heidelberg.de/en/institutions/faculties",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "rwth-aachen-university",
+    "name": "RWTH Aachen University",
+    "countrySlug": "germany",
+    "city": "Aachen",
+    "website": "https://www.rwth-aachen.de",
+    "overview": "A German technical university in Aachen with several master's degrees taught entirely in English.",
+    "levels": [
+      "postgraduate"
+    ],
+    "areas": [
+      "data-science",
+      "engineering",
+      "business-management"
+    ],
+    "intakes": [],
+    "tuitionMin": 0,
+    "tuitionMax": 0,
+    "currency": "EUR",
+    "tuitionNote": "No extra tuition for students from outside the EU; everyone pays the semester fee. Check the programme page, because some specialist programmes may charge separately.",
+    "entryRequirements": "Transcripts, a module catalogue and a CV are required for master's applications. Some programmes also ask for the GRE.",
+    "englishRequirements": null,
+    "deadlines": "Applications from outside the EU for winter 2027/28 opened on 1 December 2026 for open-admission master's programmes.",
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "MSc Data Science",
+        "area": "data-science",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://www.informatik.rwth-aachen.de/cms/informatik/studium/Im-Studium/~bweyqy/Master-Data-Science/?lidx=1"
+      }
+    ],
+    "sources": [
+      {
+        "label": "RWTH Aachen: financing your studies",
+        "url": "https://www.rwth-aachen.de/cms/root/studium/vor-dem-studium/internationale-studieninteressierte/organisation-des-studienaufenthaltes/~bqmn/internationale-studierende/?lidx=1",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "RWTH Aachen: international master's applicants",
+        "url": "https://www.rwth-aachen.de/cms/root/studium/vor-dem-studium/bewerbung-um-einen-studienplatz/master-bewerbung/~dqml/bewerbung-master-internationale/?lidx=1",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "universite-paris-saclay",
+    "name": "Université Paris-Saclay",
+    "countrySlug": "france",
+    "city": "Gif-sur-Yvette",
+    "website": "https://www.universite-paris-saclay.fr",
+    "overview": "A French public university south of Paris offering national bachelor's and master's degrees.",
+    "levels": [
+      "undergraduate",
+      "postgraduate"
+    ],
+    "areas": [
+      "sciences"
+    ],
+    "intakes": [],
+    "tuitionMin": 2902,
+    "tuitionMax": 3950,
+    "currency": "EUR",
+    "tuitionNote": "Rates for students from outside the EU, 2026-27: €2,902 at bachelor's level and €3,950 at master's level. Some students are exempt.",
+    "entryRequirements": null,
+    "englishRequirements": null,
+    "deadlines": null,
+    "scholarships": "International Master's Scholarship: €10,000 a year plus up to €900 for travel, for eligible students under 30 enrolling in France for the first time.",
+    "programmes": [],
+    "sources": [
+      {
+        "label": "Paris-Saclay: tuition fees",
+        "url": "https://www.universite-paris-saclay.fr/en/admission/tuition-fees",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "Paris-Saclay: International Master's Scholarships",
+        "url": "https://www.universite-paris-saclay.fr/en/admission/bourses-et-aides-financieres/international-masters-scholarships-program",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "hec-paris",
+    "name": "HEC Paris",
+    "countrySlug": "france",
+    "city": "Jouy-en-Josas",
+    "website": "https://www.hec.edu",
+    "overview": "A French business school near Paris offering a Master in Management.",
+    "levels": [
+      "postgraduate"
+    ],
+    "areas": [
+      "business-management"
+    ],
+    "intakes": [],
+    "tuitionMin": 29485,
+    "tuitionMax": 29485,
+    "currency": "EUR",
+    "tuitionNote": "Master in Management, 2027/28: €58,970 in total, plus €2,500 for international students. A deposit of €8,000 and an application fee of €180 apply.",
+    "entryRequirements": "Master in Management: a bachelor's degree of at least 3 years.",
+    "englishRequirements": null,
+    "deadlines": "Remaining Master in Management rounds: 17 February and 28 April 2027.",
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "Master in Management",
+        "area": "business-management",
+        "level": "postgraduate",
+        "duration": "2 years",
+        "url": "https://www.hec.edu/en/master-s-programs/master-management/fees-and-financing"
+      }
+    ],
+    "sources": [
+      {
+        "label": "HEC Paris: fees",
+        "url": "https://www.hec.edu/en/master-s-programs/master-management/fees-and-financing",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "HEC Paris: admissions",
+        "url": "https://www.hec.edu/en/master-s-programs/master-management/admissions",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "essec-business-school",
+    "name": "ESSEC Business School",
+    "countrySlug": "france",
+    "city": "Cergy",
+    "website": "https://www.essec.edu",
+    "overview": "A French business school in Cergy. Its data science and business AI master's is run with CentraleSupélec.",
+    "levels": [
+      "postgraduate"
+    ],
+    "areas": [
+      "data-science",
+      "artificial-intelligence",
+      "business-management"
+    ],
+    "intakes": [],
+    "tuitionMin": 13965,
+    "tuitionMax": 34180,
+    "currency": "EUR",
+    "tuitionNote": "Master in Data Sciences and Business AI, 2027 intake: €34,180 in total for the 1-year track and €50,345 for the 2-year track (year 1 €13,965, year 2 €30,000, plus other charges).",
+    "entryRequirements": null,
+    "englishRequirements": null,
+    "deadlines": null,
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "Master in Data Sciences and Business AI",
+        "area": "data-science",
+        "level": "postgraduate",
+        "duration": "1 or 2 years",
+        "url": "https://www.essec.edu/en/program/master-data-sciences-business-analytics/?tab=financing"
+      }
+    ],
+    "sources": [
+      {
+        "label": "ESSEC: Master in Data Sciences and Business AI",
+        "url": "https://www.essec.edu/en/program/master-data-sciences-business-analytics/?tab=financing",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "trinity-college-dublin",
+    "name": "Trinity College Dublin",
+    "countrySlug": "ireland",
+    "city": "Dublin",
+    "website": "https://www.tcd.ie",
+    "overview": "An Irish university in the centre of Dublin with courses in business, engineering, computing, law, medicine, health and the sciences.",
+    "levels": [
+      "undergraduate",
+      "postgraduate",
+      "diploma",
+      "certificate"
+    ],
+    "areas": [
+      "computer-science",
+      "data-science",
+      "engineering",
+      "business-management",
+      "law",
+      "medicine",
+      "healthcare",
+      "social-sciences",
+      "sciences"
+    ],
+    "intakes": [
+      "September"
+    ],
+    "tuitionMin": null,
+    "tuitionMax": null,
+    "currency": "EUR",
+    "tuitionNote": null,
+    "entryRequirements": "MSc Computer Science (Data Science): a 2.1 honours degree in computing or similar.",
+    "englishRequirements": "English Band B for the MSc Computer Science (Data Science). See Trinity for the matching test scores.",
+    "deadlines": "MSc Computer Science (Data Science): 31 January 2027. There are 30 places.",
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "MSc Computer Science (Data Science)",
+        "area": "data-science",
+        "level": "postgraduate",
+        "duration": "1 year",
+        "url": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---data-science--mscpgraddip/"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Trinity: Computer Science, Data Science",
+        "url": "https://www.tcd.ie/courses/postgraduate/courses/computer-science---data-science--mscpgraddip/",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "Trinity: undergraduate courses",
+        "url": "https://www.tcd.ie/courses/undergraduate/a-z-of-ug-courses/",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "Trinity: postgraduate fees and course list",
+        "url": "https://www.tcd.ie/courses/postgraduate/fees/",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "university-college-dublin",
+    "name": "University College Dublin",
+    "countrySlug": "ireland",
+    "city": "Dublin",
+    "website": "https://www.ucd.ie",
+    "overview": "An Irish university in Dublin with study in business, engineering, computing, data science, medicine and the sciences.",
+    "levels": [
+      "undergraduate",
+      "postgraduate"
+    ],
+    "areas": [
+      "data-science",
+      "computer-science",
+      "artificial-intelligence",
+      "engineering",
+      "business-management",
+      "finance",
+      "medicine",
+      "sciences"
+    ],
+    "intakes": [
+      "September"
+    ],
+    "tuitionMin": 28280,
+    "tuitionMax": 28280,
+    "currency": "EUR",
+    "tuitionNote": "Non-EU fee per year for the MSc Data and Computational Science, as shown on the course page. Other courses differ.",
+    "entryRequirements": "MSc Data and Computational Science: an upper second class degree in a highly quantitative subject. Bachelor's applicants from India need Standard XII with set averages, for example 80% for Commerce and Engineering.",
+    "englishRequirements": "IELTS 6.5 with 6.0 in each part, TOEFL 90 or PTE 63.",
+    "deadlines": null,
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "MSc Data and Computational Science",
+        "area": "data-science",
+        "level": "postgraduate",
+        "duration": "1 year",
+        "url": "https://www.ucd.ie/courses/msc-data-computational"
+      },
+      {
+        "title": "MSc Advanced Artificial Intelligence",
+        "area": "artificial-intelligence",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://www.ucd.ie/science/t4media/ucdscience_grad_courses.pdf"
+      },
+      {
+        "title": "MSc Financial Mathematics",
+        "area": "finance",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://www.ucd.ie/science/t4media/ucdscience_grad_courses.pdf"
+      }
+    ],
+    "sources": [
+      {
+        "label": "UCD: Data and Computational Science",
+        "url": "https://www.ucd.ie/courses/msc-data-computational",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "UCD: entry requirements for India",
+        "url": "https://www.ucd.ie/global/study-at-ucd/studyatucd-india/entryrequirements-india/",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "UCD: English requirements",
+        "url": "https://www.ucd.ie/registry/prospectivestudents/admissions/policiesandgeneralregulations/generalrequirements/minimumenglishlanguagerequirements/",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "UCD: science master's 2027",
+        "url": "https://www.ucd.ie/science/t4media/ucdscience_grad_courses.pdf",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "university-of-galway",
+    "name": "University of Galway",
+    "countrySlug": "ireland",
+    "city": "Galway",
+    "website": "https://www.universityofgalway.ie",
+    "overview": "An Irish university on the west coast with study in business, law, engineering, computing, medicine and health.",
+    "levels": [
+      "undergraduate",
+      "postgraduate",
+      "doctoral",
+      "certificate"
+    ],
+    "areas": [
+      "data-science",
+      "computer-science",
+      "artificial-intelligence",
+      "engineering",
+      "business-management",
+      "law",
+      "medicine",
+      "healthcare",
+      "hospitality"
+    ],
+    "intakes": [
+      "September"
+    ],
+    "tuitionMin": 29450,
+    "tuitionMax": 29450,
+    "currency": "EUR",
+    "tuitionNote": "Total non-EU fee for the MSc Computer Science (Data Analytics), as shown on the course page. It includes a €150 levy.",
+    "entryRequirements": "MSc Computer Science (Data Analytics): a strong honours degree in computer science, or in science or engineering with enough computing.",
+    "englishRequirements": "IELTS 6.5 with 6.5 in writing and 6.0 elsewhere, TOEFL 88 or PTE 61 (MSc Computer Science, Data Analytics).",
+    "deadlines": null,
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "MSc Computer Science (Data Analytics)",
+        "area": "data-science",
+        "level": "postgraduate",
+        "duration": "1 year",
+        "url": "https://www.universityofgalway.ie/courses/taught-postgraduate-courses/msc-in-computer-science-data-analytics.html"
+      },
+      {
+        "title": "Law (BCL) and Business",
+        "area": "law",
+        "level": "undergraduate",
+        "duration": null,
+        "url": "https://www.universityofgalway.ie/courses/undergraduate-courses/law-business.html"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Galway: Computer Science, Data Analytics",
+        "url": "https://www.universityofgalway.ie/courses/taught-postgraduate-courses/msc-in-computer-science-data-analytics.html",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "Galway: undergraduate courses",
+        "url": "https://www.universityofgalway.ie/courses/undergraduate-courses/",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "rcsi-university-of-medicine-and-health-sciences",
+    "name": "RCSI University of Medicine and Health Sciences",
+    "countrySlug": "ireland",
+    "city": "Dublin",
+    "website": "https://www.rcsi.com",
+    "overview": "An Irish health sciences university in Dublin teaching medicine, pharmacy and physiotherapy.",
+    "levels": [
+      "undergraduate"
+    ],
+    "areas": [
+      "medicine",
+      "healthcare"
+    ],
+    "intakes": [
+      "September"
+    ],
+    "tuitionMin": 62000,
+    "tuitionMax": 62000,
+    "currency": "EUR",
+    "tuitionNote": "Non-EU school-leaver fee for Medicine, 2027/28, plus a one-time €135 registration fee. Fees usually rise each year.",
+    "entryRequirements": "Medicine, from CBSE or CISCE: at least 90% across five Grade 12 subjects for the 5-year track, or 80% for the 6-year track, with at least 75% in chemistry, biology and physics or mathematics. Students who plan to practise in India should check the National Medical Commission rules first.",
+    "englishRequirements": "IELTS 6.5 with 6.0 in each part, from one sitting.",
+    "deadlines": null,
+    "scholarships": "Self-funded non-EU students with an offer can apply for the International Consilio Manuque Medicine Scholarship.",
+    "programmes": [
+      {
+        "title": "Medicine (undergraduate entry)",
+        "area": "medicine",
+        "level": "undergraduate",
+        "duration": "5 or 6 years",
+        "url": "https://www.rcsi.com/dublin/undergraduate/medicine/fees-and-funding"
+      },
+      {
+        "title": "Pharmacy",
+        "area": "healthcare",
+        "level": "undergraduate",
+        "duration": null,
+        "url": "https://www.rcsi.com/dublin/undergraduate/pharmacy/fees-and-funding"
+      },
+      {
+        "title": "Physiotherapy",
+        "area": "healthcare",
+        "level": "undergraduate",
+        "duration": null,
+        "url": "https://www.rcsi.com/dublin/undergraduate/physiotherapy/fees-and-funding"
+      }
+    ],
+    "sources": [
+      {
+        "label": "RCSI: Medicine fees",
+        "url": "https://www.rcsi.com/dublin/undergraduate/medicine/fees-and-funding",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "RCSI: Medicine entry requirements",
+        "url": "https://www.rcsi.com/dublin/undergraduate/medicine/entry-requirements",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "politecnico-di-milano",
+    "name": "Politecnico di Milano",
+    "countrySlug": "italy",
+    "city": "Milan",
+    "website": "https://www.polimi.it",
+    "overview": "An Italian technical university in Milan for engineering, architecture and design.",
+    "levels": [
+      "postgraduate"
+    ],
+    "areas": [
+      "engineering",
+      "computer-science",
+      "architecture",
+      "design"
+    ],
+    "intakes": [
+      "September",
+      "February"
+    ],
+    "tuitionMin": null,
+    "tuitionMax": 3943,
+    "currency": "EUR",
+    "tuitionNote": "The maximum fee is €3,943.04 a year. Certain master's students from outside the EU pay the maximum.",
+    "entryRequirements": "Master's: a bachelor's degree in a closely related subject. A different-field BSc does not qualify, and minimum grades apply for some countries.",
+    "englishRequirements": "Proof of English is required for every programme. A certificate that your degree was taught in English may be accepted.",
+    "deadlines": "Architecture and Design, September 2027: 28 January 2027 (some building programmes follow other dates). Engineering has several calls for September and February.",
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "MSc Computer Science and Engineering",
+        "area": "computer-science",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://www.polimi.it/en/education/laurea-magistrale-programmes/programme-detail/computer-science-and-engineering"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Politecnico di Milano: deadlines",
+        "url": "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-magistrale/foreign-qualification/deadlines",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "Politecnico di Milano: requirements",
+        "url": "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-magistrale/foreign-qualification/requirements",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "Politecnico di Milano: Computer Science and Engineering",
+        "url": "https://www.polimi.it/en/education/laurea-magistrale-programmes/programme-detail/computer-science-and-engineering",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "university-of-bologna",
+    "name": "University of Bologna",
+    "countrySlug": "italy",
+    "city": "Bologna",
+    "website": "https://www.unibo.it",
+    "overview": "An Italian public university in Bologna with study in medicine, law, economics, engineering, architecture and the social sciences.",
+    "levels": [
+      "undergraduate",
+      "postgraduate",
+      "doctoral"
+    ],
+    "areas": [
+      "artificial-intelligence",
+      "engineering",
+      "business-management",
+      "law",
+      "medicine",
+      "healthcare",
+      "architecture",
+      "social-sciences"
+    ],
+    "intakes": [],
+    "tuitionMin": null,
+    "tuitionMax": null,
+    "currency": "EUR",
+    "tuitionNote": "Fees depend on family income. Reduced fixed fees exist for citizens of listed countries: for 2026/27, €1,200 a year for master's students from listed non-OECD countries, plus a €157.04 first instalment. Check that your country is on the list.",
+    "entryRequirements": null,
+    "englishRequirements": null,
+    "deadlines": null,
+    "scholarships": "Scholarships and fee exemptions can be requested before enrolling. Check the deadlines on the fees page.",
+    "programmes": [
+      {
+        "title": "Master's in Artificial Intelligence",
+        "area": "artificial-intelligence",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://corsi.unibo.it/2cycle/artificial-intelligence/how-to-enrol"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Bologna: fees and exemptions",
+        "url": "https://www.unibo.it/en/study/enrolment-fees-and-other-procedures/degree-programmes/tuition-fees-and-exemptions",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "Bologna: reduced fixed fee",
+        "url": "https://www.unibo.it/en/study/enrolment-fees-and-other-procedures/degree-programmes/tuition-fees-and-exemptions/reduced-fixed-fee-for-citizens-of-particularly-poor-and-developing-countries-or-non-eu-non-oecd-countries",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "Bologna: Artificial Intelligence enrolment",
+        "url": "https://corsi.unibo.it/2cycle/artificial-intelligence/how-to-enrol",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "Bologna: first cycle degrees",
+        "url": "https://www.unibo.it/en/study/first-and-single-cycle-degree",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "university-of-padua",
+    "name": "University of Padua",
+    "countrySlug": "italy",
+    "city": "Padua",
+    "website": "https://www.unipd.it",
+    "overview": "An Italian public university in Padua with a two-year master's in data science taught in English.",
+    "levels": [
+      "postgraduate"
+    ],
+    "areas": [
+      "data-science"
+    ],
+    "intakes": [
+      "October"
+    ],
+    "tuitionMin": 2950,
+    "tuitionMax": 2950,
+    "currency": "EUR",
+    "tuitionNote": "Fee for the MSc Data Science per year, as listed by the university. A €60 application fee and €212 deposit apply.",
+    "entryRequirements": "MSc Data Science: a bachelor's degree of at least 3 years with proven mathematics and computer science.",
+    "englishRequirements": "English at B2 level (MSc Data Science).",
+    "deadlines": "MSc Data Science, 2027/28: 1 March 2027 for students from outside the EU.",
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "MSc Data Science",
+        "area": "data-science",
+        "level": "postgraduate",
+        "duration": "2 years",
+        "url": "https://apply.unipd.it/courses/course/33-data-science"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Padua: Data Science",
+        "url": "https://apply.unipd.it/courses/course/33-data-science",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "delft-university-of-technology",
+    "name": "Delft University of Technology",
+    "countrySlug": "netherlands",
+    "city": "Delft",
+    "website": "https://www.tudelft.nl",
+    "overview": "A Dutch technical university in Delft with study in engineering, computer science, architecture and industrial design.",
+    "levels": [
+      "undergraduate",
+      "postgraduate"
+    ],
+    "areas": [
+      "computer-science",
+      "engineering",
+      "architecture",
+      "design"
+    ],
+    "intakes": [
+      "September"
+    ],
+    "tuitionMin": 20563,
+    "tuitionMax": 26479,
+    "currency": "EUR",
+    "tuitionNote": "Fees for students from outside the EU, 2027/28: €20,563 for a bachelor's and €26,479 for a master's.",
+    "entryRequirements": "MSc Computer Science: a bachelor's in computer science or a close field with good marks in key subjects, plus the GRE.",
+    "englishRequirements": null,
+    "deadlines": "MSc Computer Science: 15 January, for applicants from outside the EU with an international bachelor's degree.",
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "MSc Computer Science",
+        "area": "computer-science",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://www.tudelft.nl/en/education/programmes/masters/cs/msc-computer-science/admission-and-application/non-eu-efta-applicants-with-an-international-bachelor-degree"
+      }
+    ],
+    "sources": [
+      {
+        "label": "TU Delft: tuition fees",
+        "url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "TU Delft: MSc Computer Science admission",
+        "url": "https://www.tudelft.nl/en/education/programmes/masters/cs/msc-computer-science/admission-and-application/non-eu-efta-applicants-with-an-international-bachelor-degree",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "university-of-amsterdam",
+    "name": "University of Amsterdam",
+    "countrySlug": "netherlands",
+    "city": "Amsterdam",
+    "website": "https://www.uva.nl",
+    "overview": "A Dutch university in Amsterdam with faculties of economics and business, law, medicine, science, humanities and social sciences.",
+    "levels": [
+      "undergraduate",
+      "postgraduate"
+    ],
+    "areas": [
+      "data-science",
+      "business-management",
+      "law",
+      "medicine",
+      "social-sciences",
+      "sciences"
+    ],
+    "intakes": [
+      "September"
+    ],
+    "tuitionMin": null,
+    "tuitionMax": null,
+    "currency": "EUR",
+    "tuitionNote": "Students from outside the EU pay an institutional fee that differs by faculty. Check the university's fee page.",
+    "entryRequirements": null,
+    "englishRequirements": null,
+    "deadlines": null,
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "MSc Data Science and Business Analytics",
+        "area": "data-science",
+        "level": "postgraduate",
+        "duration": "12 months",
+        "url": "https://www.uva.nl/en/programmes/masters/data-science-and-business-analytics/application-and-admission/application-and-admission.html"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Amsterdam: tuition fees",
+        "url": "https://www.uva.nl/en/education/fees-and-funding/tuition-fees/tuition-fees.html",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "Amsterdam: Data Science and Business Analytics",
+        "url": "https://www.uva.nl/en/programmes/masters/data-science-and-business-analytics/application-and-admission/application-and-admission.html",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "university-of-groningen",
+    "name": "University of Groningen",
+    "countrySlug": "netherlands",
+    "city": "Groningen",
+    "website": "https://www.rug.nl",
+    "overview": "A Dutch university in Groningen with faculties including law and science and engineering, and a two-year master's in artificial intelligence.",
+    "levels": [
+      "undergraduate",
+      "postgraduate",
+      "doctoral"
+    ],
+    "areas": [
+      "artificial-intelligence",
+      "engineering",
+      "law",
+      "sciences"
+    ],
+    "intakes": [
+      "September"
+    ],
+    "tuitionMin": 24900,
+    "tuitionMax": 24900,
+    "currency": "EUR",
+    "tuitionNote": "Fee for students from outside the EU for the MSc Artificial Intelligence, 2027-28. Other courses differ.",
+    "entryRequirements": null,
+    "englishRequirements": null,
+    "deadlines": "MSc Artificial Intelligence: 1 May 2027 for a 1 September 2027 start. The university suggests applying earlier.",
+    "scholarships": "The page lists the NL Scholarship (€5,000) and the ASML scholarship (€5,000 a year).",
+    "programmes": [
+      {
+        "title": "MSc Artificial Intelligence",
+        "area": "artificial-intelligence",
+        "level": "postgraduate",
+        "duration": "2 years",
+        "url": "https://www.rug.nl/masters/artificial-intelligence/?lang=en"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Groningen: MSc Artificial Intelligence",
+        "url": "https://www.rug.nl/masters/artificial-intelligence/?lang=en",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "Groningen: bachelor's by faculty",
+        "url": "https://www.rug.nl/bachelors/by-faculty?lang=en",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "national-university-of-singapore",
+    "name": "National University of Singapore",
+    "countrySlug": "singapore",
+    "city": "Singapore",
+    "website": "https://www.nus.edu.sg",
+    "overview": "A Singapore university with study in computing, business, engineering, architecture, design, law, medicine and nursing.",
+    "levels": [
+      "undergraduate",
+      "postgraduate"
+    ],
+    "areas": [
+      "computer-science",
+      "artificial-intelligence",
+      "data-science",
+      "business-management",
+      "accounting",
+      "engineering",
+      "architecture",
+      "design",
+      "law",
+      "medicine",
+      "healthcare",
+      "sciences"
+    ],
+    "intakes": [
+      "August"
+    ],
+    "tuitionMin": null,
+    "tuitionMax": null,
+    "currency": "SGD",
+    "tuitionNote": "Master of Computing (Specialisations), August 2027 intake: SGD 69,215 including GST. An acceptance fee of SGD 6,921.50 is credited to tuition.",
+    "entryRequirements": null,
+    "englishRequirements": null,
+    "deadlines": "Master of Computing, August 2027: 31 January 2027.",
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "Master of Computing (Specialisations)",
+        "area": "computer-science",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://www.comp.nus.edu.sg/programmes/pg/mcs/application/"
+      },
+      {
+        "title": "Bachelor's in Architecture",
+        "area": "architecture",
+        "level": "undergraduate",
+        "duration": null,
+        "url": "https://cde.nus.edu.sg/undergraduate/programmes/"
+      },
+      {
+        "title": "Bachelor's in Industrial Design",
+        "area": "design",
+        "level": "undergraduate",
+        "duration": null,
+        "url": "https://cde.nus.edu.sg/undergraduate/programmes/"
+      }
+    ],
+    "sources": [
+      {
+        "label": "NUS: Master of Computing fees",
+        "url": "https://www.comp.nus.edu.sg/programmes/pg/mcs/scholarships/",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "NUS: Master of Computing applications",
+        "url": "https://www.comp.nus.edu.sg/programmes/pg/mcs/application/",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "NUS: undergraduate courses",
+        "url": "https://nus.edu.sg/oam/admissions/indicative-grade-profile",
+        "checkedOn": "2026-12-25"
+      },
+      {
+        "label": "NUS: design and engineering degrees",
+        "url": "https://cde.nus.edu.sg/undergraduate/programmes/",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  },
+  {
+    "slug": "nanyang-technological-university",
+    "name": "Nanyang Technological University",
+    "countrySlug": "singapore",
+    "city": "Singapore",
+    "website": "https://www.ntu.edu.sg",
+    "overview": "A Singapore university with master's degrees in business analytics, enterprise AI, engineering management and management.",
+    "levels": [
+      "postgraduate"
+    ],
+    "areas": [
+      "data-science",
+      "artificial-intelligence",
+      "business-management",
+      "engineering"
+    ],
+    "intakes": [
+      "July"
+    ],
+    "tuitionMin": 75210,
+    "tuitionMax": 75210,
+    "currency": "SGD",
+    "tuitionNote": "MSc Business Analytics, July 2027 intake: SGD 75,210 in total including GST. A SGD 610 one-time charge also applies.",
+    "entryRequirements": "MSc Business Analytics: a good bachelor's degree in any subject. GMAT or GRE is optional.",
+    "englishRequirements": "IELTS 6.5 or TOEFL 100, only if your degree was not taught in English (MSc Business Analytics).",
+    "deadlines": "MSc Business Analytics, remaining rounds: 31 January and 31 March 2027.",
+    "scholarships": null,
+    "programmes": [
+      {
+        "title": "MSc Business Analytics",
+        "area": "data-science",
+        "level": "postgraduate",
+        "duration": "1 year",
+        "url": "https://www.ntu.edu.sg/business/admissions/graduate-studies/msc-business-analytics/admissions"
+      },
+      {
+        "title": "MSc Enterprise Artificial Intelligence",
+        "area": "artificial-intelligence",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://www.ntu.edu.sg/pace/for-individuals/ntu-interdisciplinary-graduate-programme/Master-of-Science-In-Enterprise-Artificial-Intelligence-Programme"
+      },
+      {
+        "title": "MSc Engineering Management",
+        "area": "engineering",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://www.ntu.edu.sg/education/graduate-programme/master-of-science-in-engineering-management"
+      },
+      {
+        "title": "Master in Management",
+        "area": "business-management",
+        "level": "postgraduate",
+        "duration": null,
+        "url": "https://www.ntu.edu.sg/business/admissions/graduate-studies/master-in-management"
+      }
+    ],
+    "sources": [
+      {
+        "label": "NTU: MSc Business Analytics",
+        "url": "https://www.ntu.edu.sg/business/admissions/graduate-studies/msc-business-analytics/admissions",
+        "checkedOn": "2026-12-25"
+      }
+    ]
+  }
+]

@@ -134,7 +134,8 @@ export const formatDateTime = (d: Date | string | null | undefined) => (d ? `${d
 export function formatFees(u: { tuitionMin: number | null; tuitionMax: number | null; currency: string }) {
   if (u.tuitionMin == null && u.tuitionMax == null) return null;
   const f = (n: number) => `${u.currency} ${n.toLocaleString("en-US")}`;
-  if (u.tuitionMin === 0 && !u.tuitionMax) return "No tuition fee";
+  if (u.tuitionMin === 0 && !u.tuitionMax) return "No extra tuition fee";
+  if (u.tuitionMin == null) return `Up to ${f(u.tuitionMax!)} a year`;
   if (u.tuitionMin != null && u.tuitionMax != null && u.tuitionMin !== u.tuitionMax) return `${f(u.tuitionMin)} to ${u.tuitionMax.toLocaleString("en-US")} a year`;
-  return `${f((u.tuitionMin ?? u.tuitionMax)!)} a year`;
+  return `${f(u.tuitionMin)} a year`;
 }

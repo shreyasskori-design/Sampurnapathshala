@@ -1,1 +1,973 @@
-[]
+[
+ {
+  "slug": "united-kingdom",
+  "name": "United Kingdom",
+  "capital": "London",
+  "currency": "GBP",
+  "summary": "Shorter degrees with a clear focus on one subject: most bachelor's degrees take three years and most taught master's degrees take one.",
+  "whyStudy": [
+   "A full-time taught master's usually takes about one year, which means one year of fees and living costs.",
+   "Bachelor's degrees focus on your chosen subject from the start and usually take three years, or four in Scotland.",
+   "Many courses can include a year in industry or a year abroad.",
+   "Eligible graduates can apply for a Graduate visa to stay and work or look for work."
+  ],
+  "educationSystem": "Bachelor's degrees usually take 3 years (4 in Scotland); medicine and dentistry often take 5. A master's takes about 1 year and a PhD about 3 to 6 years. An International Foundation Year can prepare students for a bachelor's degree. Courses usually start in late September or early October.",
+  "popularCourses": [
+   "Business and Management",
+   "Computer Science",
+   "Data Science",
+   "Engineering",
+   "Finance",
+   "Law"
+  ],
+  "admissionRequirements": "Set by each university. Undergraduate applications go through UCAS, with up to five course choices, a personal statement and a reference. Most master's applications go directly to the university.",
+  "englishRequirements": "For the Student visa: CEFR level B2 for degree level and above, B1 below degree level. Each university sets its own scores, which are often higher.",
+  "tuition": "International students typically pay £11,400 to £38,000 a year for undergraduate courses and £9,000 to £30,000 for postgraduate courses, according to the British Council. Some courses cost more.",
+  "livingCosts": "The British Council estimates about £1,300 to £1,400 a month in London and £900 to £1,300 elsewhere. For the visa you must show £1,570 a month in London or £1,203 a month outside London, for up to 9 months.",
+  "scholarships": "GREAT Scholarships (at least £10,000 towards a one-year master's) and Chevening Scholarships (fully funded one-year master's) are open to Indian students. Many universities also have their own awards.",
+  "visa": "Student visa. The fee is £558, and you can apply up to 6 months before your course starts. Decisions usually take about 3 weeks from outside the UK. You also pay the healthcare surcharge of £776 for each year. You need an offer from a licensed student sponsor, and the money must have been held for at least 28 days in a row. On full-time degree courses at most universities you may work up to 20 hours a week in term time. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": "Graduate visa: 2 years if you apply on or before 31 December 2026, and 18 months if you apply on or after 1 January 2027. PhD graduates get 3 years. The fee is £937 plus a healthcare surcharge, usually £1,035 a year. It cannot be extended. In November 2026 the government said it plans a two-year visa for graduates of some universities, but has not published the details. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "timeline": [
+   {
+    "when": "15 October",
+    "what": "UCAS deadline for Oxford, Cambridge and most medicine, dentistry and veterinary courses"
+   },
+   {
+    "when": "January",
+    "what": "UCAS on-time deadline for most undergraduate courses; check UCAS for the exact date"
+   },
+   {
+    "when": "30 June",
+    "what": "Late UCAS deadline; applications after this go into Clearing"
+   },
+   {
+    "when": "Up to 6 months before the course",
+    "what": "Earliest you can apply for the Student visa from India"
+   },
+   {
+    "when": "September or October",
+    "what": "Most courses start"
+   }
+  ],
+  "faqs": [
+   {
+    "q": "How long is a master's degree in the UK?",
+    "a": "Usually about one year of full-time study."
+   },
+   {
+    "q": "Can I work while studying?",
+    "a": "On a full-time degree course at most universities, the limit is 20 hours a week in term time. Full-time work is allowed outside term time. Your visa states your own conditions."
+   },
+   {
+    "q": "How long can I stay after graduating?",
+    "a": "If you apply for the Graduate visa on or after 1 January 2027, it lasts 18 months, or 3 years with a PhD."
+   }
+  ],
+  "sources": [
+   {
+    "label": "GOV.UK: Student visa",
+    "url": "https://www.gov.uk/student-visa",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "GOV.UK: Student visa, money you need",
+    "url": "https://www.gov.uk/student-visa/money",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "GOV.UK: Student visa, knowledge of English",
+    "url": "https://www.gov.uk/student-visa/knowledge-of-english",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "GOV.UK: Immigration Rules, Appendix Student (work conditions)",
+    "url": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-student",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "GOV.UK: Healthcare surcharge",
+    "url": "https://www.gov.uk/healthcare-immigration-application/how-much-pay",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "GOV.UK: Graduate visa",
+    "url": "https://www.gov.uk/graduate-visa",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "British Council Study UK: cost of studying",
+    "url": "https://study-uk.britishcouncil.org/moving-uk/cost-studying",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "UCAS: the UK degree system",
+    "url": "https://www.ucas.com/international/international-advisers/supporting-international-students/the-uk-degree-system",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "British Council Study UK: how to apply",
+    "url": "https://study-uk.britishcouncil.org/find/how-to-apply/undergraduate",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "UK Parliament: Home Office answer on the Graduate visa, 4 November 2026",
+    "url": "https://questions-statements.parliament.uk/written-questions/detail/2026-11-02/40093",
+    "checkedOn": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "slug": "united-states",
+  "name": "United States",
+  "capital": "Washington, D.C.",
+  "currency": "USD",
+  "summary": "The widest choice of universities, with flexible degrees and paid practical training linked to your subject.",
+  "whyStudy": [
+   "More than 1,000 universities offer graduate degrees.",
+   "Eligible F-1 students can apply for up to 12 months of practical training in their field.",
+   "Graduates of listed STEM degrees may be able to extend that training by 24 months.",
+   "Master's and doctoral degrees combine coursework and research."
+  ],
+  "educationSystem": "The two main graduate degrees are the master's and the doctorate, and both combine coursework with research. EducationUSA, the US government's advising network, suggests starting your search 12 to 18 months before you plan to enrol.",
+  "popularCourses": [
+   "Computer Science",
+   "Data Science",
+   "Engineering",
+   "Business and Management",
+   "Artificial Intelligence",
+   "Healthcare"
+  ],
+  "admissionRequirements": "Set by each university. Applications usually ask for transcripts, test scores where required, essays and recommendations.",
+  "englishRequirements": "Set by each university; there is no single national score.",
+  "tuition": "Average published tuition and fees for full-time undergraduates in 2026-27 were $32,730 for out-of-state students at public four-year universities and $46,350 at private non-profit ones, according to the College Board. Graduate fees vary by programme.",
+  "livingCosts": "Varies widely by city. As one example, the University of Illinois Urbana-Champaign estimates $15,858 for food and housing in 2026-27.",
+  "scholarships": "Fulbright-Nehru fellowships are run by the United States-India Educational Foundation. Universities also offer assistantships and merit awards.",
+  "visa": "F-1 student visa. The application fee is $185, and you also pay the I-901 SEVIS fee of $350. A visa can be issued up to 365 days before the course starts, but new students cannot enter more than 30 days before the start date. You need a Form I-20 from a certified school and proof of funds. A 2026 rule that would have set fixed periods of stay was cancelled by a US federal court on 16 November 2026. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": "Optional Practical Training (OPT): up to 12 months of work directly related to your main subject. If you hold a degree on the official STEM list and your employer uses E-Verify, you can apply for a further 24 months. You must apply to USCIS and wait for approval before working. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "timeline": [
+   {
+    "when": "12 to 18 months before",
+    "what": "Research universities and requirements"
+   },
+   {
+    "when": "After admission",
+    "what": "Receive Form I-20, pay the SEVIS fee and apply for the visa"
+   },
+   {
+    "when": "Up to 30 days before the start date",
+    "what": "Earliest date a new student can enter the US"
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Can I work after my degree?",
+    "a": "Eligible F-1 students can apply for up to 12 months of OPT, and some STEM graduates for 24 months more. Approval is not automatic."
+   },
+   {
+    "q": "When should I start?",
+    "a": "EducationUSA suggests 12 to 18 months before you plan to enrol."
+   }
+  ],
+  "sources": [
+   {
+    "label": "US Department of State: Student visa",
+    "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "ICE: I-901 SEVIS fee",
+    "url": "https://www.ice.gov/sevis/i901",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "USCIS: Optional Practical Training",
+    "url": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "DHS Study in the States: court order on the fixed-stay rule",
+    "url": "https://studyinthestates.dhs.gov/final-rule-establishing-a-fixed-time-period-of-admission-and-an-extension-of-stay-procedure-faq",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "College Board: Trends in College Pricing",
+    "url": "https://research.collegeboard.org/trends/college-pricing/highlights",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "EducationUSA: graduate study",
+    "url": "https://educationusa.state.gov/your-5-steps-us-study/research-your-options/graduate",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "University of Illinois: tuition and costs",
+    "url": "https://www.admissions.illinois.edu/tuition/",
+    "checkedOn": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "slug": "canada",
+  "name": "Canada",
+  "capital": "Ottawa",
+  "currency": "CAD",
+  "summary": "Universities and career-focused colleges, with a work permit route for eligible graduates.",
+  "whyStudy": [
+   "A choice between universities, which award degrees, and colleges, which award diplomas and certificates.",
+   "Eligible graduates can apply for a post-graduation work permit of up to 3 years.",
+   "Master's and doctoral students at public institutions no longer need a provincial attestation letter, since 1 January 2026.",
+   "Study in English or French."
+  ],
+  "educationSystem": "Provinces and territories run education, so rules vary by place. Universities award bachelor's, master's and PhD degrees. Colleges and vocational schools award certificates and diplomas.",
+  "popularCourses": [
+   "Computer Science",
+   "Business and Management",
+   "Engineering",
+   "Healthcare",
+   "Data Science",
+   "Hospitality"
+  ],
+  "admissionRequirements": "Set by each institution. Expect to provide transcripts, proof of earlier qualifications and proof of English or French. The school must be a designated learning institution.",
+  "englishRequirements": "Set by each institution. For the post-graduation work permit, university graduates need Canadian Language Benchmark 7 and most college graduates need 5, in all four skills.",
+  "tuition": "International students pay on average CAD 41,746 a year for undergraduate programmes and CAD 24,028 for graduate programmes. College diplomas run about CAD 16,000 to 25,000 a year.",
+  "livingCosts": "For a study permit outside Quebec, one student must show CAD 23,448 a year for living costs, in addition to tuition and travel (applications from 1 September 2026). Quebec sets its own amount.",
+  "scholarships": "The Canada Graduate Research Scholarship (doctoral) is worth CAD 40,000 a year for 3 years, and up to 15% of awards can go to international students already registered in a Canadian doctoral programme.",
+  "visa": "Study permit. You need a letter of acceptance from a designated learning institution, proof of funds and, for most programmes below master's level, a provincial attestation letter. You may work off campus up to 24 hours a week in term time and without a limit in scheduled breaks. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": "Post-graduation work permit: up to 3 years depending on your programme. Master's graduates may get 3 years even if the programme was shorter than 2 years, as long as it was at least 8 months. Graduates of bachelor's, master's and doctoral programmes have no field-of-study rule; many college graduates do. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "timeline": [
+   {
+    "when": "About a year before",
+    "what": "Check programme deadlines, which vary by school"
+   },
+   {
+    "when": "After acceptance",
+    "what": "Get the attestation letter if you need one, then apply for the study permit"
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Do I need a provincial attestation letter?",
+    "a": "Master's and doctoral students at public institutions do not, since 1 January 2026. Most others do. Quebec has its own rules."
+   },
+   {
+    "q": "How many hours can I work?",
+    "a": "Up to 24 hours a week off campus during term, if you are eligible."
+   }
+  ],
+  "sources": [
+   {
+    "label": "IRCC: proof of financial support",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "IRCC: work off campus",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/work-off-campus.html",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "IRCC: graduate students and attestation letters",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/graduate-student/how-to-apply.html",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "IRCC: post-graduation work permit",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/about.html",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "IRCC: work permit eligibility",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility.html",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "EduCanada: study costs",
+    "url": "https://www.educanada.ca/programs-programmes/education_cost-cout_education.aspx?lang=eng",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "EduCanada: education system",
+    "url": "https://www.educanada.ca/study-plan-etudes/system-education-systeme.aspx?lang=eng",
+    "checkedOn": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "slug": "australia",
+  "name": "Australia",
+  "capital": "Canberra",
+  "currency": "AUD",
+  "summary": "Two main intakes a year and longer post-study stays for Indian graduates under a trade agreement.",
+  "whyStudy": [
+   "Two main starting points: February or March, and July.",
+   "Under the Australia-India trade agreement, Indian master's graduates may stay up to 3 years and PhD graduates up to 4.",
+   "One national qualifications framework with 10 levels.",
+   "Students may work up to 48 hours a fortnight in term time."
+  ],
+  "educationSystem": "The Australian Qualifications Framework has 10 levels. A bachelor's typically takes 3 years (4 with honours), a postgraduate degree 1 to 2 years and a doctorate about 3 years plus review.",
+  "popularCourses": [
+   "Computer Science",
+   "Data Science",
+   "Healthcare",
+   "Engineering",
+   "Accounting",
+   "Business and Management"
+  ],
+  "admissionRequirements": "Set by each university. You need a Confirmation of Enrolment before the visa is decided.",
+  "englishRequirements": "Where the student visa asks for a test, the published minimum for tests taken up to 6 August 2025 was IELTS 6.0 overall. Different tables apply to newer tests, so check the official page. Universities often ask for more.",
+  "tuition": "Set by each university. Examples for 2027, first-year fees for a master's in IT or data science: Monash AUD 57,540, Queensland AUD 60,952, UNSW AUD 65,500 and Melbourne AUD 68,480.",
+  "livingCosts": "When asked for proof of funds, a student must show AUD 29,710 for 12 months of living costs, plus tuition and travel.",
+  "scholarships": "The Research Training Program supports research master's and doctoral students, including international students. Many universities offer merit awards.",
+  "visa": "Student visa (subclass 500), from AUD 2,500. It lasts up to 6 years in line with your enrolment. You need a Confirmation of Enrolment and health cover, and must answer the Genuine Student questions. You may work up to 48 hours a fortnight while your course is in session. Most applicants must now apply from outside Australia. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": "Temporary Graduate visa (subclass 485, Post-Higher Education Work stream), from AUD 5,750. For Indian nationals: bachelor's 2 years, first-class honours in STEM 3 years, master's 3 years, PhD 4 years. You must usually be 35 or under when you apply; research master's and PhD graduates can apply up to age 49. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "timeline": [
+   {
+    "when": "February or March",
+    "what": "Semester 1 starts"
+   },
+   {
+    "when": "Around April",
+    "what": "Mid-year applications usually open"
+   },
+   {
+    "when": "July",
+    "what": "Semester 2 starts"
+   }
+  ],
+  "faqs": [
+   {
+    "q": "How long can Indian graduates stay to work?",
+    "a": "2 years after most bachelor's degrees, 3 after a master's and 4 after a PhD, if the visa is granted."
+   },
+   {
+    "q": "Can I bring my family?",
+    "a": "The rules were tightened in 2026. The student visa page says family members cannot come unless exempt."
+   }
+  ],
+  "sources": [
+   {
+    "label": "Home Affairs: Student visa (subclass 500)",
+    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Home Affairs: Temporary Graduate visa (subclass 485)",
+    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-higher-education-work",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Study Australia: education system",
+    "url": "https://www.studyaustralia.gov.au/en/plan-your-studies/australias-education-system",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Study Australia: mid-year entry",
+    "url": "https://www.studyaustralia.gov.au/en/tools-and-resources/tips-and-advice-for-students/understanding-mid-year-entry",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Department of Education: Research Training Program",
+    "url": "https://www.education.gov.au/research-block-grants/research-training-program",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Monash: Master of Data Science",
+    "url": "https://www.monash.edu/study/courses/find-a-course/data-science-c6004?international=true",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Queensland: Master of Data Science",
+    "url": "https://study.uq.edu.au/study-options/programs/master-data-science-5660?year=2027",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "UNSW: Master of Information Technology",
+    "url": "https://www.unsw.edu.au/study/postgraduate/master-of-information-technology",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Melbourne: Master of Information Technology fees",
+    "url": "https://study.unimelb.edu.au/find/courses/graduate/master-of-information-technology/fees/",
+    "checkedOn": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "slug": "new-zealand",
+  "name": "New Zealand",
+  "capital": "Wellington",
+  "currency": "NZD",
+  "summary": "Eight state-funded universities in a compact, friendly country, with longer work rights for Indian PhD graduates.",
+  "whyStudy": [
+   "Eight state-funded universities and a single 10-level qualifications framework.",
+   "Master's graduates can apply to stay and work for up to 3 years, and Indian PhD graduates for up to 4.",
+   "Graduates with a bachelor's degree or higher can work in any job on the post-study visa.",
+   "Students may work up to 25 hours a week during study."
+  ],
+  "educationSystem": "The qualifications framework has 10 levels; levels 7 to 10 cover degrees and postgraduate study. There are eight state-funded universities, plus institutes of technology and private training establishments.",
+  "popularCourses": [
+   "Engineering",
+   "Computer Science",
+   "Business and Management",
+   "Healthcare",
+   "Design",
+   "Social Sciences"
+  ],
+  "admissionRequirements": "Set by each institution. For the visa you need an offer of place from an approved provider.",
+  "englishRequirements": "Set by each institution, which must confirm that your English is good enough for the course.",
+  "tuition": "Set by each university. Examples for 2027: a science degree at Otago costs NZD 44,520 to 50,925 a year, and postgraduate science or engineering at Auckland about NZD 58,257 a year.",
+  "livingCosts": "You must show NZD 20,000 for each year of tertiary study. Education New Zealand quotes estimates of about NZD 20,000 to 27,000 a year in Auckland and Wellington and NZD 18,000 to 21,000 in Dunedin.",
+  "scholarships": "New Zealand Excellence Awards have offered partial scholarships to Indian students. The latest round is closed and no new date is published.",
+  "visa": "Fee Paying Student Visa, from NZD 850, for up to 4 years. Immigration New Zealand says 80% are decided within 5 weeks and advises applying at least 3 months before travel. You need an offer of place, tuition fees, living funds and insurance. You may work up to 25 hours a week while studying, depending on your visa conditions. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": "Post-Study Work Visa, from NZD 1,670: up to 3 years after a master's degree, up to 4 years for Indian citizens with a New Zealand PhD, and up to 3 years after a bachelor's degree, matching your time spent studying. At least 30 weeks of full-time study in New Zealand and NZD 5,000 in funds are required. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "timeline": [
+   {
+    "when": "At least 3 months before travel",
+    "what": "Apply for the student visa; October to March is the busiest period"
+   }
+  ],
+  "faqs": [
+   {
+    "q": "What is special for Indian students?",
+    "a": "Indian citizens who complete a PhD in New Zealand can apply to stay and work for up to 4 years."
+   },
+   {
+    "q": "How soon must I apply after studying?",
+    "a": "Most graduates must apply within 3 months of their student visa expiring; doctoral graduates have 6 months."
+   }
+  ],
+  "sources": [
+   {
+    "label": "Immigration New Zealand: Fee Paying Student Visa",
+    "url": "https://www.immigration.govt.nz/visas/fee-paying-student-visa/",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Immigration New Zealand: Post-Study Work Visa",
+    "url": "https://www.immigration.govt.nz/visas/post-study-work-visa/",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Study with New Zealand: cost of living",
+    "url": "https://www.studywithnewzealand.govt.nz/en/plan-your-studies/cost-of-living",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Study with New Zealand: education system",
+    "url": "https://www.studywithnewzealand.govt.nz/en/why-new-zealand/education-system",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "New Zealand Excellence Awards",
+    "url": "https://www.studywithnewzealand.govt.nz/en/new-zealand-excellence-awards",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Otago: international science fees",
+    "url": "https://www.otago.ac.nz/study/fees/international-tuition-fees/sciences",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Auckland: postgraduate international fees",
+    "url": "https://www.auckland.ac.nz/en/study/fees-and-money-matters/tuition-fees/international-student-fees/postgraduate-international-fees.html",
+    "checkedOn": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "slug": "germany",
+  "name": "Germany",
+  "capital": "Berlin",
+  "currency": "EUR",
+  "summary": "Strong engineering and science degrees, and an 18-month job-search permit for graduates.",
+  "whyStudy": [
+   "Graduates can apply for a residence permit of up to 18 months to look for work.",
+   "Students may work up to 140 full days or 280 half days a year.",
+   "A settlement permit may be possible after more than two years of skilled work."
+  ],
+  "educationSystem": null,
+  "popularCourses": [
+   "Engineering",
+   "Computer Science",
+   "Data Science",
+   "Architecture",
+   "Business and Management",
+   "Sciences"
+  ],
+  "admissionRequirements": "You must be admitted to a state-recognised institution. Students with Indian qualifications usually need a certificate from the Academic Evaluation Centre (APS) for the visa.",
+  "englishRequirements": "Depends on the course. The German missions in India usually expect German at C1 for direct entry to a German-taught degree. They do not accept Duolingo, PTE or the TOEFL home edition as language proof.",
+  "tuition": "Public universities charge no tuition in most cases, only a semester contribution of about EUR 300 on average. There are exceptions: public universities in Baden-Wuerttemberg charge students from outside the EU EUR 1,500 per semester, and the Technical University of Munich sets its own fees. Private universities charge their own fees.",
+  "livingCosts": "For the visa, the usual proof is a blocked account with EUR 11,904 for the first year (2026 amount), from which you can withdraw EUR 992 a month.",
+  "scholarships": "DAAD scholarships are the main national programme. DAAD took its websites and application portal offline after a cyberattack on 17 December 2026, and says deadlines that fall before 10 January 2027 will be extended.",
+  "visa": "National visa for studies, followed by a residence permit, usually for two years at first. You need admission, proof of funds (EUR 11,904 in a blocked account as of 2026, a scholarship or a formal declaration of commitment), the APS certificate in most cases, and language proof. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": "After graduating you can apply for a residence permit of up to 18 months to look for qualified work. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "timeline": [
+   {
+    "when": "As early as possible",
+    "what": "Apply for the APS certificate, which most Indian applicants need before the visa"
+   },
+   {
+    "when": "After admission",
+    "what": "Open the blocked account and apply for the national visa"
+   }
+  ],
+  "faqs": [
+   {
+    "q": "What is a blocked account?",
+    "a": "A German bank account that holds your living money for the first year and releases a fixed sum each month."
+   },
+   {
+    "q": "Do I need an APS certificate?",
+    "a": "Usually yes, if you have Indian school or university qualifications. PhD students and holders of some public scholarships are among the exceptions."
+   }
+  ],
+  "sources": [
+   {
+    "label": "Federal Government, Make it in Germany: visa for studying",
+    "url": "https://www.make-it-in-germany.com/en/visa-residence/types/studying",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "German Missions in India: study visa",
+    "url": "https://india.diplo.de/in-en/service/2756350-2756350",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "DAAD: notice on the cyberattack",
+    "url": "https://www.daad-interim.de/de/",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Federal Government, Make it in Germany: studying in Germany",
+    "url": "https://www.make-it-in-germany.com/en/study-vocational-training/studying-in-germany",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Baden-Wuerttemberg: fees for international students",
+    "url": "https://mwk.baden-wuerttemberg.de/de/hochschulen-studium/studieren-in-bw/studienfinanzierung/gebuehren-fuer-internationale-studierende-und-zweitstudium/tuition-fees-for-international-students",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "TUM: tuition fees",
+    "url": "https://www.tum.de/en/studies/fees/tuition",
+    "checkedOn": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "slug": "france",
+  "name": "France",
+  "capital": "Paris",
+  "currency": "EUR",
+  "summary": "Low published fees at public universities, well-known grandes écoles and a longer stay for Indian master's graduates.",
+  "whyStudy": [
+   "Public university fees for non-EU students are set nationally: EUR 2,902 a year for a bachelor's and EUR 3,950 for a master's in 2026-27.",
+   "Indian master's graduates can stay 24 months after their studies under a 2015 agreement, according to Campus France India.",
+   "More than 1,600 programmes are taught in English, according to Campus France India."
+  ],
+  "educationSystem": "Degrees follow the licence (3 years), master's (2 years) and doctorate pattern. Alongside public universities there are grandes écoles, which focus on engineering, management and public administration, and schools of art, design and architecture.",
+  "popularCourses": [
+   "Business and Management",
+   "Engineering",
+   "Design",
+   "Hospitality",
+   "Finance",
+   "Media and Communication"
+  ],
+  "admissionRequirements": "Students in India apply through the Etudes en France platform. Campus France India charges INR 20,000 for the procedure from 1 August 2026.",
+  "englishRequirements": "Depends on the course and the institution. French-taught courses ask for proof of French.",
+  "tuition": "Public institutions in 2026-27: EUR 2,902 a year for a bachelor's, EUR 3,950 for a master's and EUR 398 for a doctorate. Private institutions usually charge about EUR 6,000 to 18,000 or more a year.",
+  "livingCosts": "From 1 August 2026, visa applicants must show at least EUR 877.50 a month. Campus France India puts food at about EUR 300 a month.",
+  "scholarships": "France Excellence Eiffel (master's and PhD) and France Excellence Charpak (exchange and summer training) are open to Indian students.",
+  "visa": "Long-stay student visa, after the Etudes en France procedure. From 1 August 2026 you must show EUR 877.50 a month in funds. Non-European students may work up to 964 hours a year. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": "Campus France India says Indian master's graduates can stay 24 months: a 12-month permit that can be renewed once, under a 2015 agreement between India and France. The general French permit for other nationalities lasts 12 months and cannot be renewed. Confirm your own case with Campus France before relying on this. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "timeline": [
+   {
+    "when": "1 October 2026",
+    "what": "Applications for first-year public courses (DAP) opened for 2027/28"
+   },
+   {
+    "when": "Before 30 April 2027",
+    "what": "Universities reply to DAP applications"
+   },
+   {
+    "when": "Before 31 May 2027",
+    "what": "Students must answer, or the offer is lost"
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Do I need to speak French?",
+    "a": "Not always. Many programmes are taught in English, but basic French helps in daily life."
+   },
+   {
+    "q": "How much money must I show?",
+    "a": "At least EUR 877.50 a month since 1 August 2026, up from EUR 615."
+   }
+  ],
+  "sources": [
+   {
+    "label": "Campus France India: funds from 1 August 2026 and procedure fee",
+    "url": "https://www.inde.campusfrance.org/",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Campus France: student visa changes from 1 August 2026",
+    "url": "https://www.singapour.campusfrance.org/student-visa-changes-effective-from-01-august-2026",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Service-Public.fr: student work",
+    "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2713?lang=en",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Service-Public.fr: job-search permit",
+    "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17319?lang=en",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Campus France India: post-study stay for Indian graduates",
+    "url": "https://www.inde.campusfrance.org/getting-an-alumni-visa",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Campus France: tuition fees",
+    "url": "https://www.campusfrance.org/en/tuition-fees-France",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Campus France: Etudes en France calendar",
+    "url": "https://www.campusfrance.org/en/application-etudes-en-france-procedure",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Campus France India: levels and programmes",
+    "url": "https://www.inde.campusfrance.org/finding-the-right-program-1",
+    "checkedOn": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "slug": "ireland",
+  "name": "Ireland",
+  "capital": "Dublin",
+  "currency": "EUR",
+  "summary": "An English-speaking EU country where master's graduates can apply for up to two years of post-study permission.",
+  "whyStudy": [
+   "Degrees taught in English inside the European Union.",
+   "Master's graduates can apply for up to 24 months of post-study permission.",
+   "Students on Stamp 2 may work 20 hours a week in term and 40 in set holiday periods."
+  ],
+  "educationSystem": "Qualifications sit on the National Framework of Qualifications. An honours bachelor's is level 8, a master's level 9 and a doctorate level 10.",
+  "popularCourses": [
+   "Computer Science",
+   "Data Science",
+   "Business and Management",
+   "Healthcare",
+   "Finance",
+   "Engineering"
+  ],
+  "admissionRequirements": "Set by each institution.",
+  "englishRequirements": "Set by each institution.",
+  "tuition": "2025-26 ranges from Education in Ireland. Undergraduate: business EUR 10,300 to 29,000, engineering and science EUR 14,500 to 28,500, medicine and health EUR 50,135 to 62,500. Postgraduate (non-EU): business EUR 14,000 to 40,000, engineering EUR 15,000 to 30,000, science and technology EUR 15,000 to 31,000.",
+  "livingCosts": "Visa applicants must show immediate access to EUR 10,000 for the first year, and ready access to the same amount for each later year. For stays of 6 to 8 months the figure is EUR 833 a month.",
+  "scholarships": "The Government of Ireland International Education Scholarships support master's and PhD students. The 2027 call has not been published yet.",
+  "visa": "Study visa, then registration for Stamp 2 permission. You must show EUR 10,000 for a one-year course, or for the first year of a longer one, and hold medical insurance. Stamp 2 students may work 20 hours a week in term, and 40 hours a week from June to September and from 15 December to 15 January. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": "Third Level Graduate Programme: up to 12 months after a level 8 degree, and up to 24 months (two 12-month periods) after a level 9 degree or higher. Overall limits on time as a student apply. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "timeline": [],
+  "faqs": [
+   {
+    "q": "How long can I stay after a master's?",
+    "a": "Up to 24 months, given as two 12-month periods, if you meet the conditions."
+   },
+   {
+    "q": "How much money must I show?",
+    "a": "EUR 10,000 for the first year, plus your course fees."
+   }
+  ],
+  "sources": [
+   {
+    "label": "Immigration Service Delivery: student finances",
+    "url": "https://www.irishimmigration.ie/reminder-on-student-finance-requirements-from-30-june-2025/",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Citizens Information: rules for non-EEA students",
+    "url": "https://www.citizensinformation.ie/en/moving-country/moving-to-ireland/studying-in-ireland/immigration-nonEEA-students/",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Immigration Service Delivery: Third Level Graduate Programme",
+    "url": "https://www.irishimmigration.ie/wp-content/uploads/2024/03/third-level-graduate-programme.pdf",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Education in Ireland: undergraduate fees",
+    "url": "https://www.educationinireland.com/en/plan-your-study-abroad/undergraduate-tuition-fees",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Education in Ireland: postgraduate fees",
+    "url": "https://www.educationinireland.com/en/plan-your-study-abroad/postgraduate-tuition-fees",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "QQI: National Framework of Qualifications",
+    "url": "https://www.qqi.ie/national-framework-of-qualifications",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "HEA: government scholarships",
+    "url": "https://hea.ie/policy/internationalisation/goi-ies/",
+    "checkedOn": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "slug": "italy",
+  "name": "Italy",
+  "capital": "Rome",
+  "currency": "EUR",
+  "summary": "Historic public universities, respected design and engineering schools, and fees that can depend on family income.",
+  "whyStudy": [
+   "At many public universities fees depend on income and are capped. Politecnico di Milano's highest standard fee is about EUR 3,943 a year.",
+   "The same credit system as the rest of Europe (ECTS).",
+   "A dedicated network of academies for art, music and design."
+  ],
+  "educationSystem": "Laurea (bachelor's) takes 3 years and laurea magistrale (master's) 2. Law, architecture and pharmacy can be single 5-year courses, and medicine takes 6 years. A PhD takes at least 3.",
+  "popularCourses": [
+   "Design",
+   "Architecture",
+   "Engineering",
+   "Medicine",
+   "Business and Management",
+   "Social Sciences"
+  ],
+  "admissionRequirements": "Students from India must pre-enrol on the Universitaly portal and be accepted by the institution.",
+  "englishRequirements": "For the visa from India, a recognised B2 certificate or a declaration that your last course was taught in English. Italian-taught courses need B2 Italian.",
+  "tuition": "Varies by university and often by family income. As one example, Politecnico di Milano charges up to EUR 3,943.04 a year for a standard study plan.",
+  "livingCosts": "Visa applicants must show at least EUR 10,179.85 a year (EUR 848.32 a month). The University of Bologna quotes about EUR 400 a month for a single room in a shared flat.",
+  "scholarships": "The Italian Foreign Ministry offers annual scholarships: EUR 10,800 over nine months for a master's in the 2026-27 call. Check the Study in Italy portal to see whether India is included.",
+  "visa": "National (type D) study visa. You need pre-enrolment on Universitaly, EUR 10,179.85 a year in funds, health insurance, proof of accommodation for at least 30 days and language proof. The Consulate in Kolkata accepts bachelor's and master's applications for 2027/28 until 31 October 2027, and says processing can take up to 90 days. Students may work up to 20 hours a week. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": "After a bachelor's or master's degree, a study permit can be converted into a permit to look for work, valid for one year if the conditions are met, according to the European Commission. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "timeline": [
+   {
+    "when": "Before the visa",
+    "what": "Pre-enrol on Universitaly"
+   },
+   {
+    "when": "31 October 2027",
+    "what": "Last date for 2027/28 study visa applications at the Consulate in Kolkata; check your own consulate"
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Can fees depend on family income?",
+    "a": "Yes, at many public universities. Some, including Politecnico di Milano, charge certain non-EU master's students the maximum."
+   },
+   {
+    "q": "Can I work while studying?",
+    "a": "Up to 20 hours a week, and no more than 1,040 hours a year."
+   }
+  ],
+  "sources": [
+   {
+    "label": "Italian Ministry of Foreign Affairs: study in Italy",
+    "url": "https://www.esteri.it/en/ministero/sportello_info/domandefrequenti/studiare-in-italia/",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Consulate General of Italy, Kolkata: study visa checklist",
+    "url": "https://conscalcutta.esteri.it/wp-content/uploads/2026/06/checklist-studio-2026-2027-2028-INDIA.pdf",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "European Commission: student in Italy",
+    "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-italy_en",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Universitaly: higher education system",
+    "url": "https://www.universitaly.it/en/sistema-italiano-istruzione-superiore",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Politecnico di Milano: fees",
+    "url": "https://www.polimi.it/en/prospective-students/how-much-does-it-cost/laurea-laurea-magistrale-and-single-cycle-programmes",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "University of Bologna: living costs",
+    "url": "https://www.unibo.it/en/study/life-at-university-and-in-the-city/living-in-the-city/living-costs-in-bologna",
+    "checkedOn": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "slug": "netherlands",
+  "name": "Netherlands",
+  "capital": "Amsterdam",
+  "currency": "EUR",
+  "summary": "A choice of research or career-focused degrees, and an orientation year for graduates.",
+  "whyStudy": [
+   "Two clear routes: research universities, and universities of applied sciences.",
+   "The orientation year lets graduates work for any employer for one year.",
+   "Your university applies for your residence permit for you."
+  ],
+  "educationSystem": "Research universities (WO) offer 3-year bachelor's and 1- or 2-year master's degrees. Universities of applied sciences (HBO) offer practical 4-year bachelor's degrees and master's that usually take 1 year.",
+  "popularCourses": [
+   "Engineering",
+   "Business and Management",
+   "Computer Science",
+   "Design",
+   "Social Sciences",
+   "Sciences"
+  ],
+  "admissionRequirements": "Set by each institution. Many applications go through Studielink; courses with limited places select between 15 January and 15 April.",
+  "englishRequirements": "Set by each institution.",
+  "tuition": "Non-EU students pay on average EUR 9,000 to 20,000 a year for a bachelor's and EUR 12,000 to 30,000 for a master's.",
+  "livingCosts": "For the residence permit, university students must show EUR 1,130.77 a month in 2026 and EUR 1,167.64 a month in 2027.",
+  "scholarships": "The NL Scholarship gives EUR 5,000 in the first year to non-EEA students at participating institutions. Applications for 2027-28 are open.",
+  "visa": "Residence permit for study, usually with an entry visa (MVV). Your institution must be a recognised sponsor and applies for you. The listed fee is EUR 254 and is reviewed every 1 January. You must earn at least 50% of your credits each year. With a work permit arranged by the employer, you may work up to 16 hours a week, or full-time in June, July and August. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": "Orientation year: a one-year residence permit that lets you work for any employer or for yourself without a work permit. You can apply within 3 years of finishing a qualifying Dutch degree. It cannot be extended. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "timeline": [
+   {
+    "when": "15 January",
+    "what": "Deadline for courses with limited places"
+   },
+   {
+    "when": "15 April",
+    "what": "Ranking numbers for limited-place courses are sent"
+   },
+   {
+    "when": "1 May",
+    "what": "General deadline for other courses; many set an earlier date for non-EU students, so check"
+   }
+  ],
+  "faqs": [
+   {
+    "q": "What is the orientation year?",
+    "a": "One year after graduating in which you can live in the Netherlands and work for any employer."
+   },
+   {
+    "q": "How much money must I show in 2027?",
+    "a": "EUR 1,167.64 for each month, plus tuition."
+   }
+  ],
+  "sources": [
+   {
+    "label": "IND: required amounts for 2026",
+    "url": "https://ind.nl/en/required-amounts-income-requirements",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "IND: amounts for 2027",
+    "url": "https://ind.nl/en/news/fees-and-required-amounts-for-2027-known",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "IND: student residence permit",
+    "url": "https://ind.nl/en/residence-permits/study/student-residence-permit-for-university-or-higher-professional-education",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "IND: orientation year",
+    "url": "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "IND: fees",
+    "url": "https://ind.nl/en/fees-costs-of-an-application",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Study in NL: tuition fees",
+    "url": "https://www.studyinnl.org/finances/tuition-fees",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Study in NL: how to apply",
+    "url": "https://www.studyinnl.org/plan-your-stay/how-to-apply",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Nuffic: Dutch higher education",
+    "url": "https://www.nuffic.nl/en/education-systems/the-netherlands/higher-education",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Study in NL: NL Scholarship",
+    "url": "https://www.studyinnl.org/finances/nl-scholarship",
+    "checkedOn": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "slug": "singapore",
+  "name": "Singapore",
+  "capital": "Singapore",
+  "currency": "SGD",
+  "summary": "English-taught degrees in a compact city, with a stay option for graduates looking for work.",
+  "whyStudy": [
+   "Eligible full-time students can work up to 16 hours a week in term without a work pass.",
+   "Graduates of approved institutions can apply to stay on while they look for work.",
+   "A Student's Pass is normally processed within one to two weeks."
+  ],
+  "educationSystem": null,
+  "popularCourses": [
+   "Computer Science",
+   "Finance",
+   "Business and Management",
+   "Engineering",
+   "Data Science",
+   "Hospitality"
+  ],
+  "admissionRequirements": "Set by each institution.",
+  "englishRequirements": "Set by each institution.",
+  "tuition": "Set by each university. Examples for 2027 entry, whole-programme fees including GST: Master of Computing at NUS SGD 69,215 and MSc Business Analytics at NTU SGD 75,210.",
+  "livingCosts": null,
+  "scholarships": null,
+  "visa": "Student's Pass from the Immigration and Checkpoints Authority. The application fee is SGD 45. Apply 2 to 3 months before the course begins; processing takes about 1 week, or 2 if you also need a visa. Students at listed institutions may work up to 16 hours a week in term and without an hourly limit in vacations. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": "Graduates of approved institutes of higher learning can apply for a Long-Term Visit Pass to look for work after their Student's Pass ends. The official page does not state how long it lasts. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "timeline": [
+   {
+    "when": "2 to 3 months before the course",
+    "what": "Apply for the Student's Pass"
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Can I work while studying?",
+    "a": "At listed institutions, up to 16 hours a week in term time."
+   }
+  ],
+  "sources": [
+   {
+    "label": "ICA: Student's Pass for institutes of higher learning",
+    "url": "https://www.ica.gov.sg/reside/STP/apply/ihl",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "MOM: work pass exemption for foreign students",
+    "url": "https://www.mom.gov.sg/passes-and-permits/work-pass-exemption-for-foreign-students",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "ICA: Long-Term Visit Pass for graduates",
+    "url": "https://www.ica.gov.sg/reside/LTVP/apply/graduate-from-an-institute-of-higher-learning-seeking-employment-in-singapore",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "NUS: Master of Computing fees",
+    "url": "https://www.comp.nus.edu.sg/programmes/pg/mcs/scholarships/",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "NTU: MSc Business Analytics",
+    "url": "https://www.ntu.edu.sg/business/admissions/graduate-studies/msc-business-analytics/admissions",
+    "checkedOn": "2026-12-25"
+   }
+  ]
+ }
+]
