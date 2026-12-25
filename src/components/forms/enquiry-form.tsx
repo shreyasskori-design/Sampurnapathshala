@@ -23,10 +23,10 @@ export function EnquiryForm({ kind, destination = "", course = "", subject = "" 
   const { send, busy, result, trap, holder } = useSubmit("/api/enquiries");
   const { register, handleSubmit, setError, formState: { errors } } = useForm<In, unknown, z.output<typeof schema>>({ resolver: zodResolver(schema), mode: "onTouched" });
   const f = (name: keyof In) => ({ ...register(name), error: errors[name]?.message as string | undefined });
-  const submit = handleSubmit(async (data) => {
+  const submit = () => handleSubmit(async (data) => {
     const answer = await send({ ...data, kind, destination, course, subject, sourcePath: pathname, utm: campaign(), submissionId: (id.current ||= crypto.randomUUID()) });
     if (!answer.ok) for (const [k, message] of Object.entries(answer.fields ?? {})) setError(k as keyof In, { message });
-  });
+  })();
 
   if (result?.ok) return (
     <div role="status" className="rounded-lg bg-sky p-7">
@@ -36,7 +36,7 @@ export function EnquiryForm({ kind, destination = "", course = "", subject = "" 
   );
   const study = kind === "country" || kind === "university" || kind === "course";
   return (
-    <form noValidate onSubmit={submit} className="relative grid gap-x-5 gap-y-4 sm:grid-cols-2">
+    <form noValidate onSubmit={(e) => { e.preventDefault(); void submit(); }} className="relative grid gap-x-5 gap-y-4 sm:grid-cols-2">
       <Input label="Full name" autoComplete="name" {...f("name")} />
       <Input label="Mobile number" type="tel" autoComplete="tel" placeholder="98765 43210" {...f("phone")} />
       <Input label="Email address" type="email" autoComplete="email" wide={kind === "callback"} {...f("email")} />

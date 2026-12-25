@@ -58,13 +58,13 @@ export function ConsultationForm({ destinations, destination = "", course = "", 
     }
     go(step + 1);
   };
-  const finish = handleSubmit(async (data) => {
+  const finish = () => handleSubmit(async (data) => {
     const answer = await send(payload(data, true));
     if (answer.ok) { moved.current = true; setReference(answer.reference ?? ""); }
   }, (invalid) => {
     const first = steps.findIndex((s) => s.fields.some((f) => f in invalid));
     if (first >= 0) go(first);
-  });
+  })();
 
   if (reference) return (
     <div className="py-6" role="status">

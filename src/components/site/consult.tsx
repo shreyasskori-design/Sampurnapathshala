@@ -1,6 +1,7 @@
 "use client";
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import Link from "next/link";
 import { X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
@@ -77,5 +78,5 @@ export function ConsultProvider({ children, destinations, popup }: { children: R
 /** Opens the dialog. Without JavaScript it is an ordinary link to the consultation page. */
 export function ConsultButton({ children = "Book free consultation", className = "btn btn-primary", ...prefill }: Prefill & { children?: ReactNode; className?: string }) {
   const open = useContext(Context);
-  return <a href="/consultation" className={className} onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); open(prefill); }}>{children}</a>;
+  return <Link href="/consultation" prefetch={false} className={className} onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); open(prefill); }}>{children}</Link>;
 }
