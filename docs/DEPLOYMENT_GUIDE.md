@@ -79,3 +79,7 @@ In hPanel, redeploy the previous commit. For the domain, restore the two old `A`
 Finish the "Needed before launch" list in [CONTENT_REQUIREMENTS.md](CONTENT_REQUIREMENTS.md).
 
 Hostinger's own guides: [deploying Node.js](https://www.hostinger.com/support/how-to-deploy-a-nodejs-website-in-hostinger/), [connecting MySQL](https://www.hostinger.com/support/connecting-a-hostinger-mysql-database-to-a-node-js-application/), [pointing a domain](https://www.hostinger.com/support/1863967-how-to-point-a-domain-to-hostinger/).
+
+## Why the build uses Webpack
+
+`npm run build` runs `next build --webpack`. Hostinger's servers have glibc 2.28, and Next.js's native compiler needs a newer version, so Next.js falls back to its WebAssembly compiler there. Turbopack cannot run on that fallback. Keep the `--webpack` flag, or the build on Hostinger fails.
