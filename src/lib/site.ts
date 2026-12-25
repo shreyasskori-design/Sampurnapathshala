@@ -101,6 +101,9 @@ export const levels = {
   certificate: "Certificate",
 } as const;
 
+/** How many countries the home page and footer show before linking to the full list. */
+export const MAIN_DESTINATIONS = 11;
+
 export const months = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December",

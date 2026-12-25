@@ -25,6 +25,14 @@ export const places: Record<string, Place> = {
   japan: { id: "392", city: "Tokyo", lon: 139.69, lat: 35.69 },
   "south-korea": { id: "410", city: "Seoul", lon: 126.98, lat: 37.57 },
   "united-arab-emirates": { id: "784", city: "Dubai", lon: 55.27, lat: 25.2 },
+  lithuania: { id: "440", city: "Vilnius", lon: 25.28, lat: 54.69 },
+  cyprus: { id: "196", city: "Nicosia", lon: 33.38, lat: 35.19 },
+  "czech-republic": { id: "203", city: "Prague", lon: 14.44, lat: 50.08 },
+  hungary: { id: "348", city: "Budapest", lon: 19.04, lat: 47.5 },
+  malta: { id: "470", city: "Valletta", lon: 14.51, lat: 35.9 },
+  mauritius: { id: "480", city: "Port Louis", lon: 57.5, lat: -20.16 },
+  china: { id: "156", city: "Beijing", lon: 116.4, lat: 39.9 },
+  vietnam: { id: "704", city: "Hanoi", lon: 105.85, lat: 21.03 },
   norway: { id: "578", city: "Oslo", lon: 10.75, lat: 59.91 },
 };
 /** Great-circle distance in kilometres, rounded to the nearest 10. */

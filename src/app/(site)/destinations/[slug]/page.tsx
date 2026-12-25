@@ -40,6 +40,7 @@ export default async function CountryPage({ params }: Props) {
   const areaSlug = (label: string) => Object.entries(areas).find(([, v]) => v.toLowerCase() === label.toLowerCase())?.[0];
   const checked = country.checkedOn && <p className="mb-5 w-fit rounded-md bg-sky px-3 py-1.5 text-[.95rem]">Checked against official sources on {formatDate(country.checkedOn)}. <a href="#sources" className="font-semibold text-blue underline underline-offset-2">See them</a></p>;
   const sections: [string, string][] = [["why", "Why study here"], ["system", "Education system"], ["universities", "Universities"], ["courses", "Popular courses"], ["admission", "Admission"], ["english", "English language"], ["costs", "Fees and living costs"], ["scholarships", "Scholarships"], ["visa", "Student visa"], ["work", "Work after study"], ["timeline", "Timeline"], ["faqs", "Questions"], ["enquire", "Ask a counsellor"]];
+  const empty = new Set([!country.educationSystem && "system", !country.scholarships && !own.length && "scholarships", !country.timeline.length && "timeline", !country.faqs.length && "faqs"]);
 
   return (
     <>
@@ -60,10 +61,10 @@ export default async function CountryPage({ params }: Props) {
         </figure>
       )}
       <div className="wrap grid gap-16 py-16 lg:grid-cols-[13rem_minmax(0,1fr)] lg:py-24">
-        <OnThisPage items={sections} />
+        <OnThisPage items={sections.filter(([id]) => !empty.has(id))} />
         <div>
           <Section id="why" title={`Why study in ${name}?`}><ul className="grid gap-x-12 gap-y-6 md:grid-cols-2">{country.whyStudy.map((w) => <li key={w} className="border-l-[3px] border-leaf pl-5">{w}</li>)}</ul></Section>
-          <Section id="system" title="How the education system works"><Copy text={country.educationSystem} /></Section>
+          {!empty.has("system") && <Section id="system" title="How the education system works"><Copy text={country.educationSystem} /></Section>}
           <Section id="universities" title="Universities to look at">
             {universities.length ? <><ul className="border-t">{universities.map((u) => <UniversityRow key={u.id} u={u} />)}</ul><Link href={`/universities?country=${country.slug}`} className="link mt-7 inline-block font-semibold text-blue">All universities in {name}</Link></> : <p className="text-slate">We are checking details with each university. Ask us and we will suggest options for your profile.</p>}
           </Section>
@@ -71,13 +72,13 @@ export default async function CountryPage({ params }: Props) {
           <Section id="admission" title="Admission requirements"><Copy text={country.admissionRequirements} /></Section>
           <Section id="english" title="English language requirements"><Copy text={country.englishRequirements} /></Section>
           <Section id="costs" title="What it costs"><div className="grid gap-10 md:grid-cols-2"><div><h3 className="h-sub mb-2">Tuition fees</h3><Copy text={country.tuition} /></div><div><h3 className="h-sub mb-2">Living expenses</h3><Copy text={country.livingCosts} /></div></div></Section>
-          <Section id="scholarships" title="Scholarship opportunities"><Copy text={country.scholarships} />{own.length > 0 && <ul className="mt-6 border-t">{own.map((s) => <ScholarshipItem key={s.id} s={s} />)}</ul>}</Section>
+          {!empty.has("scholarships") && <Section id="scholarships" title="Scholarship opportunities"><Copy text={country.scholarships} />{own.length > 0 && <ul className="mt-6 border-t">{own.map((s) => <ScholarshipItem key={s.id} s={s} />)}</ul>}</Section>}
           <Section id="visa" title="Student visa guidance">{checked}<Copy text={country.visa} /><p className="mt-5 max-w-[68ch] text-slate">Visa decisions are made only by the government of {name}. We help you prepare. We cannot promise approval.</p></Section>
           <Section id="work" title="Working after your studies">{checked}<Copy text={country.postStudyWork} /><p className="mt-5 max-w-[68ch] text-slate">Permission to stay is not a job offer. Plan your finances without counting on either.</p></Section>
-          <Section id="timeline" title="Application timeline">
-            {country.timeline.length ? <ol className="relative border-l-[3px] border-leaf pl-7">{country.timeline.map((s) => <li key={s.when + s.what} className="relative pb-7 last:pb-0"><span aria-hidden="true" className="absolute -left-[2.2rem] top-2 size-3 rounded-full bg-leafink ring-4 ring-white" /><strong className="block font-semibold">{s.when}</strong><span className="text-slate">{s.what}</span></li>)}</ol> : <Copy text="" />}
-          </Section>
-          <Section id="faqs" title="Common questions"><Faqs items={country.faqs} /></Section>
+          {!empty.has("timeline") && <Section id="timeline" title="Application timeline">
+            <ol className="relative border-l-[3px] border-leaf pl-7">{country.timeline.map((s) => <li key={s.when + s.what} className="relative pb-7 last:pb-0"><span aria-hidden="true" className="absolute -left-[2.2rem] top-2 size-3 rounded-full bg-leafink ring-4 ring-white" /><strong className="block font-semibold">{s.when}</strong><span className="text-slate">{s.what}</span></li>)}</ol>
+          </Section>}
+          {!empty.has("faqs") && <Section id="faqs" title="Common questions"><Faqs items={country.faqs} /></Section>}
           <section id="enquire" aria-labelledby="enquire-title" className="py-11">
             <h2 id="enquire-title" className="h-section">Ask about studying in {name}</h2>
             <p className="mb-7 mt-3 text-slate">Your question goes straight to our counselling team.</p>

@@ -7,6 +7,8 @@ import { t, type Tx } from "./index";
 
 const clean = <T extends object>(row: T) => Object.fromEntries(Object.entries(row).filter(([, v]) => v !== null && v !== undefined)) as T;
 
+const union = (a: string[], b: string[]) => [...new Set([...a, ...b])];
+
 async function read<T>(dir: string, file: string): Promise<T[]> {
   try {
     return JSON.parse(await fs.readFile(path.join(dir, file), "utf8"));
@@ -18,7 +20,8 @@ async function read<T>(dir: string, file: string): Promise<T[]> {
 
 /**
  * Loads researched countries, universities and scholarships.
- * overwrite = false adds missing rows only, which keeps edits made in the admin panel.
+ * overwrite = false adds missing rows, and newly researched levels and subjects to existing universities.
+ * Everything else stays as edited in the admin panel.
  * The relationship column is never written: research cannot establish a partnership.
  */
 export async function importResearch(tx: Tx, dir: string, overwrite: boolean) {
@@ -39,14 +42,19 @@ export async function importResearch(tx: Tx, dir: string, overwrite: boolean) {
       warnings.push(`${row.name}: unknown ${kind} ${x}`);
       return false;
     });
-    const { slug, name, city, website, overview, intakes, tuitionMin, tuitionMax, currency, tuitionNote, entryRequirements, englishRequirements, deadlines, scholarships, sources } = row;
+    const { slug, name, city, website, overview, intakes, tuitionMin, tuitionMax, currency, tuitionNote, entryRequirements, englishRequirements, deadlines, scholarships, sources, partnerEvidence } = row;
     const values = {
-      ...clean({ slug, name, city, website, overview, intakes, currency, tuitionNote, entryRequirements, englishRequirements, deadlines, scholarships, sources }),
+      ...clean({ slug, name, city, website, overview, intakes, currency, tuitionNote, entryRequirements, englishRequirements, deadlines, scholarships, sources, partnerEvidence }),
       tuitionMin, tuitionMax, countryId, levels: known(row.levels, levels, "level"), areas: known(row.areas, areas, "subject"),
       checkedOn: latestCheck(sources ?? []), updatedAt: new Date(),
     };
-    const [before] = await tx.select({ id: t.universities.id }).from(t.universities).where(eq(t.universities.slug, slug));
-    if (before && !overwrite) continue;
+    const [before] = await tx.select({ id: t.universities.id, levels: t.universities.levels, areas: t.universities.areas }).from(t.universities).where(eq(t.universities.slug, slug));
+    if (before && !overwrite) {
+      const extra = { levels: union(before.levels, values.levels), areas: union(before.areas, values.areas) };
+      if (extra.levels.length > before.levels.length || extra.areas.length > before.areas.length)
+        await tx.update(t.universities).set(extra).where(eq(t.universities.id, before.id));
+      continue;
+    }
     if (before) await tx.update(t.universities).set(values).where(eq(t.universities.id, before.id));
     const saved = before ?? (await tx.insert(t.universities).values(values).$returningId())[0];
     await tx.delete(t.programmes).where(eq(t.programmes.universityId, saved.id));

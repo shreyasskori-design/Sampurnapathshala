@@ -980,5 +980,750 @@
    }
   ],
   "imageUrl": "/images/singapore.jpg"
+ },
+ {
+  "slug": "united-arab-emirates",
+  "name": "United Arab Emirates",
+  "capital": "Abu Dhabi",
+  "currency": "AED",
+  "summary": "Branch campuses of British, Australian and other universities, a short flight from India.",
+  "whyStudy": [
+   "Several British, Australian and American universities run campuses in Dubai and Ras Al Khaimah.",
+   "Your university can sponsor your student visa.",
+   "A student visa is issued for one year and renewed while you keep studying."
+  ],
+  "educationSystem": "Branch campuses teach degrees designed by the home university abroad. Local and international private universities teach alongside them.",
+  "popularCourses": [
+   "Business and Management",
+   "Engineering",
+   "Computer Science",
+   "Hospitality",
+   "Architecture"
+  ],
+  "admissionRequirements": "Set by each institution. Most ask for your marks cards, passport and proof of English, and many master's degrees also ask for a CV and a statement of purpose.",
+  "englishRequirements": "Set by each institution. Check the page of your course before you book a test.",
+  "tuition": "Set by each institution. Ask us for the current fee for your course.",
+  "livingCosts": null,
+  "scholarships": null,
+  "visa": "Student residence visa, sponsored by your university or by a parent who lives in the UAE. It is issued for one year and can be renewed with proof that you are still studying. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": null,
+  "timeline": [],
+  "faqs": [
+   {
+    "q": "Who sponsors the visa?",
+    "a": "Either the university or college you join, or a parent who is a UAE resident."
+   }
+  ],
+  "sources": [
+   {
+    "label": "UAE Government portal: student visa",
+    "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/residence-visa-for-studying-in-the-uae/student-visa",
+    "checkedOn": "2026-12-25"
+   }
+  ],
+  "imageUrl": null
+ },
+ {
+  "slug": "sweden",
+  "name": "Sweden",
+  "capital": "Stockholm",
+  "currency": "SEK",
+  "summary": "Research universities with a residence permit that allows some work beside your studies.",
+  "whyStudy": [
+   "Students on bachelor's and master's degrees may work up to 15 hours a week on permits granted from 11 June 2026.",
+   "Graduates can apply to stay for up to one year to look for work.",
+   "Work in June, July and August does not count towards the weekly limit."
+  ],
+  "educationSystem": "Universities follow the European three-cycle system: a bachelor's degree, usually three to four years, then a master's degree, usually one to two years, then a doctorate.",
+  "popularCourses": [
+   "Engineering",
+   "Computer Science",
+   "Business and Management",
+   "Natural Sciences",
+   "Design"
+  ],
+  "admissionRequirements": "Set by each institution. Most ask for your marks cards, passport and proof of English, and many master's degrees also ask for a CV and a statement of purpose.",
+  "englishRequirements": "Set by each institution. Check the page of your course before you book a test.",
+  "tuition": "Set by each institution. Ask us for the current fee for your course.",
+  "livingCosts": "The Migration Agency asks for SEK 10,656 a month for applications in 2026. Treat it as a minimum, not a budget.",
+  "scholarships": null,
+  "visa": "Residence permit for higher education from the Swedish Migration Agency. You need admission to full-time studies, your tuition fee paid before you apply, health insurance and proof of money to live on: SEK 10,656 a month for applications in 2026. The application fee is SEK 1,500. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": "After a bachelor's or master's degree you can apply for a permit of up to one year to look for work or start a business. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "timeline": [],
+  "faqs": [
+   {
+    "q": "Can I work while studying?",
+    "a": "Up to 15 hours a week on permits granted from 11 June 2026, with exceptions for the summer months and some work at the university."
+   }
+  ],
+  "sources": [
+   {
+    "label": "Swedish Migration Agency: higher education",
+    "url": "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Swedish Migration Agency: looking for work after studies",
+    "url": "https://www.migrationsverket.se/en/you-want-to-extend/study/look-for-work-after-completing-your-studies-in-sweden.html",
+    "checkedOn": "2026-12-25"
+   }
+  ],
+  "imageUrl": null
+ },
+ {
+  "slug": "finland",
+  "name": "Finland",
+  "capital": "Helsinki",
+  "currency": "EUR",
+  "summary": "A residence permit that covers your whole degree, and work rights averaging 30 hours a week.",
+  "whyStudy": [
+   "The permit is granted for the full length of your studies.",
+   "You may work an average of 30 hours a week in any field.",
+   "Finnish universities of applied sciences teach practical degrees."
+  ],
+  "educationSystem": "Universities follow the European three-cycle system: a bachelor's degree, usually three to four years, then a master's degree, usually one to two years, then a doctorate. Finland has research universities and universities of applied sciences.",
+  "popularCourses": [
+   "Engineering",
+   "Computer Science",
+   "Business and Management",
+   "Healthcare",
+   "Natural Sciences"
+  ],
+  "admissionRequirements": "Set by each institution. Most ask for your marks cards, passport and proof of English, and many master's degrees also ask for a CV and a statement of purpose.",
+  "englishRequirements": "Set by each institution. Check the page of your course before you book a test.",
+  "tuition": "Set by each institution. Ask us for the current fee for your course.",
+  "livingCosts": "The immigration service asks for EUR 9,600 for a year. Treat it as a minimum, not a budget.",
+  "scholarships": null,
+  "visa": "Residence permit for studies from the Finnish Immigration Service. You need a place on a degree, private health insurance, money for tuition and EUR 9,600 in your own bank account for living costs if your studies last a year or more. A sponsor's account is not accepted. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": "Graduates can apply for a residence permit to look for work or start a business. Ask us for the current length and conditions. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "timeline": [],
+  "faqs": [
+   {
+    "q": "Can my father's bank account be used?",
+    "a": "No. The money must be in the student's own account. Agreements from relatives or sponsors are not accepted."
+   }
+  ],
+  "sources": [
+   {
+    "label": "Finnish Immigration Service: studying in Finland",
+    "url": "https://migri.fi/en/studying-in-finland",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Finnish Immigration Service: income requirement",
+    "url": "https://migri.fi/en/income-requirement-for-students",
+    "checkedOn": "2026-12-25"
+   }
+  ],
+  "imageUrl": null
+ },
+ {
+  "slug": "denmark",
+  "name": "Denmark",
+  "capital": "Copenhagen",
+  "currency": "DKK",
+  "summary": "Practical business education, with new permit rules since October 2026.",
+  "whyStudy": [
+   "Graduates of state-approved degrees can apply to stay and look for work.",
+   "Business academies teach short, practical programmes."
+  ],
+  "educationSystem": "Universities follow the European three-cycle system: a bachelor's degree, usually three to four years, then a master's degree, usually one to two years, then a doctorate. Business academies also teach shorter professional programmes.",
+  "popularCourses": [
+   "Business and Management",
+   "Design",
+   "Computer Science",
+   "Engineering"
+  ],
+  "admissionRequirements": "Set by each institution. Most ask for your marks cards, passport and proof of English, and many master's degrees also ask for a CV and a statement of purpose.",
+  "englishRequirements": "Set by each institution. Check the page of your course before you book a test.",
+  "tuition": "Set by each institution. Ask us for the current fee for your course.",
+  "livingCosts": null,
+  "scholarships": null,
+  "visa": "Residence permit for studies, applied for through the Danish immigration service. Rules changed on 1 October 2026: students who apply from that date cannot bring a partner or children. Whether a programme is state-approved affects what you may do, so confirm it before you accept an offer. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": "For state-approved degrees, students who apply from 1 October 2026 can get a permit of up to one year to look for work after graduating. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "timeline": [],
+  "faqs": [
+   {
+    "q": "Can my spouse come with me?",
+    "a": "Not if you apply for your study permit on or after 1 October 2026, with few exceptions."
+   }
+  ],
+  "sources": [
+   {
+    "label": "New to Denmark: new rules for students",
+    "url": "https://www.nyidanmark.dk/en-GB/News-Front-Page/2026/09/SIRI---Nye-regler-for-studerende",
+    "checkedOn": "2026-12-25"
+   }
+  ],
+  "imageUrl": null
+ },
+ {
+  "slug": "switzerland",
+  "name": "Switzerland",
+  "capital": "Bern",
+  "currency": "CHF",
+  "summary": "Known for hospitality and business schools, with permits issued by each canton.",
+  "whyStudy": [
+   "Several long-established hotel and hospitality schools teach here.",
+   "Students at a Swiss higher education institution can apply to work after their first six months."
+  ],
+  "educationSystem": "Universities follow the European three-cycle system: a bachelor's degree, usually three to four years, then a master's degree, usually one to two years, then a doctorate. Many hospitality and business schools are private.",
+  "popularCourses": [
+   "Hospitality",
+   "Business and Management",
+   "Finance"
+  ],
+  "admissionRequirements": "Set by each institution. Most ask for your marks cards, passport and proof of English, and many master's degrees also ask for a CV and a statement of purpose.",
+  "englishRequirements": "Set by each institution. Check the page of your course before you book a test.",
+  "tuition": "Set by each institution. Ask us for the current fee for your course.",
+  "livingCosts": null,
+  "scholarships": null,
+  "visa": "Apply for a student visa at the Swiss embassy or consulate before you travel. The canton where you study issues the residence permit. Geneva, for example, asks for proof of money, a study plan, a CV and a motivation letter, and gives a one-year permit that is renewed until your studies end. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": null,
+  "timeline": [],
+  "faqs": [
+   {
+    "q": "Can I work while studying?",
+    "a": "In Geneva, only students at a Swiss higher education institution may work, from six months after the course starts and up to 15 hours a week. Each canton applies its own procedure."
+   }
+  ],
+  "sources": [
+   {
+    "label": "Canton of Geneva: student permit for non-EU nationals",
+    "url": "https://www.ge.ch/en/ask-student-permit/student-permit-nationals-non-eu-country",
+    "checkedOn": "2026-12-25"
+   }
+  ],
+  "imageUrl": null
+ },
+ {
+  "slug": "spain",
+  "name": "Spain",
+  "capital": "Madrid",
+  "currency": "EUR",
+  "summary": "Business, design and sport degrees, with a job-search permit after graduation.",
+  "whyStudy": [
+   "Graduates can apply for a 12-month residence permit to look for work.",
+   "Several international business and design schools teach in English."
+  ],
+  "educationSystem": "Universities follow the European three-cycle system: a bachelor's degree, usually three to four years, then a master's degree, usually one to two years, then a doctorate.",
+  "popularCourses": [
+   "Business and Management",
+   "Design",
+   "Hospitality",
+   "Media and Communication"
+  ],
+  "admissionRequirements": "Set by each institution. Most ask for your marks cards, passport and proof of English, and many master's degrees also ask for a CV and a statement of purpose.",
+  "englishRequirements": "Set by each institution. Check the page of your course before you book a test.",
+  "tuition": "Set by each institution. Ask us for the current fee for your course.",
+  "livingCosts": "The consulate in Mumbai lists a minimum of EUR 600 a month for 2025. Treat it as a minimum, not a budget.",
+  "scholarships": null,
+  "visa": "Study visa from the Spanish consulate for stays over 90 days. You need an acceptance letter, proof that fees are paid, health insurance from an insurer authorised in Spain and proof of money: the consulate in Mumbai lists a minimum of EUR 600 a month for 2025. Stays over 180 days also need criminal record and medical certificates. Apply at least two months before the course. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": "After finishing your studies you can apply for a 12-month residence permit to look for work. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "timeline": [],
+  "faqs": [
+   {
+    "q": "When should I apply for the visa?",
+    "a": "At least two months before the course begins, according to the consulate in Mumbai."
+   }
+  ],
+  "sources": [
+   {
+    "label": "Consulate General of Spain in Mumbai: study visa",
+    "url": "https://www.exteriores.gob.es/Consulados/mumbai/en/ServiciosConsulares/Paginas/Consular/Visado-de-estudios.aspx",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "European Commission: studying in Spain",
+    "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-spain_en",
+    "checkedOn": "2026-12-25"
+   }
+  ],
+  "imageUrl": null
+ },
+ {
+  "slug": "austria",
+  "name": "Austria",
+  "capital": "Vienna",
+  "currency": "EUR",
+  "summary": "Study in Vienna, with twelve months to look for work after you graduate.",
+  "whyStudy": [
+   "Graduates can get confirmation to stay 12 more months to look for work.",
+   "Work of up to 20 hours a week is exempt from the labour market test, though your employer still needs a permit."
+  ],
+  "educationSystem": "Universities follow the European three-cycle system: a bachelor's degree, usually three to four years, then a master's degree, usually one to two years, then a doctorate.",
+  "popularCourses": [
+   "Business and Management",
+   "Hospitality",
+   "Media and Communication"
+  ],
+  "admissionRequirements": "Set by each institution. Most ask for your marks cards, passport and proof of English, and many master's degrees also ask for a CV and a statement of purpose.",
+  "englishRequirements": "Set by each institution. Check the page of your course before you book a test.",
+  "tuition": "Set by each institution. Ask us for the current fee for your course.",
+  "livingCosts": null,
+  "scholarships": null,
+  "visa": "Residence permit for students. You must hold a place at an Austrian higher education institution and generally apply from India, through the Austrian representation, before you travel. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": "You can stay 12 more months to look for work if you apply before your student permit ends. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "timeline": [],
+  "faqs": [
+   {
+    "q": "Can I work while studying?",
+    "a": "Yes, with an employment permit from the Public Employment Service, as long as your studies do not suffer."
+   }
+  ],
+  "sources": [
+   {
+    "label": "European Commission: studying in Austria",
+    "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-austria_en",
+    "checkedOn": "2026-12-25"
+   }
+  ],
+  "imageUrl": null
+ },
+ {
+  "slug": "hungary",
+  "name": "Hungary",
+  "capital": "Budapest",
+  "currency": "HUF",
+  "summary": "Medicine, engineering and business degrees, with up to 30 hours of work a week in term.",
+  "whyStudy": [
+   "Students may work up to 30 hours a week in term.",
+   "Outside term, full-time work is allowed for up to 90 days a year."
+  ],
+  "educationSystem": "Universities follow the European three-cycle system: a bachelor's degree, usually three to four years, then a master's degree, usually one to two years, then a doctorate. Medicine is usually a single long degree. If you plan to practise in India, check the National Medical Commission's rules for foreign degrees first.",
+  "popularCourses": [
+   "Medicine",
+   "Healthcare",
+   "Engineering",
+   "Business and Management"
+  ],
+  "admissionRequirements": "Set by each institution. Most ask for your marks cards, passport and proof of English, and many master's degrees also ask for a CV and a statement of purpose.",
+  "englishRequirements": "Set by each institution. Check the page of your course before you book a test.",
+  "tuition": "Set by each institution. Ask us for the current fee for your course.",
+  "livingCosts": null,
+  "scholarships": null,
+  "visa": "Residence permit for studies, applied for at a Hungarian embassy or consulate in India. You need full-time admission, proof of money, accommodation and health insurance. The fee is EUR 110 at a mission abroad. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": "With a valid study permit and completed studies, you can apply for a residence permit to look for work or start a business. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "timeline": [],
+  "faqs": [
+   {
+    "q": "Can I work while studying?",
+    "a": "Up to 30 hours a week in term, and full time for up to 90 days a year outside term."
+   }
+  ],
+  "sources": [
+   {
+    "label": "European Commission: studying in Hungary",
+    "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-hungary_en",
+    "checkedOn": "2026-12-25"
+   }
+  ],
+  "imageUrl": null
+ },
+ {
+  "slug": "poland",
+  "name": "Poland",
+  "capital": "Warsaw",
+  "currency": "PLN",
+  "summary": "Students with a student visa can work without a separate work permit.",
+  "whyStudy": [
+   "Students with the student visa note or permit do not need a work permit.",
+   "Graduates can apply for a permit to look for work or start a business."
+  ],
+  "educationSystem": "Universities follow the European three-cycle system: a bachelor's degree, usually three to four years, then a master's degree, usually one to two years, then a doctorate.",
+  "popularCourses": [
+   "Business and Management",
+   "Computer Science",
+   "Engineering",
+   "Social Sciences"
+  ],
+  "admissionRequirements": "Set by each institution. Most ask for your marks cards, passport and proof of English, and many master's degrees also ask for a CV and a statement of purpose.",
+  "englishRequirements": "Set by each institution. Check the page of your course before you book a test.",
+  "tuition": "Set by each institution. Ask us for the current fee for your course.",
+  "livingCosts": null,
+  "scholarships": null,
+  "visa": "National visa (type D) for full-time studies. Indian education documents must be apostilled, and you need medical insurance of at least EUR 30,000. The usual decision time is 15 days, which can be extended to 30. Which office you apply to depends on your state. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": "Graduates can apply for a temporary residence permit to look for work or start a business. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "timeline": [],
+  "faqs": [
+   {
+    "q": "Do my Indian certificates need an apostille?",
+    "a": "Yes. The Polish embassy asks for apostilled education documents."
+   }
+  ],
+  "sources": [
+   {
+    "label": "Poland in India: national visa for study",
+    "url": "https://www.gov.pl/web/india/d-type-national-visa---study2",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "European Commission: studying in Poland",
+    "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-poland_en",
+    "checkedOn": "2026-12-25"
+   }
+  ],
+  "imageUrl": null
+ },
+ {
+  "slug": "czech-republic",
+  "name": "Czech Republic",
+  "capital": "Prague",
+  "currency": "CZK",
+  "summary": "Study in Prague, with a nine-month permit to look for work after a degree.",
+  "whyStudy": [
+   "You can work on a valid study permit without a separate work permit.",
+   "Graduates can apply for a nine-month permit to look for work."
+  ],
+  "educationSystem": "Universities follow the European three-cycle system: a bachelor's degree, usually three to four years, then a master's degree, usually one to two years, then a doctorate.",
+  "popularCourses": [
+   "Business and Management",
+   "Finance",
+   "Social Sciences"
+  ],
+  "admissionRequirements": "Set by each institution. Most ask for your marks cards, passport and proof of English, and many master's degrees also ask for a CV and a statement of purpose.",
+  "englishRequirements": "Set by each institution. Check the page of your course before you book a test.",
+  "tuition": "Set by each institution. Ask us for the current fee for your course.",
+  "livingCosts": null,
+  "scholarships": null,
+  "visa": "Long-term study visa or residence permit, applied for in person at a Czech embassy. The visa fee is CZK 1,000. You need proof of enrolment, accommodation and money, and your documents must be translated into Czech and be less than 180 days old. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": "After a university degree you can apply for a nine-month permit to look for work or start a business. It cannot be renewed. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "timeline": [],
+  "faqs": [
+   {
+    "q": "Can I apply after I arrive?",
+    "a": "No. The study visa is applied for at an embassy, not inside the country."
+   }
+  ],
+  "sources": [
+   {
+    "label": "European Commission: studying in Czechia",
+    "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-czechia_en",
+    "checkedOn": "2026-12-25"
+   }
+  ],
+  "imageUrl": null
+ },
+ {
+  "slug": "lithuania",
+  "name": "Lithuania",
+  "capital": "Vilnius",
+  "currency": "EUR",
+  "summary": "A small EU country with a 12-month permit to look for work after graduation.",
+  "whyStudy": [
+   "Students may work up to 20 hours a week.",
+   "Graduates can apply for a 12-month residence permit to look for work."
+  ],
+  "educationSystem": "Universities follow the European three-cycle system: a bachelor's degree, usually three to four years, then a master's degree, usually one to two years, then a doctorate.",
+  "popularCourses": [
+   "Business and Management",
+   "Computer Science",
+   "Social Sciences",
+   "Law"
+  ],
+  "admissionRequirements": "Set by each institution. Most ask for your marks cards, passport and proof of English, and many master's degrees also ask for a CV and a statement of purpose.",
+  "englishRequirements": "Set by each institution. Check the page of your course before you book a test.",
+  "tuition": "Set by each institution. Ask us for the current fee for your course.",
+  "livingCosts": null,
+  "scholarships": null,
+  "visa": "National long-term visa for up to a year, or a temporary residence permit for up to two years. Your university sends a mediation letter, and you show proof of money and health insurance. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": "You can apply for a 12-month temporary residence permit to look for work or work for yourself. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "timeline": [],
+  "faqs": [
+   {
+    "q": "Can I work while studying?",
+    "a": "Up to 20 hours a week. Doctoral students have no hour limit."
+   }
+  ],
+  "sources": [
+   {
+    "label": "European Commission: studying in Lithuania",
+    "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-lithuania_en",
+    "checkedOn": "2026-12-25"
+   }
+  ],
+  "imageUrl": null
+ },
+ {
+  "slug": "cyprus",
+  "name": "Cyprus",
+  "capital": "Nicosia",
+  "currency": "EUR",
+  "summary": "Private universities that teach many degrees in English.",
+  "whyStudy": [
+   "Full-time students may work up to 20 hours a week in listed sectors.",
+   "Your residence permit is renewed each year while you study."
+  ],
+  "educationSystem": "Universities follow the European three-cycle system: a bachelor's degree, usually three to four years, then a master's degree, usually one to two years, then a doctorate.",
+  "popularCourses": [
+   "Business and Management",
+   "Medicine",
+   "Law",
+   "Computer Science"
+  ],
+  "admissionRequirements": "Set by each institution. Most ask for your marks cards, passport and proof of English, and many master's degrees also ask for a CV and a statement of purpose.",
+  "englishRequirements": "Set by each institution. Check the page of your course before you book a test.",
+  "tuition": "Set by each institution. Ask us for the current fee for your course.",
+  "livingCosts": null,
+  "scholarships": null,
+  "visa": "Visa or entry permit before you travel, then a residence permit from the Civil Registry and Migration Department within days of arriving. It lasts one year and is renewable for full-time students. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": null,
+  "timeline": [],
+  "faqs": [
+   {
+    "q": "Can I work while studying?",
+    "a": "Up to 20 hours a week, in listed sectors and with a certified contract."
+   }
+  ],
+  "sources": [
+   {
+    "label": "European Commission: studying in Cyprus",
+    "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-cyprus_en",
+    "checkedOn": "2026-12-25"
+   }
+  ],
+  "imageUrl": null
+ },
+ {
+  "slug": "malta",
+  "name": "Malta",
+  "capital": "Valletta",
+  "currency": "EUR",
+  "summary": "An English-speaking EU country with part-time work rights for degree students.",
+  "whyStudy": [
+   "English is an official language.",
+   "Degree students may work up to 20 hours a week with an employment licence.",
+   "Graduates can apply for a permit of at least nine months to look for work."
+  ],
+  "educationSystem": "Universities follow the European three-cycle system: a bachelor's degree, usually three to four years, then a master's degree, usually one to two years, then a doctorate.",
+  "popularCourses": [
+   "Business and Management",
+   "Healthcare",
+   "Medicine",
+   "Computer Science"
+  ],
+  "admissionRequirements": "Set by each institution. Most ask for your marks cards, passport and proof of English, and many master's degrees also ask for a CV and a statement of purpose.",
+  "englishRequirements": "Set by each institution. Check the page of your course before you book a test.",
+  "tuition": "Set by each institution. Ask us for the current fee for your course.",
+  "livingCosts": null,
+  "scholarships": null,
+  "visa": "National visa or residence permit for full-time studies that lead to a recognised qualification. You show tuition paid, money to live on and the means to return. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": "You can apply for a residence permit of at least nine months to look for work or start a business. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "timeline": [],
+  "faqs": [
+   {
+    "q": "Can I work while studying?",
+    "a": "Up to 20 hours a week with a Jobsplus employment licence. On shorter, lower-level courses, only after 12 weeks."
+   }
+  ],
+  "sources": [
+   {
+    "label": "European Commission: studying in Malta",
+    "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-malta_en",
+    "checkedOn": "2026-12-25"
+   }
+  ],
+  "imageUrl": null
+ },
+ {
+  "slug": "malaysia",
+  "name": "Malaysia",
+  "capital": "Kuala Lumpur",
+  "currency": "MYR",
+  "summary": "British and Australian degrees taught at campuses closer to home.",
+  "whyStudy": [
+   "British and Australian universities run full campuses here.",
+   "Students at universities and private colleges can apply to work part time, up to 20 hours a week in listed jobs."
+  ],
+  "educationSystem": "Public and private universities teach alongside branch campuses, which award the degree of the home university.",
+  "popularCourses": [
+   "Business and Management",
+   "Engineering",
+   "Computer Science",
+   "Hospitality",
+   "Healthcare"
+  ],
+  "admissionRequirements": "Set by each institution. Most ask for your marks cards, passport and proof of English, and many master's degrees also ask for a CV and a statement of purpose.",
+  "englishRequirements": "Set by each institution. Check the page of your course before you book a test.",
+  "tuition": "Set by each institution. Ask us for the current fee for your course.",
+  "livingCosts": null,
+  "scholarships": null,
+  "visa": "Student Pass, applied for by you or your university through Education Malaysia Global Services while you are outside Malaysia. You need a passport valid for at least 18 months, health insurance and your academic records, and a medical check within seven days of arriving. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": null,
+  "timeline": [],
+  "faqs": [
+   {
+    "q": "Can I work while studying?",
+    "a": "Only with permission from Immigration, up to 20 hours a week, in places such as restaurants, hotels and mini markets."
+   }
+  ],
+  "sources": [
+   {
+    "label": "Immigration Department of Malaysia: student pass",
+    "url": "https://www.imi.gov.my/index.php/en/main-services/pass/student-pass/",
+    "checkedOn": "2026-12-25"
+   }
+  ],
+  "imageUrl": null
+ },
+ {
+  "slug": "mauritius",
+  "name": "Mauritius",
+  "capital": "Port Louis",
+  "currency": "MUR",
+  "summary": "A branch campus of a British university on an Indian Ocean island.",
+  "whyStudy": [
+   "You can earn a British degree without going to the United Kingdom."
+  ],
+  "educationSystem": "Public universities teach alongside private institutions and branch campuses of foreign universities.",
+  "popularCourses": [
+   "Business and Management",
+   "Computer Science",
+   "Law",
+   "Social Sciences"
+  ],
+  "admissionRequirements": "Set by each institution. Most ask for your marks cards, passport and proof of English, and many master's degrees also ask for a CV and a statement of purpose.",
+  "englishRequirements": "Set by each institution. Check the page of your course before you book a test.",
+  "tuition": "Set by each institution. Ask us for the current fee for your course.",
+  "livingCosts": null,
+  "scholarships": null,
+  "visa": "Your university applies for the entry visa and residence permit. The University of Mauritius, for example, asks for a bank statement, a sponsorship letter and medical certificates. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": null,
+  "timeline": [],
+  "faqs": [
+   {
+    "q": "Who applies for the visa?",
+    "a": "Your university applies on your behalf, using the documents you send."
+   }
+  ],
+  "sources": [
+   {
+    "label": "University of Mauritius: visa for international students",
+    "url": "https://uom.ac.mu/index.php/iaointernational-students/visa",
+    "checkedOn": "2026-12-25"
+   }
+  ],
+  "imageUrl": null
+ },
+ {
+  "slug": "china",
+  "name": "China",
+  "capital": "Beijing",
+  "currency": "CNY",
+  "summary": "A British university campus and Chinese universities that teach some degrees in English.",
+  "whyStudy": [
+   "The University of Nottingham teaches British degrees in Ningbo."
+  ],
+  "educationSystem": "Chinese universities teach alongside joint campuses, which award the degree of the partner university abroad.",
+  "popularCourses": [
+   "Engineering",
+   "Business and Management",
+   "Computer Science"
+  ],
+  "admissionRequirements": "Set by each institution. Most ask for your marks cards, passport and proof of English, and many master's degrees also ask for a CV and a statement of purpose.",
+  "englishRequirements": "Set by each institution. Check the page of your course before you book a test.",
+  "tuition": "Set by each institution. Ask us for the current fee for your course.",
+  "livingCosts": null,
+  "scholarships": null,
+  "visa": "X1 visa for studies longer than 180 days. You need an admission notice, a JW201 or JW202 form from your university and a physical examination record. Apply for a residence permit within 30 days of arriving. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": null,
+  "timeline": [],
+  "faqs": [
+   {
+    "q": "What is a JW202 form?",
+    "a": "A visa application form that your Chinese university issues to you after admission."
+   }
+  ],
+  "sources": [
+   {
+    "label": "Chinese Visa Application Service Centre, Delhi: X1 visa",
+    "url": "https://bio.visaforchina.cn/DEL4_EN/qianzhengyewu/jichuzhishi/banliliucheng/553117983254384652.html",
+    "checkedOn": "2026-12-25"
+   }
+  ],
+  "imageUrl": null
+ },
+ {
+  "slug": "japan",
+  "name": "Japan",
+  "capital": "Tokyo",
+  "currency": "JPY",
+  "summary": "English-taught degrees near Tokyo, with up to 28 hours of work a week.",
+  "whyStudy": [
+   "With permission, students may work up to 28 hours a week, and up to 8 hours a day in long holidays.",
+   "Some universities teach full degrees in English."
+  ],
+  "educationSystem": "Bachelor's degrees usually take four years and master's degrees two.",
+  "popularCourses": [
+   "Business and Management",
+   "Social Sciences",
+   "Engineering"
+  ],
+  "admissionRequirements": "Set by each institution. Most ask for your marks cards, passport and proof of English, and many master's degrees also ask for a CV and a statement of purpose.",
+  "englishRequirements": "Set by each institution. Check the page of your course before you book a test.",
+  "tuition": "Set by each institution. Ask us for the current fee for your course.",
+  "livingCosts": null,
+  "scholarships": null,
+  "visa": "Your university or another representative in Japan applies for a Certificate of Eligibility. You then take the original to the Japanese embassy or consulate in India for the visa. The fee for Indian nationals is Rs 550. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": null,
+  "timeline": [],
+  "faqs": [
+   {
+    "q": "Can I work while studying?",
+    "a": "Up to 28 hours a week, after you get permission from the immigration bureau."
+   }
+  ],
+  "sources": [
+   {
+    "label": "Embassy of Japan in India: long-term visas",
+    "url": "https://www.in.emb-japan.go.jp/long_term%20visas.html",
+    "checkedOn": "2026-12-25"
+   },
+   {
+    "label": "Study in Japan: part-time work",
+    "url": "https://www.studyinjapan.go.jp/en/work-in-japan/part-time-jobs/index.html",
+    "checkedOn": "2026-12-25"
+   }
+  ],
+  "imageUrl": null
+ },
+ {
+  "slug": "vietnam",
+  "name": "Vietnam",
+  "capital": "Hanoi",
+  "currency": "VND",
+  "summary": "Australian and British degrees taught at campuses in Hanoi and Ho Chi Minh City.",
+  "whyStudy": [
+   "RMIT, Swinburne and Greenwich degrees are taught here."
+  ],
+  "educationSystem": "Vietnamese universities teach alongside branch campuses and joint programmes with universities abroad.",
+  "popularCourses": [
+   "Business and Management",
+   "Computer Science",
+   "Design",
+   "Media and Communication"
+  ],
+  "admissionRequirements": "Set by each institution. Most ask for your marks cards, passport and proof of English, and many master's degrees also ask for a CV and a statement of purpose.",
+  "englishRequirements": "Set by each institution. Check the page of your course before you book a test.",
+  "tuition": "Set by each institution. Ask us for the current fee for your course.",
+  "livingCosts": null,
+  "scholarships": null,
+  "visa": "Student visa (type DH), sponsored by your university. Register your address with the local authorities as soon as you arrive. RMIT Vietnam says processing takes 15 to 20 working days or longer, and that you must be outside Vietnam when you apply. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "postStudyWork": "RMIT Vietnam tells its students to leave by the date their visa ends, so plan for work elsewhere unless an employer sponsors you. Rules change often and every decision is made by the government, so check the official page before you apply.",
+  "timeline": [],
+  "faqs": [
+   {
+    "q": "Who sponsors the visa?",
+    "a": "The university that admits you."
+   }
+  ],
+  "sources": [
+   {
+    "label": "RMIT Vietnam: study visa information",
+    "url": "https://rmit.edu.vn/students/my-studies/international-students/study-visa-information-for-international-students",
+    "checkedOn": "2026-12-25"
+   }
+  ],
+  "imageUrl": null
  }
 ]

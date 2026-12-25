@@ -27,6 +27,13 @@ Updated 25 December 2026
 - GoDaddy stays registrar and DNS host. No nameserver change.
 - Sample stories and events were removed. Empty sections stay hidden.
 
+## University directory, 26 December 2026
+
+- 674 universities and colleges in 29 countries, from the lists Shreyas supplied. All are "Available for student guidance". The main list is headed "represented by KC Overseas Education", so it is not proof of an agreement with this company. Where each entry came from is in its private "partner evidence" field.
+- US figures come from the College Scorecard. Elsewhere, levels and subjects come from official pages, Wikipedia and the Research Organization Registry. Most new entries have no fees or entry requirements yet.
+- `RESEARCH_VERSION` in `src/db/setup.ts` makes a live site load new rows from `src/content/seed` once. It adds missing rows, levels and subjects, and leaves other edits alone.
+- Left out, with reasons: `/mnt/project-files/research/universities-left-out.md`.
+
 ## Decisions needed
 
 1. When to let search engines in.

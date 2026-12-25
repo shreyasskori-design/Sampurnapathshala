@@ -49,7 +49,8 @@ export default async function UniversityPage({ params }: Props) {
             ) : <p className="mt-4 text-slate">Subjects include {u.areas.map(areaName).join(", ") || "a range of disciplines"}. Ask us for the current programme list.</p>}
             {programmes.length > 0 && <p className="mt-4 text-slate">This is a selection. The university&apos;s own site has the full list.</p>}
           </section>
-          {([["Entry requirements", u.entryRequirements], ["English language", u.englishRequirements], ["Tuition fees", [formatFees(u), u.tuitionNote].filter(Boolean).join(". ").replace("..", ".")], ["Application deadlines", u.deadlines], ["Scholarships", u.scholarships]] as const).map(([title, text]) => <section key={title}><h2 className="h-section mb-4 text-[clamp(1.6rem,2.5vw,2.1rem)]">{title}</h2><Copy text={text} /></section>)}
+          {([["Entry requirements", u.entryRequirements], ["English language", u.englishRequirements], ["Tuition fees", [formatFees(u), u.tuitionNote].filter(Boolean).join(". ").replace("..", ".")], ["Application deadlines", u.deadlines], ["Scholarships", u.scholarships]] as const).filter(([, text]) => text?.trim()).map(([title, text]) => <section key={title}><h2 className="h-section mb-4 text-[clamp(1.6rem,2.5vw,2.1rem)]">{title}</h2><Copy text={text} /></section>)}
+          {!u.entryRequirements.trim() && <section><h2 className="h-section mb-4 text-[clamp(1.6rem,2.5vw,2.1rem)]">Entry requirements and dates</h2><p className="text-slate">These depend on your course and intake. Ask us and we will check them with the university for you.</p></section>}
           <Sources items={u.sources} checkedOn={u.checkedOn} />
         </div>
         <aside className="h-fit rounded-lg bg-sky p-6 lg:sticky lg:top-28 lg:p-8">

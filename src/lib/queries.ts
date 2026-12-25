@@ -24,6 +24,8 @@ const cardFields = {
   relationship: t.universities.relationship, levels: t.universities.levels, areas: t.universities.areas, intakes: t.universities.intakes,
   tuitionMin: t.universities.tuitionMin, tuitionMax: t.universities.tuitionMax, currency: t.universities.currency, tuitionNote: t.universities.tuitionNote, imageUrl: t.universities.imageUrl,
 };
+/** Chosen listings first, then those with full entry details, then by name. */
+const order = [desc(t.universities.featured), desc(sql`${t.universities.entryRequirements} <> ''`), asc(t.universities.name)];
 const visible = and(eq(t.universities.published, true), eq(t.countries.published, true));
 const cards = () => db.select(cardFields).from(t.universities).innerJoin(t.countries, eq(t.countries.id, t.universities.countryId)).$dynamic();
 export type UniversityCardData = Awaited<ReturnType<typeof searchUniversities>>["rows"][number];
@@ -52,7 +54,7 @@ export async function searchUniversities(f: UniversityFilters) {
   const [{ total }] = await db.select({ total: count() }).from(t.universities).innerJoin(t.countries, eq(t.countries.id, t.universities.countryId)).where(and(...where));
   const pages = Math.max(1, Math.ceil(total / PAGE));
   const page = Math.min(pages, Math.max(1, Math.trunc(Number(f.page)) || 1));
-  const rows = await cards().where(and(...where)).orderBy(desc(t.universities.featured), asc(t.universities.name)).limit(PAGE).offset((page - 1) * PAGE);
+  const rows = await cards().where(and(...where)).orderBy(...order).limit(PAGE).offset((page - 1) * PAGE);
   return { rows, total, page, pages };
 }
 
@@ -67,7 +69,7 @@ export const universityFacets = cached("facets", async () => {
 
 export const listUniversities = cached("university-list", (by: { country?: string; area?: string; status?: "partner" | "guidance" | "discussion" }, limit: number) =>
   cards().where(and(visible, by.country ? eq(t.countries.slug, by.country) : undefined, by.area ? listHas(t.universities.areas, by.area) : undefined, by.status ? eq(t.universities.relationship, by.status) : undefined))
-    .orderBy(desc(t.universities.featured), asc(t.universities.name)).limit(limit));
+    .orderBy(...order).limit(limit));
 
 export const getUniversity = cached("university", async (slug: string) => {
   const [row] = await db.select({ university: t.universities, country: { name: t.countries.name, slug: t.countries.slug } })

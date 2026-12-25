@@ -15,7 +15,7 @@ import { RisingText } from "@/components/ui/bits";
 import { totalSteps } from "@/content/journey";
 import { listArticles, listBanners, listCountries, listCourses, listEvents, listScholarships, listServices, listTestimonials, listUniversities, universityFacets } from "@/lib/queries";
 import { getSettings } from "@/lib/settings";
-import { areas, formatDateTime, isLive } from "@/lib/site";
+import { MAIN_DESTINATIONS, areas, formatDateTime, isLive } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -23,6 +23,7 @@ export default async function Home() {
   const [countries, courses, universities, facets, scholarships, stories, articles, events, { home }, services, banners] = await Promise.all([
     listCountries(), listCourses(), listUniversities({}, 5), universityFacets(), listScholarships(), listTestimonials(), listArticles(), listEvents(), getSettings(), listServices(), listBanners(),
   ]);
+  const main = countries.slice(0, MAIN_DESTINATIONS);
   const partners = facets.statuses.partner ?? 0;
   const nextEvent = events[0];
   const promos = banners.filter((b) => b.placement === "promo" && isLive(b)).slice(0, 2);
@@ -39,7 +40,7 @@ export default async function Home() {
             </div>
             <p className="enter mt-6" style={{ "--d": "600ms" } as CSSProperties}><Link href="/universities" className="link font-semibold text-blue">Find your university</Link></p>
           </div>
-          <div className="pb-10 lg:pb-0"><Globe stops={countries.map(({ slug, name }) => ({ slug, name }))} /></div>
+          <div className="pb-10 lg:pb-0"><Globe stops={main.map(({ slug, name }) => ({ slug, name }))} /></div>
         </div>
       </section>
 
@@ -56,7 +57,8 @@ export default async function Home() {
 
       {countries.length > 0 && <section className="wrap section pb-[clamp(4.5rem,9vw,8.5rem)]" aria-labelledby="destinations">
         <h2 id="destinations" className="h-section mb-10 max-w-[18ch]">Where could you study?</h2>
-        <DestinationIndex countries={countries.map(({ slug, name, summary }) => ({ slug, name, summary }))} />
+        <DestinationIndex countries={main.map(({ slug, name, summary }) => ({ slug, name, summary }))} />
+        {countries.length > main.length && <Link href="/destinations" className="link mt-9 inline-block font-semibold text-blue">See all {countries.length} destinations</Link>}
       </section>}
 
       <section className="section bg-sky" aria-labelledby="find">

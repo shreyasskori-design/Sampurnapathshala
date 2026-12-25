@@ -1,5 +1,5 @@
 import path from "node:path";
-import { count } from "drizzle-orm";
+import { count, eq } from "drizzle-orm";
 import { migrate } from "drizzle-orm/mysql2/migrator";
 import type { MySqlTable } from "drizzle-orm/mysql-core";
 import type { RowDataPacket } from "mysql2";
@@ -24,12 +24,21 @@ async function locked(run: () => Promise<void>) {
 
 export const migrateDatabase = () => locked(() => migrate(db, { migrationsFolder: path.join(process.cwd(), "drizzle") }));
 
+/** Change this when src/content/seed gains countries, universities or scholarships, so live sites load the new rows once. */
+const RESEARCH_VERSION = "2026-12-26";
+
 /** Fills empty tables only, so running it again never overwrites edits made in the admin panel. */
 export const seedDatabase = () => locked(async () => {
   await db.transaction(async (tx) => {
     const empty = async (table: MySqlTable) =>
       (await tx.select({ n: count() }).from(table))[0].n === 0;
-    if (await empty(t.countries)) await importResearch(tx, path.join(process.cwd(), "src/content/seed"), false);
+    // Adds missing rows only. Remembering the version keeps rows deleted in the admin panel deleted.
+    const [loaded] = await tx.select({ value: t.settings.value }).from(t.settings).where(eq(t.settings.key, "research"));
+    if ((loaded?.value as { version?: string } | undefined)?.version !== RESEARCH_VERSION) {
+      await importResearch(tx, path.join(process.cwd(), "src/content/seed"), false);
+      const row = { key: "research", value: { version: RESEARCH_VERSION }, updatedAt: new Date() };
+      await tx.insert(t.settings).values(row).onDuplicateKeyUpdate({ set: row });
+    }
     if (await empty(t.courses)) await tx.insert(t.courses).values(courses);
     if (await empty(t.articles)) await tx.insert(t.articles).values(articles);
     if (await empty(t.services)) await tx.insert(t.services).values(services.map((s, i) => ({ ...s, sortOrder: (i + 1) * 10 })));

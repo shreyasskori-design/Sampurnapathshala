@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { COMPANY_NAME, fullAddress, telHref, type Settings } from "@/lib/site";
+import { COMPANY_NAME, MAIN_DESTINATIONS, fullAddress, telHref, type Settings } from "@/lib/site";
 import { CookieSettings, WhatsAppLink } from "./client-extras";
 import { ConsultButton } from "./consult";
 
 type LinkItem = { slug: string; name: string };
 export function Footer({ countries, company, services, legal, stories }: { countries: LinkItem[]; company: Settings["company"]; services: LinkItem[]; legal: { slug: string; title: string }[]; stories: boolean }) {
   const groups: [string, [string, string][]][] = [
-    ["Study in", countries.map((c) => [c.name, `/destinations/${c.slug}`])],
+    ["Study in", [...countries.slice(0, MAIN_DESTINATIONS).map((c) => [c.name, `/destinations/${c.slug}`] as [string, string]), ["All destinations", "/destinations"]]],
     ["Explore", [["Universities", "/universities"], ["Courses", "/courses"], ["Scholarships", "/scholarships"], ["Guides", "/blog"], ["Events", "/events"]]],
     ["Services", services.map((s) => [s.name, `/services#${s.slug}`])],
     ["Company", [["About us", "/about"], ["All services", "/services"], ...(stories ? [["Student stories", "/student-stories"] as [string, string]] : []), ["Our process", "/journey"], ["Study abroad consultants in Bangalore", "/study-abroad-consultants-bangalore"], ["Contact", "/contact"]]],
