@@ -80,7 +80,8 @@
   .prose a { color: var(--color-blue); text-decoration: underline; text-underline-offset: 3px; }
   .prose blockquote { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.35; border-left: 3px solid var(--color-leaf); padding-left: 1.2rem; }
   .prose .table-scroll { overflow-x: auto; }
-  .prose table { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: 1rem; }
+  .prose table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+  .prose table:has(th:nth-child(4)) { min-width: 34rem; }
   .prose th, .prose td { text-align: left; vertical-align: top; padding: .75rem 1rem .75rem 0; border-bottom: 1px solid var(--color-line); }
 }
 
