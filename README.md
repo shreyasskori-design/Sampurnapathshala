@@ -4,7 +4,7 @@ Website and staff dashboard for **SAMPURNA PATHSHALA PRIVATE LIMITED**, an overs
 
 ## Run it on your computer
 
-You need Node.js 20.9 or newer and a PostgreSQL database.
+You need Node.js 20.9 or newer and a MySQL 8 or MariaDB 10.6+ database.
 
 ```bash
 npm install
@@ -22,7 +22,7 @@ npm run dev                     # http://localhost:3000, dashboard at /admin
 | `npm test` | Unit tests |
 | `npm run test:e2e` | Browser tests, using their own temporary database |
 | `npm run lint`, `npm run typecheck` | Code checks |
-| `npm run backup` | Dated database backup in `backups/` (needs `pg_dump`) |
+| `npm run backup` | Dated database backup in `backups/` (needs `mysqldump`) |
 | `npm run research:import -- [folder] [--overwrite]` | Loads country, university and scholarship files |
 
 ## Documents

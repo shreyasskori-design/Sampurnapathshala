@@ -1,22 +1,18 @@
 # Content requirements
 
-Nothing here has been invented to fill a gap. Each item is hidden, or plainly labelled as a sample, until it is supplied.
+Nothing here has been invented to fill a gap. Each item is hidden or plainly marked until it is supplied.
 
 ## Needed before launch
 
 | Item | Where it goes | Today |
 |---|---|---|
 | Logo approval, and the original vector file if one exists | `public/brand` | Redrawn from the poster |
-| Confirm +91 74834 37954 is a company number | Dashboard, Settings | Hidden |
-| Confirm WhatsApp +91 80504 22849 is a company number | Dashboard, Settings | Hidden, chat button off |
-| Business hours | Dashboard, Settings | Not shown |
-| Founder's name, photo, title and biography | Dashboard, Settings | Section hidden |
-| Approve the About page: vision, mission and commitments | `src/app/(site)/about/page.tsx` | Drafted from the brief |
-| Confirm which of the 20 journey steps the company does itself | `src/content/journey.ts` | Drafted |
-| Confirm the first consultation is free | Buttons across the site | Taken from the brief |
-| Real student stories, each with written permission | Dashboard, Student stories | Marked "Sample, not a real student" |
-| Remove or replace the sample event | Dashboard, Events | Marked "Sample listing" |
-| Lawyer's approval of all six legal pages | `src/content/legal.ts` | Drafts |
+| Business hours | Dashboard, Settings | "Please call before you visit" |
+| Founder's name, photo, title and biography | Dashboard, Settings, Founder | Placeholder picture on the About page |
+| Approve the wording of the 15 services | Dashboard, Services | Names confirmed by the company, descriptions drafted |
+| Approve the About page text | Dashboard, Settings, About page | Drafted from the brief |
+| Real student stories, each with written permission | Dashboard, Student stories | Section hidden until the first one |
+| Lawyer's approval of all six legal pages | Dashboard, Legal pages | Drafts, hidden from search engines |
 
 ## Open points for the lawyer
 
@@ -28,12 +24,13 @@ Each appears in square brackets on the draft pages.
 - The privacy contact and complaint process.
 - Limits on liability, and which courts have jurisdiction.
 - Whether any destination limits paid immigration advice to licensed advisers.
-- The final list of service providers: host, database, email.
+- Commission or other benefits from banks, universities and housing partners, and how they are disclosed.
 - India's DPDP Rules 2025. Most duties start on 13 May 2027.
 
 ## Good to have
 
-- Verified partner universities, with agreement and date. The site says "None listed yet".
+- Names of the partner banks and accommodation providers, if their agreements allow the names to be published. None is named today.
+- Verified partner universities, with agreement and date. The home page shows a count only once one exists.
 - Social media links.
 - Photographs of the office, team and events, and campus pictures. Destination pages use credited stock photographs from Pexels until then.
 - Guides written by the counselling team.
