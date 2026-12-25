@@ -1,6 +1,6 @@
 # Deployment guide
 
-Everything runs on the company's existing Hostinger Unlimited plan (to 21 December 2028). Nothing extra has to be bought. Steps marked **Owner** need a person signed in to the company's accounts. As of 25 December 2026, steps 1, 2 and 4 are done on a temporary address, SPF and DMARC are updated, and the domain is not connected. Every push to `main` redeploys the site.
+Everything runs on the company's existing Hostinger Unlimited plan (to 21 December 2028). Nothing extra has to be bought. Steps marked **Owner** need a person signed in to the company's accounts. As of 26 December 2026, steps 1, 2, 4 and 7 are done, and SPF and DMARC are updated. The site is live at https://sampurnapathshala.com and hidden from search engines by `HIDE_FROM_SEARCH=true`. Every push to `main` redeploys the site.
 
 ## 1. Create the app on a temporary address (Owner approves)
 

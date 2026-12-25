@@ -1,6 +1,6 @@
 # Testing report
 
-25 December 2026. Tested on a development machine with a production build, a local MariaDB 10.11 database, a test mail server and Chromium. The main paths were then repeated on the Hostinger test site. **Nothing has been tested with a real email provider or on the real domain.**
+25 December 2026. Tested on a development machine with a production build, a local MariaDB 10.11 database, a test mail server and Chromium. The main paths were then repeated on the Hostinger test site. **Nothing has been tested with a real email provider.**
 
 ## Results
 
@@ -31,6 +31,7 @@
 | Enquiry status and note | Saved |
 | Banner added, shown on the home page, and deleted | Passed |
 | 3.2 MB picture uploaded and deleted | Passed |
+| Real address: 60 pages and files, SSL, `http` and `www` redirects, enquiry form | Passed on 26 December 2026 |
 | Email | Queued, waiting for the Google app password |
 
 The consultation, newsletter and event forms were tested locally only.

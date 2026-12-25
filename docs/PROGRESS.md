@@ -16,9 +16,9 @@ Updated 25 December 2026
 | Company content | Waiting. See [CONTENT_REQUIREMENTS.md](CONTENT_REQUIREMENTS.md) |
 | Hostinger inspection | Done. The plan supports the site |
 | DNS inspection | SPF added and DMARC relaxed on 25 December 2026, both live. DKIM awaits the key from Google Admin |
-| Test site on Hostinger | Live on a temporary address, hidden from search engines. Forms and dashboard tested |
+| Website on Hostinger | Live at https://sampurnapathshala.com since 26 December 2026, with SSL |
 | Website email | Awaits a Google app password |
-| Own domain | Not connected. Needs the owner's approval of the test site |
+| Search engines | Hidden with `HIDE_FROM_SEARCH=true` until email works and the lawyer approves the legal pages |
 
 ## Decisions made
 
@@ -29,10 +29,10 @@ Updated 25 December 2026
 
 ## Decisions needed
 
-1. Approval of the test site, then of connecting the domain.
+1. When to let search engines in.
 2. The DKIM key from Google Admin, and a Google app password.
 3. Which lawyer will review the legal pages, and the refund terms.
 
 ## Next phase
 
-Add company content, connect website email, then connect the domain.
+Connect website email, finish the legal pages and DKIM, then remove `HIDE_FROM_SEARCH`, redeploy and add the site to Google Search Console.
