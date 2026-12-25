@@ -15,8 +15,10 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props) {
   const found = await getUniversity((await params).slug);
   if (!found) return {};
-  const { university: u, country } = found;
-  return pageMeta(`/universities/${u.slug}`, `${u.name}: courses, fees and entry for Indian students`, u.overview || `${u.name} in ${u.city}, ${country.name}. Programmes, tuition, intakes and entry requirements.`, { image: u.imageUrl });
+  const { university: u, country, programmes } = found;
+  // Short pages stay out of search results until they have entry requirements or a programme list. The sitemap uses the same rule.
+  const noindex = !u.entryRequirements && !programmes.length;
+  return pageMeta(`/universities/${u.slug}`, `${u.name}: courses, fees and entry for Indian students`, u.overview || `${u.name} in ${u.city}, ${country.name}. Programmes, tuition, intakes and entry requirements.`, { image: u.imageUrl, noindex });
 }
 
 export default async function UniversityPage({ params }: Props) {

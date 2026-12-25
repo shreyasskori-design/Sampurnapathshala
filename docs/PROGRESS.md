@@ -18,7 +18,7 @@ Updated 25 December 2026
 | DNS inspection | SPF added and DMARC relaxed on 25 December 2026, both live. DKIM awaits the key from Google Admin |
 | Website on Hostinger | Live at https://sampurnapathshala.com since 26 December 2026, with SSL |
 | Website email | Awaits a Google app password |
-| Search engines | Hidden with `HIDE_FROM_SEARCH=true` until email works and the lawyer approves the legal pages |
+| Search engines | Open since 26 December 2026, approved by Shreyas. University pages with no entry requirements and no programme list are marked noindex and left out of the sitemap |
 
 ## Decisions made
 
@@ -36,10 +36,10 @@ Updated 25 December 2026
 
 ## Decisions needed
 
-1. When to let search engines in.
+1. Whether to verify Google Search Console with a DNS record or a file.
 2. The DKIM key from Google Admin, and a Google app password.
 3. Which lawyer will review the legal pages, and the refund terms.
 
 ## Next phase
 
-Connect website email, finish the legal pages and DKIM, then remove `HIDE_FROM_SEARCH`, redeploy and add the site to Google Search Console.
+Add the site to Google Search Console, connect website email, and finish the legal pages and DKIM.
