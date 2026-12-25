@@ -69,7 +69,7 @@ export function ConsultationForm({ destinations, destination = "", course = "", 
   if (reference) return (
     <div className="py-6" role="status">
       <svg viewBox="0 0 120 60" className="w-32" fill="none" aria-hidden="true"><path className="draw" pathLength={1} d="M6 32C30 44 44 56 48 56 62 40 84 18 114 6" stroke="var(--color-leaf)" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-      <h3 ref={heading} tabIndex={-1} className="h-sub mt-5 outline-none">Your request is with our counsellors</h3>
+      <h2 ref={heading} tabIndex={-1} className="h-sub mt-5 outline-none">Your request is with our counsellors</h2>
       <p className="mt-3 text-slate">We will contact you on the number you gave us. Your reference is <strong className="text-navy">{reference}</strong>.</p>
       <p className="mt-3 text-slate">Before we speak, keep your marksheets, any test score and a rough budget to hand.</p>
       {onDone && <button type="button" onClick={onDone} className="btn btn-primary mt-6">Close</button>}
@@ -82,7 +82,7 @@ export function ConsultationForm({ destinations, destination = "", course = "", 
       <div className="flex items-center gap-2" aria-hidden="true">
         {steps.map((s, i) => <span key={s.title} className="h-1 flex-1 overflow-hidden rounded bg-line"><span className={`block h-full origin-left bg-leafink transition-transform duration-500 ${i <= step ? "scale-x-100" : "scale-x-0"}`} /></span>)}
       </div>
-      <h3 ref={heading} tabIndex={-1} className="h-sub mb-5 mt-5 outline-none">{steps[step].title}<span className="sr-only">, step {step + 1} of 3</span></h3>
+      <h2 ref={heading} tabIndex={-1} className="h-sub mb-5 mt-5 outline-none">{steps[step].title}<span className="sr-only">, step {step + 1} of 3</span></h2>
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={step} initial={{ opacity: 0, x: 28 * direction }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -28 * direction }} transition={{ duration: 0.22 }} className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
           {step === 0 && <>

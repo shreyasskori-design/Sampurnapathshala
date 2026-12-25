@@ -32,6 +32,7 @@ export default async function Universities({ searchParams }: Props) {
       <div className="wrap grid gap-12 py-12 lg:grid-cols-[18rem_minmax(0,1fr)] lg:py-16">
         <FilterForm key={JSON.stringify(f)} values={f} countries={countries.map(({ slug, name }) => ({ slug, name }))} cities={facets.cities} currencies={facets.currencies} />
         <div>
+          <h2 className="sr-only">Results</h2>
           <p role="status" className="border-b pb-4 text-lg"><strong className="font-semibold">{total}</strong> {total === 1 ? "university" : "universities"}{status ? `, ${relationships[status].label.toLowerCase()}` : ""}</p>
           {rows.length ? <ul>{rows.map((u) => <UniversityRow key={u.id} u={u} />)}</ul> : (
             <div className="py-14">

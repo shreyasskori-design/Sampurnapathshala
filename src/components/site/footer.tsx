@@ -7,7 +7,7 @@ import { ConsultButton } from "./consult";
 
 export function Footer({ countries, company }: { countries: { slug: string; name: string }[]; company: Settings["company"] }) {
   const groups: [string, [string, string][]][] = [
-    ["Study in", countries.slice(0, 10).map((c) => [c.name, `/destinations/${c.slug}`])],
+    ["Study in", countries.map((c) => [c.name, `/destinations/${c.slug}`])],
     ["Explore", [["Universities", "/universities"], ["Courses", "/courses"], ["Scholarships", "/scholarships"], ["Guides", "/blog"], ["Events", "/events"], ["Student stories", "/student-stories"]]],
     ["Company", [["About us", "/about"], ["Our process", "/journey"], ["Study abroad consultants in Bangalore", "/study-abroad-consultants-bangalore"], ["Contact", "/contact"]]],
   ];

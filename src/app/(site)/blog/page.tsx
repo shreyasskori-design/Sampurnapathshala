@@ -19,6 +19,7 @@ export default async function Blog({ searchParams }: { searchParams: Promise<{ c
       <div className="wrap py-14 lg:py-20">
         <nav aria-label="Category" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2">{["", ...used].map((c) => <Link key={c} scroll={false} href={c ? `/blog?category=${encodeURIComponent(c)}` : "/blog"} aria-current={(chosen ?? "") === c ? "true" : undefined} className="btn btn-sm shrink-0 border-[1.5px] border-line aria-[current=true]:border-navy aria-[current=true]:bg-navy aria-[current=true]:text-white">{c || "All guides"}</Link>)}</nav>
         {list.length ? <>
+          <h2 className="sr-only">Latest guides</h2>
           <div className="mt-12 max-w-4xl"><ArticleItem a={list[0]} large /></div>
           <div className="mt-14 grid gap-x-16 gap-y-12 border-t pt-12 md:grid-cols-2">{list.slice(1).map((a) => <ArticleItem key={a.slug} a={a} />)}</div>
         </> : <p className="mt-10 text-lg">The first guides are being written. Please check back soon.</p>}

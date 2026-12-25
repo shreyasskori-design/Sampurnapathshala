@@ -29,12 +29,17 @@ export function Globe({ stops: all }: { stops: Stop[] }) {
     const ctx = el?.getContext("2d");
     if (!el || !ctx || !stops.length) return;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const projection = geoOrthographic().clipAngle(90).precision(0.4);
-    const path = geoPath(projection, ctx);
+    const projection = geoOrthographic().clipAngle(90).precision(0.9);
     const graticule = geoGraticule10();
     let land: GeoPermissibleObjects | null = null;
     let shapes: { id?: string | number; [k: string]: unknown }[] = [];
-    let size = 0, frame = 0, visible = true, dragging = false, started = 0;
+    let size = 0, ratio = 1, frame = 0, visible = true, dragging = false, started = 0, skip = false;
+    // The sphere and map are kept as a picture while the globe is still, so the route costs little to animate.
+    const base = document.createElement("canvas");
+    const baseCtx = base.getContext("2d")!;
+    const basePath = geoPath(projection, baseCtx);
+    let baseKey = "";
+    const font = getComputedStyle(el).fontFamily;
     let view: [number, number] = [-40, -22], fromView = view, toView = view;
 
     const middle = (i: number): [number, number] => {
@@ -43,10 +48,12 @@ export function Globe({ stops: all }: { stops: Stop[] }) {
       return [-lon, Math.max(-48, Math.min(28, -lat * 0.85))];
     };
     const resize = () => {
-      const ratio = Math.min(devicePixelRatio || 1, 2);
+      ratio = Math.min(devicePixelRatio || 1, 2);
       size = el.clientWidth;
-      el.width = el.height = Math.round(size * ratio);
+      el.width = el.height = base.width = base.height = Math.round(size * ratio);
+      baseKey = "";
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      baseCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
       projection.scale(size * 0.455).translate([size / 2, size / 2]);
       draw(performance.now());
     };
@@ -62,6 +69,21 @@ export function Globe({ stops: all }: { stops: Stop[] }) {
       return { x: size / 2 + (flat[0] - size / 2) * k, y: size / 2 + (flat[1] - size / 2) * k - Math.sin(Math.PI * t) * size * 0.05, front: shown < Math.PI / 2 };
     };
 
+    function drawBase(chosenId: string | number) {
+      const c = size / 2, R = projection.scale();
+      baseCtx.clearRect(0, 0, size, size);
+      const ball = baseCtx.createRadialGradient(c - R * 0.35, c - R * 0.45, R * 0.1, c, c, R);
+      ball.addColorStop(0, "#ffffff"); ball.addColorStop(0.7, "#f3f9fe"); ball.addColorStop(1, "#cfe4f5");
+      baseCtx.beginPath(); baseCtx.arc(c, c, R, 0, 7); baseCtx.fillStyle = ball; baseCtx.fill();
+      baseCtx.beginPath(); basePath(graticule); baseCtx.strokeStyle = "rgba(5,101,168,.10)"; baseCtx.lineWidth = 1; baseCtx.stroke();
+      if (!land) return;
+      const ink = baseCtx.createLinearGradient(c - R, 0, c + R, 0);
+      ink.addColorStop(0, "#0a2a55"); ink.addColorStop(0.55, "#0565a8"); ink.addColorStop(1, "#0a2a55");
+      baseCtx.beginPath(); basePath(land); baseCtx.fillStyle = ink; baseCtx.fill();
+      const highlight = shapes.find((s) => s.id === chosenId);
+      if (highlight) { baseCtx.beginPath(); basePath(highlight as unknown as GeoPermissibleObjects); baseCtx.fillStyle = "#4fa3df"; baseCtx.fill(); }
+    }
+
     function draw(now: number) {
       if (!ctx || !size) return;
       const age = now - started;
@@ -71,20 +93,12 @@ export function Globe({ stops: all }: { stops: Stop[] }) {
         view = [fromView[0] + dx * turn, fromView[1] + (toView[1] - fromView[1]) * turn];
       }
       projection.rotate([view[0], view[1]]);
-      ctx.clearRect(0, 0, size, size);
-      const c = size / 2, R = projection.scale();
-      const ball = ctx.createRadialGradient(c - R * 0.35, c - R * 0.45, R * 0.1, c, c, R);
-      ball.addColorStop(0, "#ffffff"); ball.addColorStop(0.7, "#f3f9fe"); ball.addColorStop(1, "#cfe4f5");
-      ctx.beginPath(); ctx.arc(c, c, R, 0, 7); ctx.fillStyle = ball; ctx.fill();
-      ctx.beginPath(); path(graticule); ctx.strokeStyle = "rgba(5,101,168,.10)"; ctx.lineWidth = 1; ctx.stroke();
       const chosen = places[stops[target.current].slug];
-      if (land) {
-        const ink = ctx.createLinearGradient(c - R, 0, c + R, 0);
-        ink.addColorStop(0, "#0a2a55"); ink.addColorStop(0.55, "#0565a8"); ink.addColorStop(1, "#0a2a55");
-        ctx.beginPath(); path(land); ctx.fillStyle = ink; ctx.fill();
-        const highlight = shapes.find((s) => s.id === chosen.id);
-        if (highlight) { ctx.beginPath(); path(highlight as unknown as GeoPermissibleObjects); ctx.fillStyle = "#4fa3df"; ctx.fill(); }
-      }
+      const c = size / 2;
+      const key = [view[0].toFixed(3), view[1].toFixed(3), chosen.id, land ? 1 : 0].join();
+      if (key !== baseKey) { drawBase(chosen.id); baseKey = key; }
+      ctx.clearRect(0, 0, size, size);
+      ctx.drawImage(base, 0, 0, size, size);
       const at = geoInterpolate(HOME, [chosen.lon, chosen.lat]);
       const height = 0.1 + 0.2 * (geoDistance(HOME, [chosen.lon, chosen.lat]) / Math.PI);
       const progress = still ? 1 : ease(Math.max(0, Math.min(1, (age - 700) / 2100)));
@@ -117,7 +131,7 @@ export function Globe({ stops: all }: { stops: Stop[] }) {
         const r = projection.rotate();
         if (!xy || !show || geoDistance([lon, lat], [-r[0], -r[1]]) > 1.45) return;
         ctx.beginPath(); ctx.arc(xy[0], xy[1], size * 0.0105, 0, 7); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = "#fff"; ctx.stroke();
-        ctx.font = `600 ${Math.max(13, size * 0.0245)}px ${getComputedStyle(el!).fontFamily}`;
+        ctx.font = `600 ${Math.max(13, size * 0.0245)}px ${font}`;
         const w = ctx.measureText(label).width, h = Math.max(22, size * 0.043);
         const x = xy[0] + side * size * 0.024 + (side < 0 ? -w - 14 : 0), y = xy[1] + size * 0.012;
         ctx.fillStyle = "rgba(255,255,255,.94)"; ctx.beginPath(); ctx.roundRect(x, y, w + 14, h, 5); ctx.fill();
@@ -131,8 +145,9 @@ export function Globe({ stops: all }: { stops: Stop[] }) {
 
     const loop = (now: number) => {
       frame = 0;
-      draw(now);
-      if (visible && (dragging || now - started < 3100)) frame = requestAnimationFrame(loop);
+      if (skip && !dragging) skip = false;
+      else { const begun = performance.now(); draw(now); skip = performance.now() - begun > 7; } // Halve the rate on slower devices.
+      if (visible && (dragging || skip || now - started < 3100)) frame = requestAnimationFrame(loop);
     };
     const wake = () => { if (!frame && visible) frame = requestAnimationFrame(loop); };
     select.current = (i) => {
@@ -150,16 +165,18 @@ export function Globe({ stops: all }: { stops: Stop[] }) {
     el.addEventListener("pointerdown", down); el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
 
     let gone = false;
-    void Promise.all([fetch("/world-110m.json").then((r) => r.json() as Promise<Topology>), import("topojson-client")]).then(([topology, { feature }]) => {
+    const begin = () => void Promise.all([fetch("/world-110m.json").then((r) => r.json() as Promise<Topology>), import("topojson-client")]).then(([topology, { feature }]) => {
       if (gone) return;
       const all = feature(topology, topology.objects.countries as GeometryCollection);
       land = feature(topology, topology.objects.land as GeometryCollection);
       shapes = all.features as unknown as typeof shapes;
-      select.current(0);
+      // Start already facing the first route, so the page is not busy turning the globe while it loads.
+      baseKey = ""; view = middle(target.current); select.current(target.current);
     }).catch(() => { /* The route and labels still draw without the map file. */ });
+    const idle = "requestIdleCallback" in window ? requestIdleCallback(begin, { timeout: 1200 }) : setTimeout(begin, 200);
 
     return () => {
-      gone = true; cancelAnimationFrame(frame); ro.disconnect(); io.disconnect();
+      gone = true; if ("cancelIdleCallback" in window) cancelIdleCallback(idle as number); else clearTimeout(idle); cancelAnimationFrame(frame); ro.disconnect(); io.disconnect();
       el.removeEventListener("pointerdown", down); el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up);
     };
   }, [stops]);

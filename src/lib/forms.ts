@@ -1,6 +1,9 @@
 import { z } from "zod";
 import { enquiryKinds } from "./site";
 
+// Zod's compiled validators need eval, which the site's security policy forbids.
+z.config({ jitless: true });
+
 const line = (max: number) => z.string().trim().max(max, `Keep this under ${max} characters`);
 const optional = (max = 160) => line(max).optional().default("");
 

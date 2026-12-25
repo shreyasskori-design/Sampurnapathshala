@@ -68,6 +68,8 @@
   .field[aria-invalid="true"] { border-color: var(--color-danger); }
   .tag { display: inline-flex; align-items: center; border-radius: 5px; padding: .16rem .55rem; font-size: .85rem; font-weight: 600; background: var(--color-sky); color: var(--color-deep); }
 
+  .bg-sky .tag { background: #fff; }
+
   .prose { max-width: 68ch; }
   .prose > * + * { margin-top: 1.15em; }
   .prose h2 { font-size: 1.85rem; margin-top: 1.9em; }
@@ -88,6 +90,7 @@
   .rise > span { display: inline-block; overflow: clip; overflow-clip-margin: .12em; vertical-align: bottom; }
   .rise > span > span { display: inline-block; animation: rise .9s var(--ease-out) backwards; animation-delay: calc(var(--i) * 60ms); }
   .enter { animation: enter .8s var(--ease-out) backwards; animation-delay: var(--d, 0ms); }
+  .lead.enter { animation-name: page-rise; } /* Large first-screen text stays visible while it moves. */
   .page-enter { animation: page .5s var(--ease-out); }
   .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s .3s var(--ease-out) forwards; }
 
@@ -100,6 +103,7 @@
 }
 @keyframes rise { from { transform: translateY(105%); } }
 @keyframes enter { from { opacity: 0; transform: translateY(26px); } }
+@keyframes page-rise { from { transform: translateY(18px); } }
 @keyframes page { from { opacity: .35; transform: translateY(10px); } }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes drawin { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

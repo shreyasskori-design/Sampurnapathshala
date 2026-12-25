@@ -126,7 +126,7 @@ export default async function Home() {
 
       <section className="section bg-sky" aria-labelledby="stories">
         <div className="wrap">
-          <div className="flex flex-wrap items-end justify-between gap-5"><h2 id="stories" className="h-section">Student stories</h2><Link href="/student-stories" className="link font-semibold text-blue">Read more</Link></div>
+          <div className="flex flex-wrap items-end justify-between gap-5"><h2 id="stories" className="h-section">Student stories</h2><Link href="/student-stories" className="link font-semibold text-blue">Read student stories</Link></div>
           {stories.some((s) => s.isDemo) && <p className="mt-4 max-w-2xl text-slate">We are collecting stories and written permissions from students. Until then, these samples show where they will go.</p>}
           <ul className="mt-10 grid gap-10 md:grid-cols-3">{stories.slice(0, 3).map((s) => <li key={s.id} className="border-t-2 border-navy pt-6"><Story s={s} /></li>)}</ul>
         </div>
