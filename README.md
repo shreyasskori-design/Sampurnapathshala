@@ -24,6 +24,7 @@ npm run dev                     # http://localhost:3000, dashboard at /admin
 | `npm run lint`, `npm run typecheck` | Code checks |
 | `npm run backup` | Dated database backup in `backups/` (needs `mysqldump`) |
 | `npm run research:import -- [folder] [--overwrite]` | Loads country, university and scholarship files |
+| Add a file to `src/content/blog` | Publishes a blog post at the next start. See `docs/BLOG_GUIDE.md` |
 
 ## Documents
 

@@ -6,6 +6,7 @@ import type { RowDataPacket } from "mysql2";
 import { hashPassword, passwordProblem } from "../lib/password";
 import { articles, courses, services } from "../content/seed";
 import { legalPages } from "../content/seed/legal";
+import { syncBlog } from "./blog";
 import { importResearch } from "./import-research";
 import { db, pool, t } from "./index";
 
@@ -27,7 +28,7 @@ export const migrateDatabase = () => locked(() => migrate(db, { migrationsFolder
 /** Change this when src/content/seed gains countries, universities or scholarships, so live sites load the new rows once. */
 const RESEARCH_VERSION = "2026-12-26";
 
-/** Fills empty tables only, so running it again never overwrites edits made in the admin panel. */
+/** Fills empty tables, then adds new research and blog posts, so running it again never overwrites edits made in the admin panel. */
 export const seedDatabase = () => locked(async () => {
   await db.transaction(async (tx) => {
     const empty = async (table: MySqlTable) =>
@@ -41,6 +42,7 @@ export const seedDatabase = () => locked(async () => {
     }
     if (await empty(t.courses)) await tx.insert(t.courses).values(courses);
     if (await empty(t.articles)) await tx.insert(t.articles).values(articles);
+    await syncBlog(tx);
     if (await empty(t.services)) await tx.insert(t.services).values(services.map((s, i) => ({ ...s, sortOrder: (i + 1) * 10 })));
     if (await empty(t.legalPages)) await tx.insert(t.legalPages).values(legalPages.map((p, i) => ({ ...p, body: p.body.trim(), sortOrder: (i + 1) * 10 })));
     const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
