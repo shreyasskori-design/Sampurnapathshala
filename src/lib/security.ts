@@ -1,7 +1,7 @@
 import "server-only";
 import { createHmac } from "node:crypto";
-import { sql } from "drizzle-orm";
-import { db, t } from "@/db";
+import { eq, sql } from "drizzle-orm";
+import { db, t, transaction, utcNow } from "@/db";
 import { SITE_URL } from "./site";
 
 export function appSecret() {
@@ -17,19 +17,22 @@ export function clientIp(headers: Headers) {
   return chain[Math.max(0, chain.length - hops)] ?? headers.get("x-real-ip") ?? "unknown";
 }
 
-/** Counts attempts in Postgres so limits survive restarts. Addresses are stored only as keyed hashes. */
+/** Counts attempts in the database so limits survive restarts. Addresses are stored only as keyed hashes. */
 export async function rateLimit(scope: string, subject: string, max: number, windowSeconds: number) {
   const key = `${scope}:${createHmac("sha256", appSecret()).update(subject).digest("hex").slice(0, 32)}`;
-  const reset = sql`now() + make_interval(secs => ${windowSeconds})`;
-  const [row] = await db.insert(t.rateLimits).values({ key, count: 1, resetAt: reset as unknown as Date })
-    .onConflictDoUpdate({
-      target: t.rateLimits.key,
+  const resetAt = new Date(Date.now() + windowSeconds * 1000);
+  const used = await transaction(async (tx) => {
+    // MySQL applies these in column order, so the count still sees the old reset time.
+    await tx.insert(t.rateLimits).values({ key, count: 1, resetAt }).onDuplicateKeyUpdate({
       set: {
-        count: sql`case when ${t.rateLimits.resetAt} < now() then 1 else ${t.rateLimits.count} + 1 end`,
-        resetAt: sql`case when ${t.rateLimits.resetAt} < now() then ${reset} else ${t.rateLimits.resetAt} end`,
+        count: sql`if(${t.rateLimits.resetAt} < ${utcNow}, 1, ${t.rateLimits.count} + 1)`,
+        resetAt: sql`if(${t.rateLimits.resetAt} < ${utcNow}, values(${sql.raw("`reset_at`")}), ${t.rateLimits.resetAt})`,
       },
-    }).returning({ count: t.rateLimits.count });
-  return row.count <= max;
+    });
+    const [row] = await tx.select({ count: t.rateLimits.count }).from(t.rateLimits).where(eq(t.rateLimits.key, key));
+    return row.count;
+  });
+  return used <= max;
 }
 
 export function sameOrigin(request: Request) {

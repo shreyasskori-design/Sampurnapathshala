@@ -1,7 +1,7 @@
 import { randomInt } from "node:crypto";
-import { and, eq, sql } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { after } from "next/server";
-import { db, t } from "@/db";
+import { t, transaction } from "@/db";
 import { processOutbox, queueEmail } from "@/lib/email";
 import { enquirySchema, type EnquiryInput } from "@/lib/forms";
 import { publicForm } from "@/lib/public-api";
@@ -32,17 +32,19 @@ export const POST = publicForm("enquiry", enquirySchema, { max: 12, seconds: 900
   const { website: _w, startedAt: _s, turnstile: _t, consent: _c, marketing, preferredDate, submissionId, kind, ...rest } = data;
   const values = { ...rest, preferredDate: preferredDate || null, marketingConsent: marketing, consentText };
 
-  const saved = await db.transaction(async (tx) => {
-    const [row] = await tx.insert(t.enquiries).values({ ...values, kind, submissionId, reference: makeReference() })
-      .onConflictDoUpdate({
-        target: t.enquiries.submissionId,
-        set: { ...values, updatedAt: new Date() },
-        // Later steps may only complete the visitor's own recent, unfinished form.
-        setWhere: and(eq(t.enquiries.complete, false), sql`${t.enquiries.createdAt} > now() - interval '1 day'`),
-      }).returning({ id: t.enquiries.id, reference: t.enquiries.reference });
-    if (!row) {
-      const [existing] = await tx.select({ reference: t.enquiries.reference }).from(t.enquiries).where(eq(t.enquiries.submissionId, submissionId));
-      return existing;
+  const saved = await transaction(async (tx) => {
+    const [existing] = await tx.select({ id: t.enquiries.id, reference: t.enquiries.reference, complete: t.enquiries.complete, createdAt: t.enquiries.createdAt })
+      .from(t.enquiries).where(eq(t.enquiries.submissionId, submissionId)).for("update");
+    // Later steps may only complete the visitor's own recent, unfinished form.
+    if (existing && (existing.complete || existing.createdAt.getTime() < Date.now() - 86_400_000)) return existing;
+    let row: { id: number; reference: string };
+    if (existing) {
+      row = existing;
+      await tx.update(t.enquiries).set({ ...values, updatedAt: new Date() }).where(eq(t.enquiries.id, existing.id));
+    } else {
+      const reference = makeReference();
+      const [{ id }] = await tx.insert(t.enquiries).values({ ...values, kind, submissionId, reference }).$returningId();
+      row = { id, reference };
     }
     // An unfinished form waits 20 minutes; finishing it replaces this message with the full one.
     await queueEmail(tx, teamMessage(row.id, row.reference, data), { dedupeKey: `lead-${row.id}`, delayMinutes: data.complete ? 0 : 20 });

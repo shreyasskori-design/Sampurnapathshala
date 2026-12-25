@@ -10,7 +10,7 @@ const COOKIE = process.env.NODE_ENV === "production" ? "__Host-sp_session" : "sp
 const SESSION_HOURS = 12;
 const digest = (token: string) => createHash("sha256").update(token).digest("hex");
 
-export type Role = (typeof t.roleEnum.enumValues)[number];
+export type Role = (typeof t.roles)[number];
 export type Permission = "leads" | "leads.export" | "content" | "site" | "users" | "system";
 
 /** One place that decides who may do what. Pages, actions and exports all check it. */

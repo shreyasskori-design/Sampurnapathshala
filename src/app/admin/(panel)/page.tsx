@@ -1,31 +1,35 @@
-import { and, count, desc, eq, gte, inArray, lte, ne, sql } from "drizzle-orm";
+import { and, count, desc, eq, gte, inArray, lte, ne, notInArray, sql, sum } from "drizzle-orm";
 import Link from "next/link";
 import { Card, Page, Table } from "@/components/admin/bits";
 import { Bars } from "@/components/admin/ui";
 import { db, t } from "@/db";
 import { can, requireUser } from "@/lib/auth";
 import { mailProvider } from "@/lib/email";
-import { enquiryKinds, enquiryStatuses, formatDate, formatDateTime } from "@/lib/site";
+import { enquiryKinds, enquiryStatuses, formatDate, formatDateTime, indianDay } from "@/lib/site";
 
+const enquiryDay = sql<string>`date_format(date_add(${t.enquiries.createdAt}, interval 330 minute), '%Y-%m-%d')`;
 const dayLabel = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "UTC" });
 
 export default async function Overview({ searchParams }: { searchParams: Promise<{ denied?: string }> }) {
   const [me, { denied }] = await Promise.all([requireUser(), searchParams]);
   const leads = can(me.role, "leads");
-  const days = sql`generate_series((now() at time zone 'Asia/Kolkata')::date - 29, (now() at time zone 'Asia/Kolkata')::date, interval '1 day')`;
+  const since = indianDay(29);
   const [views, pages, perDay, byStatus, byDestination, latest, due, next, queue] = await Promise.all([
-    db.execute<{ day: string; n: number }>(sql`select to_char(d, 'YYYY-MM-DD') as day, coalesce(sum(v.views), 0)::int as n from ${days} d left join page_views v on v.day = d::date group by d order by d`),
-    db.select({ path: t.pageViews.path, n: sql<number>`sum(${t.pageViews.views})::int` }).from(t.pageViews).where(gte(t.pageViews.day, sql`(now() - interval '30 days')::date`)).groupBy(t.pageViews.path).orderBy(desc(sql`sum(${t.pageViews.views})`)).limit(8),
-    db.execute<{ day: string; n: number }>(sql`select to_char(d, 'YYYY-MM-DD') as day, count(e.id)::int as n from ${days} d left join enquiries e on (e.created_at at time zone 'Asia/Kolkata')::date = d::date group by d order by d`),
+    db.select({ day: t.pageViews.day, n: sum(t.pageViews.views).mapWith(Number) }).from(t.pageViews).where(gte(t.pageViews.day, since)).groupBy(t.pageViews.day),
+    db.select({ path: t.pageViews.path, n: sum(t.pageViews.views).mapWith(Number) }).from(t.pageViews).where(gte(t.pageViews.day, since)).groupBy(t.pageViews.path).orderBy(desc(sum(t.pageViews.views))).limit(8),
+    db.select({ day: enquiryDay, n: count() }).from(t.enquiries).where(gte(t.enquiries.createdAt, new Date(`${since}T00:00:00+05:30`))).groupBy(enquiryDay),
     db.select({ status: t.enquiries.status, n: count() }).from(t.enquiries).groupBy(t.enquiries.status),
     db.select({ name: t.enquiries.destination, n: count() }).from(t.enquiries).where(ne(t.enquiries.destination, "")).groupBy(t.enquiries.destination).orderBy(desc(count())).limit(6),
     db.select().from(t.enquiries).orderBy(desc(t.enquiries.createdAt)).limit(6),
-    db.select({ id: t.enquiries.id, name: t.enquiries.name, on: t.enquiries.followUpOn }).from(t.enquiries).where(and(lte(t.enquiries.followUpOn, sql`(now() at time zone 'Asia/Kolkata')::date`), sql`${t.enquiries.status} not in ('enrolled','closed')`)).orderBy(t.enquiries.followUpOn).limit(8),
-    db.select({ id: t.appointments.id, at: t.appointments.startsAt, name: t.enquiries.name, enquiryId: t.enquiries.id, mode: t.appointments.mode }).from(t.appointments).innerJoin(t.enquiries, eq(t.enquiries.id, t.appointments.enquiryId)).where(and(eq(t.appointments.status, "scheduled"), gte(t.appointments.startsAt, sql`now()`))).orderBy(t.appointments.startsAt).limit(6),
+    db.select({ id: t.enquiries.id, name: t.enquiries.name, on: t.enquiries.followUpOn }).from(t.enquiries).where(and(lte(t.enquiries.followUpOn, indianDay()), notInArray(t.enquiries.status, ["enrolled", "closed"]))).orderBy(t.enquiries.followUpOn).limit(8),
+    db.select({ id: t.appointments.id, at: t.appointments.startsAt, name: t.enquiries.name, enquiryId: t.enquiries.id, mode: t.appointments.mode }).from(t.appointments).innerJoin(t.enquiries, eq(t.enquiries.id, t.appointments.enquiryId)).where(and(eq(t.appointments.status, "scheduled"), gte(t.appointments.startsAt, new Date()))).orderBy(t.appointments.startsAt).limit(6),
     db.select({ n: count() }).from(t.emailOutbox).where(inArray(t.emailOutbox.status, ["queued", "failed"])),
   ]);
   const statuses = Object.fromEntries(byStatus.map((s) => [s.status, s.n]));
-  const series = (r: { rows: { day: string; n: number }[] }) => r.rows.map((x) => ({ label: dayLabel(x.day), value: x.n }));
+  const series = (rows: { day: string; n: number }[]) => {
+    const found = new Map(rows.map((r) => [r.day, r.n]));
+    return Array.from({ length: 30 }, (_, i) => indianDay(29 - i)).map((d) => ({ label: dayLabel(d), value: found.get(d) ?? 0 }));
+  };
   return (
     <Page title={`Namaste, ${me.name.split(" ")[0]}`}>
       <div className="space-y-6">

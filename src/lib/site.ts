@@ -128,6 +128,8 @@ const dateFmt = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long"
 const dateTimeFmt = new Intl.DateTimeFormat("en-IN", {
   weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata",
 });
+/** Today's date in India, or the date a number of days before it, as YYYY-MM-DD. */
+export const indianDay = (daysAgo = 0) => new Date(Date.now() + 19_800_000 - daysAgo * 86_400_000).toISOString().slice(0, 10);
 export const formatDate = (d: Date | string | null | undefined) => (d ? dateFmt.format(new Date(d)) : "");
 export const formatDateTime = (d: Date | string | null | undefined) => (d ? `${dateTimeFmt.format(new Date(d))} IST` : "");
 

@@ -1,8 +1,8 @@
 import "server-only";
-import { and, arrayContains, asc, count, desc, eq, gt, ilike, isNull, lte, or, sql, type SQL } from "drizzle-orm";
+import { and, asc, count, desc, eq, gt, isNull, like as matches, lte, or, sql, type SQL } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
-import { databaseKey, db, t } from "@/db";
+import { databaseKey, db, like, listHas, t } from "@/db";
 import { areas, levels, months } from "./site";
 
 /** Public reads are cached and cleared together whenever an admin saves something. */
@@ -13,7 +13,7 @@ export const listCountries = cached("countries", () =>
   db.select({
     slug: t.countries.slug, name: t.countries.name, capital: t.countries.capital, summary: t.countries.summary, currency: t.countries.currency,
     imageUrl: t.countries.imageUrl, tuition: t.countries.tuition, updatedAt: t.countries.updatedAt,
-    universities: sql<number>`(select count(*)::int from universities u where u.country_id = ${sql.raw('"countries"."id"')} and u.published)`,
+    universities: sql<number>`(select count(*) from universities u where u.country_id = ${sql.raw("`countries`.`id`")} and u.published)`.mapWith(Number),
   }).from(t.countries).where(eq(t.countries.published, true)).orderBy(asc(t.countries.sortOrder)));
 
 export const getCountry = cached("country", async (slug: string) =>
@@ -30,22 +30,21 @@ export type UniversityCardData = Awaited<ReturnType<typeof searchUniversities>>[
 
 export type UniversityFilters = Partial<Record<"q" | "country" | "city" | "area" | "level" | "intake" | "currency" | "maxFee" | "status" | "page", string>>;
 const PAGE = 12;
-const like = (value: string) => `%${value.replace(/[\\%_]/g, "\\$&")}%`;
 
 export async function searchUniversities(f: UniversityFilters) {
   const where: (SQL | undefined)[] = [visible];
   const q = f.q?.trim().slice(0, 80);
   if (q) {
     const matchingAreas = Object.entries(areas).filter(([, n]) => n.toLowerCase().includes(q.toLowerCase())).map(([k]) => k);
-    where.push(or(ilike(t.universities.name, like(q)), ilike(t.universities.city, like(q)), ilike(t.countries.name, like(q)),
-      sql`exists (select 1 from programmes p where p.university_id = ${t.universities.id} and p.title ilike ${like(q)})`,
-      ...matchingAreas.map((a) => arrayContains(t.universities.areas, [a]))));
+    where.push(or(matches(t.universities.name, like(q)), matches(t.universities.city, like(q)), matches(t.countries.name, like(q)),
+      sql`exists (select 1 from programmes p where p.university_id = ${t.universities.id} and p.title like ${like(q)})`,
+      ...matchingAreas.map((a) => listHas(t.universities.areas, a))));
   }
   if (f.country) where.push(eq(t.countries.slug, f.country));
   if (f.city) where.push(eq(t.universities.city, f.city));
-  if (f.area && f.area in areas) where.push(arrayContains(t.universities.areas, [f.area]));
-  if (f.level && f.level in levels) where.push(arrayContains(t.universities.levels, [f.level]));
-  if (f.intake && (months as readonly string[]).includes(f.intake)) where.push(arrayContains(t.universities.intakes, [f.intake]));
+  if (f.area && f.area in areas) where.push(listHas(t.universities.areas, f.area));
+  if (f.level && f.level in levels) where.push(listHas(t.universities.levels, f.level));
+  if (f.intake && (months as readonly string[]).includes(f.intake)) where.push(listHas(t.universities.intakes, f.intake));
   // Fees are compared within one currency only, so no exchange rate is implied.
   const max = Number(f.maxFee);
   if (f.currency && f.maxFee && Number.isFinite(max) && max >= 0 && max < 1e8) where.push(eq(t.universities.currency, f.currency), lte(sql`coalesce(${t.universities.tuitionMin}, ${t.universities.tuitionMax})`, Math.round(max)));
@@ -67,7 +66,7 @@ export const universityFacets = cached("facets", async () => {
 });
 
 export const listUniversities = cached("university-list", (by: { country?: string; area?: string; status?: "partner" | "guidance" | "discussion" }, limit: number) =>
-  cards().where(and(visible, by.country ? eq(t.countries.slug, by.country) : undefined, by.area ? arrayContains(t.universities.areas, [by.area]) : undefined, by.status ? eq(t.universities.relationship, by.status) : undefined))
+  cards().where(and(visible, by.country ? eq(t.countries.slug, by.country) : undefined, by.area ? listHas(t.universities.areas, by.area) : undefined, by.status ? eq(t.universities.relationship, by.status) : undefined))
     .orderBy(desc(t.universities.featured), asc(t.universities.name)).limit(limit));
 
 export const getUniversity = cached("university", async (slug: string) => {
@@ -92,9 +91,9 @@ export const listScholarships = cached("scholarships", (country?: string) =>
     .from(t.scholarships).leftJoin(t.countries, eq(t.countries.id, t.scholarships.countryId))
     .where(and(eq(t.scholarships.published, true), country ? or(eq(t.countries.slug, country), isNull(t.scholarships.countryId)) : undefined)).orderBy(asc(t.countries.sortOrder), asc(t.scholarships.name)));
 
-const live = () => and(eq(t.articles.published, true), lte(t.articles.publishedAt, sql`now()`));
+const live = () => and(eq(t.articles.published, true), lte(t.articles.publishedAt, new Date()));
 export const listArticles = cached("articles", (category?: string) =>
-  db.select({ slug: t.articles.slug, title: t.articles.title, category: t.articles.category, excerpt: t.articles.excerpt, imageUrl: t.articles.imageUrl, publishedAt: t.articles.publishedAt, updatedAt: t.articles.updatedAt, words: sql<number>`array_length(regexp_split_to_array(${t.articles.body}, '\\s+'), 1)` })
+  db.select({ slug: t.articles.slug, title: t.articles.title, category: t.articles.category, excerpt: t.articles.excerpt, imageUrl: t.articles.imageUrl, publishedAt: t.articles.publishedAt, updatedAt: t.articles.updatedAt, words: sql<number>`char_length(${t.articles.body}) - char_length(replace(${t.articles.body}, ' ', '')) + 1`.mapWith(Number) })
     .from(t.articles).where(and(live(), category ? eq(t.articles.category, category) : undefined)).orderBy(desc(t.articles.publishedAt), desc(t.articles.id)));
 export const getArticle = cached("article", async (slug: string) => (await db.select().from(t.articles).where(and(eq(t.articles.slug, slug), live())))[0] ?? null);
 export const readingMinutes = (words: number | null) => Math.max(1, Math.round((words ?? 0) / 200));
@@ -104,7 +103,7 @@ const publicEvent = {
   mode: t.events.mode, location: t.events.location, capacity: t.events.capacity, isDemo: t.events.isDemo, updatedAt: t.events.updatedAt,
 };
 export const listEvents = cache((past = false) =>
-  db.select(publicEvent).from(t.events).where(and(eq(t.events.published, true), past ? lte(t.events.startsAt, sql`now()`) : gt(t.events.startsAt, sql`now()`)))
+  db.select(publicEvent).from(t.events).where(and(eq(t.events.published, true), past ? lte(t.events.startsAt, new Date()) : gt(t.events.startsAt, new Date())))
     .orderBy(past ? desc(t.events.startsAt) : asc(t.events.startsAt)).limit(30));
 export const getEvent = cache(async (slug: string) => {
   const [event] = await db.select(publicEvent).from(t.events).where(and(eq(t.events.slug, slug), eq(t.events.published, true)));

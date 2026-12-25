@@ -1,16 +1,16 @@
 import { randomBytes } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { after } from "next/server";
-import { db, t } from "@/db";
+import { t, transaction } from "@/db";
 import { processOutbox, queueEmail } from "@/lib/email";
 import { newsletterSchema } from "@/lib/forms";
 import { publicForm } from "@/lib/public-api";
 import { SITE_URL, newsletterConsentText } from "@/lib/site";
 
 export const POST = publicForm("newsletter", newsletterSchema, { max: 6, seconds: 3600 }, async ({ name, email, country }) => {
-  await db.transaction(async (tx) => {
+  await transaction(async (tx) => {
     const token = randomBytes(24).toString("base64url");
-    await tx.insert(t.subscribers).values({ name, email, country, token, consentText: newsletterConsentText }).onConflictDoNothing();
+    await tx.insert(t.subscribers).ignore().values({ name, email, country, token, consentText: newsletterConsentText });
     const [row] = await tx.select().from(t.subscribers).where(eq(t.subscribers.email, email)).for("update");
     if (row.status === "active") {
       await queueEmail(tx, {

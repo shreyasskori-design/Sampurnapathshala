@@ -1,4 +1,4 @@
-import type { PgTable } from "drizzle-orm/pg-core";
+import type { MySqlTable } from "drizzle-orm/mysql-core";
 import { t } from "@/db";
 import { areas, articleCategories, eventKinds, levels, months, relationships } from "@/lib/site";
 
@@ -10,7 +10,7 @@ export type Field = Common & (
   | { type: "rows"; columns: { key: string; label: string; type?: "date" | "url" }[] }
 );
 export type Resource = {
-  table: PgTable & Record<"id", never>; title: string; one: string; intro: string; nameField: string; columns: [field: string, label: string][];
+  table: MySqlTable & Record<"id", never>; title: string; one: string; intro: string; nameField: string; columns: [field: string, label: string][];
   publicPath?: string; fields: Field[]; search: string[];
 };
 const same = (list: readonly string[]) => Object.fromEntries(list.map((x) => [x, x]));

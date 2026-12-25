@@ -1,20 +1,32 @@
 import path from "node:path";
-import { count, sql } from "drizzle-orm";
-import { migrate } from "drizzle-orm/node-postgres/migrator";
+import { count } from "drizzle-orm";
+import { migrate } from "drizzle-orm/mysql2/migrator";
+import type { MySqlTable } from "drizzle-orm/mysql-core";
+import type { RowDataPacket } from "mysql2";
 import { hashPassword, passwordProblem } from "../lib/password";
 import { articles, courses, demoEvents, demoTestimonials } from "../content/seed";
 import { importResearch } from "./import-research";
-import { db, t } from "./index";
+import { db, pool, t } from "./index";
 
-export async function migrateDatabase() {
-  await migrate(db, { migrationsFolder: path.join(process.cwd(), "drizzle") });
+/** One server at a time may change the schema or load starting content, even if the host starts two. */
+async function locked(run: () => Promise<void>) {
+  const connection = await pool.getConnection();
+  try {
+    const [rows] = await connection.query<RowDataPacket[]>("select get_lock('sampurna_setup', 60) as ok");
+    if (rows[0].ok !== 1) throw new Error("Another server is still preparing the database");
+    await run();
+  } finally {
+    await connection.query("select release_lock('sampurna_setup')").catch(() => {});
+    connection.release();
+  }
 }
 
+export const migrateDatabase = () => locked(() => migrate(db, { migrationsFolder: path.join(process.cwd(), "drizzle") }));
+
 /** Fills empty tables only, so running it again never overwrites edits made in the admin panel. */
-export async function seedDatabase() {
+export const seedDatabase = () => locked(async () => {
   await db.transaction(async (tx) => {
-    await tx.execute(sql`select pg_advisory_xact_lock(7012026)`);
-    const empty = async (table: typeof t.countries | typeof t.courses | typeof t.articles | typeof t.events | typeof t.testimonials | typeof t.users) =>
+    const empty = async (table: MySqlTable) =>
       (await tx.select({ n: count() }).from(table))[0].n === 0;
     if (await empty(t.countries)) await importResearch(tx, path.join(process.cwd(), "src/content/seed"), false);
     if (await empty(t.courses)) await tx.insert(t.courses).values(courses);
@@ -29,4 +41,4 @@ export async function seedDatabase() {
       await tx.insert(t.users).values({ email, name: "Owner", role: "owner", passwordHash: await hashPassword(password) });
     }
   });
-}
+});

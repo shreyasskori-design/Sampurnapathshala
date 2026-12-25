@@ -1,4 +1,4 @@
-import { asc, count, eq, ilike, or, sql } from "drizzle-orm";
+import { asc, count, eq, like, or } from "drizzle-orm";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Page, Pager, Table } from "@/components/admin/bits";
@@ -16,11 +16,11 @@ export default async function List({ params, searchParams }: { params: Promise<{
   const table = r.table as unknown as typeof t.universities;
   const column = (name: string) => (table as unknown as Record<string, typeof t.universities.name>)[name];
   const q = typeof sp.q === "string" ? sp.q.slice(0, 80) : "";
-  const where = key === "programmes" && /^\d{1,9}$/.test(sp.university ?? "") ? eq(t.programmes.universityId, Number(sp.university)) : q ? or(...r.search.map((s) => ilike(column(s), `%${q.replace(/[\\%_]/g, "\\$&")}%`))) : undefined;
+  const where = key === "programmes" && /^\d{1,9}$/.test(sp.university ?? "") ? eq(t.programmes.universityId, Number(sp.university)) : q ? or(...r.search.map((s) => like(column(s), `%${q.replace(/[\\%_]/g, "\\$&")}%`))) : undefined;
   const [{ total }] = await db.select({ total: count() }).from(table).where(where);
   const pages = Math.max(1, Math.ceil(total / SIZE)), page = Math.min(pages, Math.max(1, Math.trunc(Number(sp.page)) || 1));
   const rows = (await db.select().from(table).where(where).orderBy(asc(column(r.nameField))).limit(SIZE).offset((page - 1) * SIZE)) as unknown as Record<string, unknown>[];
-  const registrations = key === "events" ? Object.fromEntries((await db.select({ id: t.eventRegistrations.eventId, n: sql<number>`count(*)::int` }).from(t.eventRegistrations).groupBy(t.eventRegistrations.eventId)).map((x) => [x.id, x.n])) : null;
+  const registrations = key === "events" ? Object.fromEntries((await db.select({ id: t.eventRegistrations.eventId, n: count() }).from(t.eventRegistrations).groupBy(t.eventRegistrations.eventId)).map((x) => [x.id, x.n])) : null;
   const show = (name: string, v: unknown) => {
     const f = r.fields.find((x) => x.name === name);
     if (f?.type === "checkbox") return v ? "Yes" : "No";

@@ -6,7 +6,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import sharp from "sharp";
 import { z } from "zod";
-import { db, t } from "@/db";
+import { db, errorCode, t, transaction } from "@/db";
 import { parseForm, publishingRules, type Errors } from "@/lib/admin/parse";
 import { resources, settingGroups } from "@/lib/admin/resources";
 import { audit, can, createSession, destroySession, endSessions, requireUser, type Role } from "@/lib/auth";
@@ -58,7 +58,7 @@ export async function changePassword(_: FormState, form: FormData): Promise<Form
   return { ok: true, message: "Password changed. Other devices have been signed out." };
 }
 
-const roleSchema = z.enum(t.roleEnum.enumValues);
+const roleSchema = z.enum(t.roles);
 export async function saveUser(_: FormState, form: FormData): Promise<FormState> {
   const me = await requireUser("users");
   const role = roleSchema.parse(form.get("role")) as Role;
@@ -76,8 +76,8 @@ export async function saveUser(_: FormState, form: FormData): Promise<FormState>
   const name = text(form, "name", 100);
   if (!email.success || !name) return { errors: { ...(email.success ? {} : { email: "Enter a valid email" }), ...(name ? {} : { name: "Enter a name" }) } };
   const password = randomBytes(12).toString("base64url");
-  const [added] = await db.insert(t.users).values({ email: email.data, name, role, passwordHash: await hashPassword(password) }).onConflictDoNothing().returning({ id: t.users.id });
-  if (!added) return { errors: { email: "This person already has an account" } };
+  const [added] = await db.insert(t.users).ignore().values({ email: email.data, name, role, passwordHash: await hashPassword(password) });
+  if (!added.affectedRows) return { errors: { email: "This person already has an account" } };
   await audit(me.id, `Added ${role}`, email.data);
   refresh();
   return { ok: true, message: `Account ready. Temporary password, shown once: ${password}` };
@@ -101,7 +101,7 @@ export async function updateEnquiry(_: FormState, form: FormData): Promise<FormS
   if (!(status in enquiryStatuses)) return { message: "Choose a status." };
   const followUpOn = /^\d{4}-\d{2}-\d{2}$/.test(text(form, "followUpOn")) ? text(form, "followUpOn") : null;
   const assignedTo = form.get("assignedTo") ? id(form, "assignedTo") : null;
-  const found = await db.transaction(async (tx) => {
+  const found = await transaction(async (tx) => {
     const [before] = await tx.select({ status: t.enquiries.status }).from(t.enquiries).where(eq(t.enquiries.id, enquiryId)).for("update");
     if (!before) return false;
     await tx.update(t.enquiries).set({ status, followUpOn, assignedTo, updatedAt: new Date() }).where(eq(t.enquiries.id, enquiryId));
@@ -127,7 +127,7 @@ export async function addAppointment(_: FormState, form: FormData): Promise<Form
   if (startsAt < new Date()) return { message: "Choose a time in the future." };
   const mode = z.enum(["phone", "video", "office"]).parse(form.get("mode"));
   const counsellorId = form.get("counsellorId") ? id(form, "counsellorId") : me.id;
-  await db.transaction(async (tx) => {
+  await transaction(async (tx) => {
     await tx.insert(t.appointments).values({ enquiryId, counsellorId, startsAt, mode, details: text(form, "details", 500) });
     const [e] = await tx.select({ status: t.enquiries.status }).from(t.enquiries).where(eq(t.enquiries.id, enquiryId)).for("update");
     if (e.status === "new" || e.status === "contacted") {
@@ -150,7 +150,7 @@ export async function eraseEnquiry(_: FormState, form: FormData): Promise<FormSt
   const [row] = await db.select({ reference: t.enquiries.reference }).from(t.enquiries).where(eq(t.enquiries.id, enquiryId));
   if (!row) return { message: "This enquiry no longer exists." };
   if (text(form, "confirm").toUpperCase() !== row.reference) return { message: `Type ${row.reference} to confirm.` };
-  await db.transaction(async (tx) => {
+  await transaction(async (tx) => {
     await tx.delete(t.emailOutbox).where(eq(t.emailOutbox.dedupeKey, `lead-${enquiryId}`));
     await tx.delete(t.emailOutbox).where(eq(t.emailOutbox.dedupeKey, `ack-${enquiryId}`));
     await tx.delete(t.enquiries).where(eq(t.enquiries.id, enquiryId));
@@ -182,11 +182,12 @@ export async function saveRecord(_: FormState, form: FormData): Promise<FormStat
     if (form.get("id")) {
       savedId = id(form);
       await db.update(table).set(values as never).where(eq(table.id, savedId));
-    } else [{ id: savedId }] = await db.insert(table).values(values as never).returning({ id: table.id });
+    } else [{ id: savedId }] = await db.insert(table).values(values as never).$returningId();
   } catch (error) {
-    const cause = (error as { cause?: { code?: string } }).cause?.code;
-    if (cause === "23505") return { errors: { slug: "Another entry already uses this address name" }, message: "Nothing was saved." };
-    if (cause === "23503") return { message: "Nothing was saved. The linked country or university no longer exists." };
+    const cause = errorCode(error);
+    if (cause === "ER_DUP_ENTRY") return { errors: { slug: "Another entry already uses this address name" }, message: "Nothing was saved." };
+    if (cause === "ER_DATA_TOO_LONG") return { message: "Nothing was saved. One of the short fields has too much text in it." };
+    if (cause === "ER_NO_REFERENCED_ROW_2") return { message: "Nothing was saved. The linked country or university no longer exists." };
     await logError(`save-${key}`, error);
     return { message: "Nothing was saved because of a server problem. Please try again." };
   }
@@ -204,7 +205,7 @@ export async function deleteRecord(_: FormState, form: FormData): Promise<FormSt
   try {
     await db.delete(table).where(eq(table.id, id(form)));
   } catch (error) {
-    if ((error as { cause?: { code?: string } }).cause?.code === "23503") return { message: "Universities still use this destination. Move or delete them first, or untick “Show on the website”." };
+    if ((errorCode(error) ?? "").startsWith("ER_ROW_IS_REFERENCED")) return { message: "Universities still use this destination. Move or delete them first, or untick “Show on the website”." };
     throw error;
   }
   await audit(me.id, `Deleted ${resources[key].one}`, text(form, "label", 200));
@@ -244,7 +245,7 @@ export async function saveSettings(_: FormState, form: FormData): Promise<FormSt
   if (key === "founder" && values.published && (!values.name || !values.biography)) errors.published = "Add a name and biography first";
   if (Object.keys(errors).length) return { errors, message: "Nothing was saved. Please check the marked fields." };
   for (const f of settingGroups[key].fields) if (values[f.name] === null) values[f.name] = f.type === "number" ? 60 : "";
-  await db.insert(t.settings).values({ key, value: values }).onConflictDoUpdate({ target: t.settings.key, set: { value: values, updatedAt: new Date() } });
+  await db.insert(t.settings).values({ key, value: values }).onDuplicateKeyUpdate({ set: { value: values, updatedAt: new Date() } });
   await audit(me.id, "Changed settings", key);
   updateTag("content");
   return { ok: true, message: "Saved. The website shows the change now." };

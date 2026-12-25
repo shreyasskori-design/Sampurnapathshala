@@ -1,5 +1,5 @@
 import "server-only";
-import { and, eq, lte, sql } from "drizzle-orm";
+import { and, eq, lte } from "drizzle-orm";
 import nodemailer from "nodemailer";
 import { db, t } from "@/db";
 import { logError } from "./security";
@@ -37,7 +37,7 @@ export async function queueEmail(tx: Tx, m: Message, options: { dedupeKey?: stri
   };
   const query = tx.insert(t.emailOutbox).values(values);
   if (options.dedupeKey) {
-    await query.onConflictDoUpdate({ target: t.emailOutbox.dedupeKey, set: { ...values, status: "queued", attempts: 0 } });
+    await query.onDuplicateKeyUpdate({ set: { ...values, status: "queued", attempts: 0 } });
   } else await query;
 }
 
@@ -63,15 +63,18 @@ async function deliver(m: typeof t.emailOutbox.$inferSelect) {
   await transport.sendMail({ from, to: m.recipient, replyTo: m.replyTo ?? undefined, subject: m.subject, html: m.html, text: m.text });
 }
 
-/** Sends due messages. Rows are claimed first so two workers never send the same one. */
+/** Sends due messages. Each row is claimed first so two workers never send the same one. */
 export async function processOutbox(limit = 20) {
   if (!mailProvider()) return { sent: 0, failed: 0, skipped: "No email provider is configured" };
-  const due = await db.update(t.emailOutbox)
-    .set({ attempts: sql`${t.emailOutbox.attempts} + 1`, nextAttemptAt: sql`now() + interval '2 minutes' * power(3, ${t.emailOutbox.attempts})` })
-    .where(sql`${t.emailOutbox.id} in (select id from email_outbox where ${and(eq(t.emailOutbox.status, "queued"), lte(t.emailOutbox.nextAttemptAt, sql`now()`))} order by id limit ${limit} for update skip locked)`)
-    .returning();
+  const candidates = await db.select().from(t.emailOutbox)
+    .where(and(eq(t.emailOutbox.status, "queued"), lte(t.emailOutbox.nextAttemptAt, new Date()))).orderBy(t.emailOutbox.id).limit(limit);
   let sent = 0, failed = 0;
-  for (const message of due) {
+  for (const message of candidates) {
+    // Only the worker whose update still matches the row it read may send it.
+    const attempts = message.attempts + 1;
+    const [claim] = await db.update(t.emailOutbox).set({ attempts, nextAttemptAt: new Date(Date.now() + 120_000 * 3 ** message.attempts) })
+      .where(and(eq(t.emailOutbox.id, message.id), eq(t.emailOutbox.status, "queued"), eq(t.emailOutbox.attempts, message.attempts), lte(t.emailOutbox.nextAttemptAt, new Date())));
+    if (!claim.affectedRows) continue;
     try {
       await deliver(message);
       await db.update(t.emailOutbox).set({ status: "sent", sentAt: new Date(), lastError: null }).where(eq(t.emailOutbox.id, message.id));
@@ -79,7 +82,7 @@ export async function processOutbox(limit = 20) {
     } catch (error) {
       failed++;
       const lastError = error instanceof Error ? error.message.slice(0, 500) : "Unknown error";
-      await db.update(t.emailOutbox).set({ status: message.attempts >= 6 ? "failed" : "queued", lastError }).where(eq(t.emailOutbox.id, message.id));
+      await db.update(t.emailOutbox).set({ status: attempts >= 6 ? "failed" : "queued", lastError }).where(eq(t.emailOutbox.id, message.id));
       await logError("email", error);
     }
   }
