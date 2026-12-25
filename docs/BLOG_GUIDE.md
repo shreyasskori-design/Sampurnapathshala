@@ -29,4 +29,4 @@ Shreyas asked on 26 December 2026 for two posts a day, written from current rese
 ## Upkeep
 
 - Remove or correct posts when a deadline passes or a rule changes. Editing the file updates the live post. This overwrites changes made to that post in the dashboard.
-- Once Search Console is connected, check monthly which searches bring visitors and choose topics from that.
+- Check Search Console monthly which searches bring visitors and choose topics from that.

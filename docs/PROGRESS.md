@@ -36,10 +36,10 @@ Updated 25 December 2026
 
 ## Decisions needed
 
-1. Whether to verify Google Search Console with a DNS record or a file.
+1. Google Search Console: done on 26 December 2026, verified through the existing DNS record, sitemap submitted.
 2. The DKIM key from Google Admin, and a Google app password.
 3. Which lawyer will review the legal pages, and the refund terms.
 
 ## Next phase
 
-Add the site to Google Search Console, connect website email, and finish the legal pages and DKIM.
+Connect website email, and finish the legal pages and DKIM.
