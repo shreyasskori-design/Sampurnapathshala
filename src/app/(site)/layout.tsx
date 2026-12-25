@@ -7,6 +7,7 @@ import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 import { JsonLd } from "@/components/ui/bits";
 import { listBanners, listCountries, listLegalPages, listServices, listTestimonials } from "@/lib/queries";
+import { openingHoursLd } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
 import { BRAND, COMPANY_NAME, COUNTRY_LIST_MIN, SITE_URL, isLive, shortName, telHref } from "@/lib/site";
 
@@ -40,7 +41,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <JsonLd data={{
         "@context": "https://schema.org", "@graph": [
           { "@type": ["EducationalOrganization", "LocalBusiness"], "@id": `${SITE_URL}/#organisation`, name: BRAND, legalName: COMPANY_NAME, url: SITE_URL, logo: `${SITE_URL}/brand/icon-512.png`, image: `${SITE_URL}/brand/share.png`,
-            telephone: company.phone, ...(company.secondPhone ? { contactPoint: [company.phone, company.secondPhone].map((telephone) => ({ "@type": "ContactPoint", telephone, contactType: "customer service", areaServed: "IN" })) } : {}), email: company.email, areaServed: "IN", ...(social.length ? { sameAs: social } : {}),
+            telephone: company.phone, ...(company.secondPhone ? { contactPoint: [company.phone, company.secondPhone].map((telephone) => ({ "@type": "ContactPoint", telephone, contactType: "customer service", areaServed: "IN" })) } : {}), email: company.email, areaServed: "IN", ...openingHoursLd(company.hours), ...(social.length ? { sameAs: social } : {}),
             address: { "@type": "PostalAddress", streetAddress: company.addressLine, addressLocality: company.city, addressRegion: company.region, postalCode: company.postcode, addressCountry: "IN" } },
           { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: BRAND, publisher: { "@id": `${SITE_URL}/#organisation` }, inLanguage: "en-IN" },
         ],

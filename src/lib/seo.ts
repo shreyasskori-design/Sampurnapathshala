@@ -14,6 +14,13 @@ export function pageMeta(path: string, title: string, description: string, extra
     ...(extra.noindex ? { robots: { index: false, follow: true } } : {}),
   };
 }
+/** Opening hours for search engines, read from text such as "10 am to 6 pm, every day". Other wording is left out rather than guessed. */
+export function openingHoursLd(hours: string) {
+  const m = /^(\d{1,2}) am to (\d{1,2}) pm, every day$/i.exec(hours.trim());
+  if (!m) return {};
+  const time = (h: number) => `${String(h).padStart(2, "0")}:00`;
+  return { openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: time(Number(m[1]) % 12), closes: time((Number(m[2]) % 12) + 12) } };
+}
 export const breadcrumbLd = (items: { name: string; href: string }[]) => ({
   "@context": "https://schema.org", "@type": "BreadcrumbList",
   itemListElement: [{ name: "Home", href: "/" }, ...items].map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: `${SITE_URL}${c.href === "/" ? "" : c.href}` })),

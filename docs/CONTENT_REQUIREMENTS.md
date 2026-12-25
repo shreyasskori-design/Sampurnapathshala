@@ -7,7 +7,6 @@ Nothing here has been invented to fill a gap. Each item is hidden or plainly mar
 | Item | Where it goes | Today |
 |---|---|---|
 | Logo approval, and the original vector file if one exists | `public/brand` | Redrawn from the poster |
-| Which days the office opens | Dashboard, Settings | "10 am to 7 pm", with no days |
 | Founder's name, photo, title and biography | Dashboard, Settings, Founder | Optional. The section is hidden at the owner's request |
 | Approve the wording of the 15 services | Dashboard, Services | Names confirmed by the company, descriptions drafted |
 | Approve the About page text | Dashboard, Settings, About page | Drafted from the brief |
