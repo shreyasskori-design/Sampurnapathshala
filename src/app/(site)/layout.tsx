@@ -8,7 +8,7 @@ import { Header } from "@/components/site/header";
 import { JsonLd } from "@/components/ui/bits";
 import { listBanners, listCountries, listLegalPages, listServices, listTestimonials } from "@/lib/queries";
 import { getSettings } from "@/lib/settings";
-import { BRAND, COMPANY_NAME, SITE_URL, isLive, telHref } from "@/lib/site";
+import { BRAND, COMPANY_NAME, COUNTRY_LIST_MIN, SITE_URL, isLive, shortName, telHref } from "@/lib/site";
 
 // Pages are rendered per request because the security policy uses a fresh nonce. Data comes from the cache.
 export const dynamic = "force-dynamic";
@@ -25,7 +25,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       {notice && <div className="bg-navy px-5 py-2.5 text-center text-[.97rem] text-white">{notice.title}{notice.linkUrl && <Link href={notice.linkUrl} className="ml-2.5 font-semibold text-leaf underline underline-offset-4">{notice.linkLabel || "Read more"}</Link>}</div>}
       <Header countries={nav} />
       <main id="main" tabIndex={-1} className="outline-none">{children}</main>
-      <Footer countries={nav} company={company} services={services} legal={legal} stories={stories.length > 0} />
+      <Footer countries={nav} lists={countries.filter((c) => c.universities >= COUNTRY_LIST_MIN).slice(0, 7).map((c) => ({ slug: c.slug, name: shortName(c) }))} company={company} services={services} legal={legal} stories={stories.length > 0} />
       <div className={`fixed inset-x-0 bottom-0 z-30 grid border-t bg-white pb-[env(safe-area-inset-bottom)] text-sm font-semibold lg:hidden ${company.whatsapp ? "grid-cols-3" : "grid-cols-2"}`}>
         <a href={telHref(company.phone)} className="flex min-h-14 items-center justify-center gap-2"><Phone size={19} aria-hidden="true" />Call</a>
         {company.whatsapp && <WhatsAppLink number={company.whatsapp} className="flex min-h-14 items-center justify-center gap-2 border-l"><WhatsAppIcon className="size-5" />WhatsApp</WhatsAppLink>}

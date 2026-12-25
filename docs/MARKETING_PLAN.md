@@ -1,0 +1,37 @@
+# Marketing plan, 26 December 2026 to 25 January 2027
+
+Shreyas asked for thousands of visits a month, with Claude acting as marketing manager. Google gives a new domain little traffic at first, so search builds over months. Local search, WhatsApp and social media can bring visitors sooner. Never report a visitor or ranking figure that was not read from Search Console or the dashboard.
+
+## Every day
+
+Two posts live by 7 AM India time, following `BLOG_GUIDE.md`.
+
+## Every Monday
+
+1. Read Search Console: clicks, impressions, average position, indexed pages, errors.
+2. Pages at positions 8 to 30: improve the title, the first paragraph and the links to them.
+3. Pages "crawled, not indexed": make them more useful or merge them.
+4. Report the figures and one next step.
+
+## Order of page work
+
+1. Done 26 December: shorter search titles, readable search page, 14 "Universities in ..." lists, fuller Bangalore page, guides linked from country pages, IndexNow for Bing.
+2. Entry requirements, fees and intakes for the 30 universities Indian students ask about most. Each one then joins Google automatically.
+3. Pages for one course in one country, only where we have real programme data: master's in computer science in Germany, MBA in the UK, nursing in Ireland, data science in the USA.
+4. Karnataka content: transcripts, attestation, loans, offices, VTU and Bangalore University marks. Check each fact at the office that issues the rule.
+
+## Lasting topics for the daily posts
+
+Cost: full cost of a master's in Germany, the UK, Ireland, Canada, Australia, the USA; blocked account and other proof of funds; education loan with and without collateral; TCS on money sent abroad; part-time work limits by country.
+
+Entry: study abroad with backlogs, with a gap, with 50 to 60 per cent, after Class 12, after BCom, after BCA, after diploma; three-year degree for a master's; APS certificate; uni-assist; UCAS for Indian students; GRE and GMAT, who still asks for them; medium of instruction letter instead of IELTS.
+
+Compare: Germany or Ireland; UK or Ireland; Canada or Australia; one-year or two-year master's; public or private university in Germany.
+
+Visa: refusal reasons and what to do next; interview questions for the US F-1; financial documents for the UK; dependants by country.
+
+Karnataka: transcripts from VTU; visa centres in Bengaluru; first-time flyer checklist from Bengaluru airport.
+
+## Not allowed
+
+Bought links or followers, fake or paid reviews, copied text, pages made only to catch a search phrase, invented numbers, ads without Shreyas's approval.

@@ -11,7 +11,7 @@ import { levelName } from "@/lib/site";
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props) {
   const c = await getCourse((await params).slug);
-  return c ? pageMeta(`/courses/${c.slug}`, `Study ${c.name} abroad`, `${c.summary} Specialisations, entry profile, careers and universities for Indian students.`) : {};
+  return c ? pageMeta(`/courses/${c.slug}`, `Study ${c.name} abroad: entry, courses and careers`, `${c.summary} Specialisations, entry profile, careers and universities for Indian students.`) : {};
 }
 
 export default async function CoursePage({ params }: Props) {

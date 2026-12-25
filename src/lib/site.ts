@@ -104,6 +104,18 @@ export const levels = {
 /** How many countries the home page and footer show before linking to the full list. */
 export const MAIN_DESTINATIONS = 11;
 
+/** A country gets its own "Universities in ..." page once it has this many listings. */
+export const COUNTRY_LIST_MIN = 8;
+
+/** "Study in Canada", "Study in the United Kingdom". */
+export const withThe = (name: string) => (/^(United|Netherlands)/.test(name) ? `the ${name}` : name);
+/** The name students type into a search box. */
+const shortNames: Record<string, string> = { "united-states": "the USA", "united-kingdom": "the UK", "united-arab-emirates": "the UAE" };
+export const shortName = (c: { slug: string; name: string }) => shortNames[c.slug] ?? withThe(c.name);
+/** True when a guide's title or summary names the country. */
+export const mentions = (c: { slug: string; name: string }, text: string) =>
+  [c.name, shortName(c).replace("the ", "")].some((n) => new RegExp(`\\b${n}\\b`).test(text));
+
 export const months = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December",

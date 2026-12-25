@@ -71,6 +71,9 @@ export const listUniversities = cached("university-list", (by: { country?: strin
   cards().where(and(visible, by.country ? eq(t.countries.slug, by.country) : undefined, by.area ? listHas(t.universities.areas, by.area) : undefined, by.status ? eq(t.universities.relationship, by.status) : undefined))
     .orderBy(...order).limit(limit));
 
+/** Every listing in one country, by name. */
+export const listCountryUniversities = cached("country-universities", (slug: string) => cards().where(and(visible, eq(t.countries.slug, slug))).orderBy(asc(t.universities.name)));
+
 export const getUniversity = cached("university", async (slug: string) => {
   const [row] = await db.select({ university: t.universities, country: { name: t.countries.name, slug: t.countries.slug } })
     .from(t.universities).innerJoin(t.countries, eq(t.countries.id, t.universities.countryId)).where(and(eq(t.universities.slug, slug), visible));

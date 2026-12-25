@@ -6,7 +6,7 @@ import { ConsultButton } from "@/components/site/consult";
 import { JsonLd, PageHero } from "@/components/ui/bits";
 import { listCountries, searchUniversities, universityFacets, type UniversityFilters } from "@/lib/queries";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
-import { relationships } from "@/lib/site";
+import { COUNTRY_LIST_MIN, relationships, shortName } from "@/lib/site";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 const crumbs = [{ name: "Universities", href: "/universities" }];
@@ -18,7 +18,7 @@ async function filters(searchParams: Props["searchParams"]) {
 }
 export async function generateMetadata({ searchParams }: Props) {
   // Filtered views stay out of search engines, which should index the directory itself.
-  return pageMeta("/universities", "University search", "Search universities abroad by country, city, subject, degree level, tuition fee and intake. Every listing shows its relationship with us plainly.", { noindex: Object.keys(await filters(searchParams)).length > 0 });
+  return pageMeta("/universities", "Universities abroad for Indian students", "Search universities abroad by country, city, subject, degree level, tuition fee and intake. Every listing shows its relationship with us plainly.", { noindex: Object.keys(await filters(searchParams)).length > 0 });
 }
 
 export default async function Universities({ searchParams }: Props) {
@@ -48,6 +48,7 @@ export default async function Universities({ searchParams }: Props) {
               {page < pages ? <Link href={link(page + 1)} rel="next" className="btn btn-line btn-sm">Next</Link> : <span />}
             </nav>
           )}
+          <nav aria-labelledby="by-country" className="mt-14"><h2 id="by-country" className="h-sub">Full lists by country</h2><ul className="mt-4 flex flex-wrap gap-x-7 gap-y-2.5">{countries.filter((c) => c.universities >= COUNTRY_LIST_MIN).map((c) => <li key={c.slug}><Link href={`/destinations/${c.slug}/universities`} className="link font-semibold text-blue">Universities in {shortName(c)}</Link></li>)}</ul></nav>
           <p className="mt-12 rounded-lg bg-ivory p-6 text-[.97rem] text-slate">A listing does not mean a partnership. Fees and dates come from each university&apos;s public pages on the date shown, and they change. Confirm them with the university before you pay anything.</p>
         </div>
       </div>

@@ -4,24 +4,21 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { EnquiryForm } from "@/components/forms/enquiry-form";
-import { ScholarshipItem, UniversityRow } from "@/components/site/cards";
+import { ArticleItem, ScholarshipItem, UniversityRow } from "@/components/site/cards";
 import { ConsultButton } from "@/components/site/consult";
 import { Faqs, OnThisPage, Sources } from "@/components/site/parts";
 import { Copy, CountryShape, JsonLd, PageHero } from "@/components/ui/bits";
 import { distanceFromHome, places } from "@/content/geo";
-import { getCountry, listScholarships, listUniversities } from "@/lib/queries";
+import { getCountry, listArticles, listCountries, listScholarships, listUniversities } from "@/lib/queries";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
-import { areas, formatDate } from "@/lib/site";
+import { COUNTRY_LIST_MIN, areas, formatDate, mentions, shortName, withThe } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
-
-/** "Study in Canada", "Study in the United Kingdom". */
-const withThe = (name: string) => (/^(United|Netherlands)/.test(name) ? `the ${name}` : name);
 
 export async function generateMetadata({ params }: Props) {
   const country = await getCountry((await params).slug);
   if (!country) return {};
-  return pageMeta(`/destinations/${country.slug}`, `Study in ${withThe(country.name)} from India`, `${country.summary} Fees, living costs, admission, student visa and post-study work rules with official sources.`, { image: country.imageUrl });
+  return pageMeta(`/destinations/${country.slug}`, `Study in ${shortName(country)} from India: fees, visa and work rules`, `${country.summary} Fees, living costs, admission, student visa and post-study work rules with official sources.`, { image: country.imageUrl });
 }
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -31,7 +28,9 @@ function Section({ id, title, children }: { id: string; title: string; children:
 export default async function CountryPage({ params }: Props) {
   const country = await getCountry((await params).slug);
   if (!country) notFound();
-  const [universities, scholarships] = await Promise.all([listUniversities({ country: country.slug }, 6), listScholarships(country.slug)]);
+  const [universities, scholarships, articles, countries] = await Promise.all([listUniversities({ country: country.slug }, 6), listScholarships(country.slug), listArticles(), listCountries()]);
+  const guides = articles.filter((a) => mentions(country, `${a.title} ${a.excerpt}`)).slice(0, 4);
+  const total = countries.find((c) => c.slug === country.slug)?.universities ?? 0;
   const own = scholarships.filter((s) => s.countrySlug === country.slug);
   const name = withThe(country.name);
   const crumbs = [{ name: "Destinations", href: "/destinations" }, { name: country.name, href: `/destinations/${country.slug}` }];
@@ -39,8 +38,8 @@ export default async function CountryPage({ params }: Props) {
   const photo = photos.find((p) => p.src === country.imageUrl);
   const areaSlug = (label: string) => Object.entries(areas).find(([, v]) => v.toLowerCase() === label.toLowerCase())?.[0];
   const checked = country.checkedOn && <p className="mb-5 w-fit rounded-md bg-sky px-3 py-1.5 text-[.95rem]">Checked against official sources on {formatDate(country.checkedOn)}. <a href="#sources" className="font-semibold text-blue underline underline-offset-2">See them</a></p>;
-  const sections: [string, string][] = [["why", "Why study here"], ["system", "Education system"], ["universities", "Universities"], ["courses", "Popular courses"], ["admission", "Admission"], ["english", "English language"], ["costs", "Fees and living costs"], ["scholarships", "Scholarships"], ["visa", "Student visa"], ["work", "Work after study"], ["timeline", "Timeline"], ["faqs", "Questions"], ["enquire", "Ask a counsellor"]];
-  const empty = new Set([!country.educationSystem && "system", !country.scholarships && !own.length && "scholarships", !country.timeline.length && "timeline", !country.faqs.length && "faqs"]);
+  const sections: [string, string][] = [["why", "Why study here"], ["system", "Education system"], ["universities", "Universities"], ["courses", "Popular courses"], ["admission", "Admission"], ["english", "English language"], ["costs", "Fees and living costs"], ["scholarships", "Scholarships"], ["visa", "Student visa"], ["work", "Work after study"], ["timeline", "Timeline"], ["faqs", "Questions"], ["guides", "Guides"], ["enquire", "Ask a counsellor"]];
+  const empty = new Set([!country.educationSystem && "system", !country.scholarships && !own.length && "scholarships", !country.timeline.length && "timeline", !country.faqs.length && "faqs", !guides.length && "guides"]);
 
   return (
     <>
@@ -66,7 +65,7 @@ export default async function CountryPage({ params }: Props) {
           <Section id="why" title={`Why study in ${name}?`}><ul className="grid gap-x-12 gap-y-6 md:grid-cols-2">{country.whyStudy.map((w) => <li key={w} className="border-l-[3px] border-leaf pl-5">{w}</li>)}</ul></Section>
           {!empty.has("system") && <Section id="system" title="How the education system works"><Copy text={country.educationSystem} /></Section>}
           <Section id="universities" title="Universities to look at">
-            {universities.length ? <><ul className="border-t">{universities.map((u) => <UniversityRow key={u.id} u={u} />)}</ul><Link href={`/universities?country=${country.slug}`} className="link mt-7 inline-block font-semibold text-blue">All universities in {name}</Link></> : <p className="text-slate">We are checking details with each university. Ask us and we will suggest options for your profile.</p>}
+            {universities.length ? <><ul className="border-t">{universities.map((u) => <UniversityRow key={u.id} u={u} />)}</ul><Link href={total >= COUNTRY_LIST_MIN ? `/destinations/${country.slug}/universities` : `/universities?country=${country.slug}`} className="link mt-7 inline-block font-semibold text-blue">{total > universities.length ? `See all ${total} universities in ${name}` : `Search universities in ${name}`}</Link></> : <p className="text-slate">We are checking details with each university. Ask us and we will suggest options for your profile.</p>}
           </Section>
           <Section id="courses" title="Popular courses"><ul className="flex flex-wrap gap-x-7 gap-y-2">{country.popularCourses.map((c) => { const slug = areaSlug(c); return <li key={c} className="font-display text-[1.5rem]">{slug ? <Link href={`/courses/${slug}`} className="hover:text-blue">{c}</Link> : c}</li>; })}</ul></Section>
           <Section id="admission" title="Admission requirements"><Copy text={country.admissionRequirements} /></Section>
@@ -79,6 +78,7 @@ export default async function CountryPage({ params }: Props) {
             <ol className="relative border-l-[3px] border-leaf pl-7">{country.timeline.map((s) => <li key={s.when + s.what} className="relative pb-7 last:pb-0"><span aria-hidden="true" className="absolute -left-[2.2rem] top-2 size-3 rounded-full bg-leafink ring-4 ring-white" /><strong className="block font-semibold">{s.when}</strong><span className="text-slate">{s.what}</span></li>)}</ol>
           </Section>}
           {!empty.has("faqs") && <Section id="faqs" title="Common questions"><Faqs items={country.faqs} /></Section>}
+          {!empty.has("guides") && <Section id="guides" title={`Guides for ${name}`}><div className="grid gap-10 md:grid-cols-2">{guides.map((a) => <ArticleItem key={a.slug} a={a} />)}</div></Section>}
           <section id="enquire" aria-labelledby="enquire-title" className="py-11">
             <h2 id="enquire-title" className="h-section">Ask about studying in {name}</h2>
             <p className="mb-7 mt-3 text-slate">Your question goes straight to our counselling team.</p>

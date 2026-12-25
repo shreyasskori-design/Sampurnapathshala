@@ -7,7 +7,7 @@ Shreyas asked on 26 December 2026 for two posts a day, written from current rese
 1. `git pull`. Count the files in `src/content/blog` whose `published` date is today in India. If there are already two, stop.
 2. Read the titles there and in `src/content/seed/articles.ts`. Do not repeat a topic. Update the old post instead if its facts changed.
 3. Research. Search recent news on study abroad for Indian students: visas, deadlines, fees, scholarships, tests, loans, post-study work. Look at which questions the top results leave unanswered.
-4. Pick two topics:
+4. Pick two topics, starting from the list in `MARKETING_PLAN.md`:
    - **One timely:** a rule change, deadline or announcement from the last few weeks.
    - **One lasting:** a question students search for all year, such as cost, eligibility, documents or a comparison. Mix in Bengaluru and Karnataka topics.
 5. Open the official page for every rule, date and fee. News and consultancy blogs are leads, never the source.

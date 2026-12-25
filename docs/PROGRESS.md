@@ -34,6 +34,8 @@ Updated 25 December 2026
 - `RESEARCH_VERSION` in `src/db/setup.ts` makes a live site load new rows from `src/content/seed` once. It adds missing rows, levels and subjects, and leaves other edits alone.
 - Left out, with reasons: `/mnt/project-files/research/universities-left-out.md`.
 
+- Marketing started on 26 December 2026: see `MARKETING_PLAN.md`. Countries with 8 or more universities have a list page at `/destinations/<country>/universities`. `src/lib/indexnow.ts` tells Bing about changed pages.
+
 ## Decisions needed
 
 1. Google Search Console: done on 26 December 2026, verified through the existing DNS record, sitemap submitted.
