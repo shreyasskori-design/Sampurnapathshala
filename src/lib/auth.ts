@@ -1,0 +1,66 @@
+import "server-only";
+import { createHash, randomBytes } from "node:crypto";
+import { and, eq, gt, lt, ne } from "drizzle-orm";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { cache } from "react";
+import { db, t } from "@/db";
+
+const COOKIE = process.env.NODE_ENV === "production" ? "__Host-sp_session" : "sp_session";
+const SESSION_HOURS = 12;
+const digest = (token: string) => createHash("sha256").update(token).digest("hex");
+
+export type Role = (typeof t.roleEnum.enumValues)[number];
+export type Permission = "leads" | "leads.export" | "content" | "site" | "users" | "system";
+
+/** One place that decides who may do what. Pages, actions and exports all check it. */
+const permissions: Record<Role, Permission[]> = {
+  owner: ["leads", "leads.export", "content", "site", "users", "system"],
+  admin: ["leads", "leads.export", "content", "site", "system"],
+  counsellor: ["leads"],
+  editor: ["content"],
+};
+export const can = (role: Role, permission: Permission) => permissions[role].includes(permission);
+
+export async function createSession(userId: number) {
+  const token = randomBytes(32).toString("base64url");
+  const expiresAt = new Date(Date.now() + SESSION_HOURS * 3_600_000);
+  await db.delete(t.sessions).where(lt(t.sessions.expiresAt, new Date()));
+  await db.insert(t.sessions).values({ tokenHash: digest(token), userId, expiresAt });
+  (await cookies()).set(COOKIE, token, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", expires: expiresAt });
+}
+
+export async function destroySession() {
+  const jar = await cookies();
+  const token = jar.get(COOKIE)?.value;
+  if (token) await db.delete(t.sessions).where(eq(t.sessions.tokenHash, digest(token)));
+  jar.delete({ name: COOKIE, path: "/", secure: process.env.NODE_ENV === "production" });
+}
+
+/** Signs a user out everywhere, optionally keeping the session making the request. */
+export async function endSessions(userId: number, keepCurrent = false) {
+  const token = keepCurrent ? (await cookies()).get(COOKIE)?.value : undefined;
+  await db.delete(t.sessions).where(and(eq(t.sessions.userId, userId), token ? ne(t.sessions.tokenHash, digest(token)) : undefined));
+}
+
+export const currentUser = cache(async () => {
+  const token = (await cookies()).get(COOKIE)?.value;
+  if (!token) return null;
+  const [row] = await db
+    .select({ id: t.users.id, name: t.users.name, email: t.users.email, role: t.users.role, mustChangePassword: t.users.mustChangePassword })
+    .from(t.sessions).innerJoin(t.users, eq(t.users.id, t.sessions.userId))
+    .where(and(eq(t.sessions.tokenHash, digest(token)), gt(t.sessions.expiresAt, new Date()), eq(t.users.active, true)));
+  return row ?? null;
+});
+
+export async function requireUser(permission?: Permission, allowPasswordChange = false) {
+  const user = await currentUser();
+  if (!user) redirect("/admin/login");
+  if (user.mustChangePassword && !allowPasswordChange) redirect("/admin/account?first=1");
+  if (permission && !can(user.role, permission)) redirect("/admin?denied=1");
+  return user;
+}
+
+export async function audit(userId: number | null, action: string, target = "") {
+  await db.insert(t.auditLog).values({ userId, action, target: target.slice(0, 300) });
+}

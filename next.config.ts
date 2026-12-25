@@ -1,0 +1,30 @@
+import type { NextConfig } from "next";
+
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
+];
+
+const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  reactStrictMode: true,
+  // Images uploaded in the admin panel are served by /media/[id].
+  images: { formats: ["image/avif", "image/webp"], localPatterns: [{ pathname: "/**" }] },
+  outputFileTracingIncludes: { "/**": ["./drizzle/**", "./src/content/seed/**"] },
+  experimental: { serverActions: { bodySizeLimit: "6mb" } },
+  async headers() {
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/brand/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800" }] },
+    ];
+  },
+  async redirects() {
+    return [{ source: "/:path*", has: [{ type: "host", value: "www.sampurnapathshala.com" }], destination: "https://sampurnapathshala.com/:path*", permanent: true }];
+  },
+};
+
+export default nextConfig;
