@@ -12,9 +12,9 @@ export async function GET(request: Request, { params }: { params: Promise<{ kind
   const query = Object.fromEntries(new URL(request.url).searchParams);
   let head: string[], rows: unknown[][];
   if (kind === "enquiries") {
-    head = ["Reference", "Received", "Type", "Status", "Name", "Mobile", "WhatsApp", "Email", "City", "Qualification", "Score", "Destination", "Course", "Degree", "Intake", "English test", "Experience", "Budget", "Preferred date", "Asked about", "Message", "Counsellor", "Follow up", "Form finished", "Marketing consent", "Page"];
+    head = ["Reference", "Received", "Type", "Status", "Name", "Mobile", "WhatsApp", "Email", "City", "Qualification", "Score", "Destination", "Course", "Degree", "Intake", "English test", "Experience", "Budget", "Preferred date", "Asked about", "Message", "Counsellor", "Follow up", "Form finished", "Marketing consent", "Page", "Came from"];
     rows = (await db.select({ e: t.enquiries, by: t.users.name }).from(t.enquiries).leftJoin(t.users, eq(t.users.id, t.enquiries.assignedTo)).where(leadWhere(query as LeadFilters)).orderBy(desc(t.enquiries.createdAt)))
-      .map(({ e, by }) => [e.reference, formatDateTime(e.createdAt), enquiryKinds[e.kind as keyof typeof enquiryKinds], enquiryStatuses[e.status], e.name, e.phone, e.whatsapp, e.email, e.city, e.qualification, e.score, e.destination, e.course, e.degree, e.intake, e.englishTest, e.workExperience, e.budget, e.preferredDate, e.subject, e.message, by, e.followUpOn, e.complete ? "Yes" : "No", e.marketingConsent ? "Yes" : "No", e.sourcePath]);
+      .map(({ e, by }) => [e.reference, formatDateTime(e.createdAt), enquiryKinds[e.kind as keyof typeof enquiryKinds], enquiryStatuses[e.status], e.name, e.phone, e.whatsapp, e.email, e.city, e.qualification, e.score, e.destination, e.course, e.degree, e.intake, e.englishTest, e.workExperience, e.budget, e.preferredDate, e.subject, e.message, by, e.followUpOn, e.complete ? "Yes" : "No", e.marketingConsent ? "Yes" : "No", e.sourcePath, Object.entries(e.utm).map(([k, v]) => `${k}: ${v}`).join("; ")]);
   } else if (kind === "subscribers") {
     head = ["Name", "Email", "Interest", "Confirmed"];
     rows = (await db.select().from(t.subscribers).where(eq(t.subscribers.status, "active")).orderBy(asc(t.subscribers.email))).map((s) => [s.name, s.email, s.country, formatDateTime(s.confirmedAt)]);

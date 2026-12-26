@@ -19,9 +19,9 @@ export const defaultSettings = {
     email: "info@sampurnapathshala.com",
     hours: "10 am to 6 pm, every day",
     mapQuery: "140C, 8th Main, Canara Bank Layout, Vidyaranyapura Post, Bengaluru 560097",
-    instagram: "",
-    facebook: "",
-    linkedin: "",
+    instagram: "https://www.instagram.com/sampathshala/",
+    facebook: "https://www.facebook.com/Sampathshala/",
+    linkedin: "https://in.linkedin.com/company/sampurna-pathshala",
     youtube: "",
   },
   home: {
