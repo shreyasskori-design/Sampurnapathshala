@@ -1,14 +1,12 @@
-import { randomInt } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { after } from "next/server";
 import { t, transaction } from "@/db";
 import { processOutbox, queueEmail } from "@/lib/email";
 import { enquirySchema, type EnquiryInput } from "@/lib/forms";
+import { channelOf, firstFollowUp } from "@/lib/pipeline";
 import { publicForm } from "@/lib/public-api";
+import { makeReference } from "@/lib/reference";
 import { SITE_URL, consentText, enquiryKinds, formatDate } from "@/lib/site";
-
-const alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-const makeReference = () => `SP-${Array.from({ length: 7 }, () => alphabet[randomInt(alphabet.length)]).join("")}`;
 
 const notifyTo = () => process.env.LEADS_NOTIFY_TO ?? "info@sampurnapathshala.com";
 
@@ -43,7 +41,7 @@ export const POST = publicForm("enquiry", enquirySchema, { max: 12, seconds: 900
       await tx.update(t.enquiries).set({ ...values, updatedAt: new Date() }).where(eq(t.enquiries.id, existing.id));
     } else {
       const reference = makeReference();
-      const [{ id }] = await tx.insert(t.enquiries).values({ ...values, kind, submissionId, reference }).$returningId();
+      const [{ id }] = await tx.insert(t.enquiries).values({ ...values, kind, submissionId, reference, channel: channelOf(data.utm), followUpOn: firstFollowUp() }).$returningId();
       row = { id, reference };
     }
     // An unfinished form waits 20 minutes; finishing it replaces this message with the full one.

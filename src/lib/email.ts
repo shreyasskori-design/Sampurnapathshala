@@ -30,11 +30,13 @@ export function renderEmail(m: Message) {
 type Tx = Pick<typeof db, "insert">;
 
 /** Stores the message. Sending happens later, so a mail outage never affects the lead itself. */
-export async function queueEmail(tx: Tx, m: Message, options: { dedupeKey?: string; delayMinutes?: number } = {}) {
+export async function queueEmail(tx: Tx, m: Message, options: { dedupeKey?: string; delayMinutes?: number; once?: boolean } = {}) {
   const values = {
     dedupeKey: options.dedupeKey, recipient: m.to, replyTo: m.replyTo, subject: m.subject.replace(/[\r\n]+/g, " ").slice(0, 200), ...renderEmail(m),
     nextAttemptAt: new Date(Date.now() + (options.delayMinutes ?? 0) * 60_000),
   };
+  // "once" leaves an earlier message with the same key alone, even after it has been sent.
+  if (options.once) return void (await tx.insert(t.emailOutbox).ignore().values(values));
   const query = tx.insert(t.emailOutbox).values(values);
   if (options.dedupeKey) {
     await query.onDuplicateKeyUpdate({ set: { ...values, status: "queued", attempts: 0 } });

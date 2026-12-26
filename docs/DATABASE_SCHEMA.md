@@ -23,13 +23,14 @@ MySQL 8 or MariaDB 10.6+, on Hostinger. The source of truth is `src/db/schema.ts
 | `services` | The services page and home section | id, slug, name, stage, delivery, summary, body, sort_order, published, updated_at |
 | `banners` | Notices and home page promotions with dates | id, title, placement, body, link_label, link_url, image_url, starts_at, ends_at, sort_order, published, updated_at |
 | `legal_pages` | Legal pages and the lawyer's approval | id, slug, title, intro, body, reviewed, sort_order, updated_at |
-| `enquiries` | Leads, including unfinished consultations | id, reference, submission_id, kind, status, name, email, phone, whatsapp, city, qualification, score, destination, course, degree, intake, english_test, work_experience, budget, preferred_date, message, subject, source_path, utm, consent_text, consent_at, complete, marketing_consent, assigned_to, follow_up_on, created_at, updated_at |
+| `enquiries` | Leads, including unfinished consultations | id, reference, submission_id, kind, status, name, email, phone, whatsapp, city, qualification, score, destination, course, degree, intake, english_test, work_experience, budget, preferred_date, message, subject, source_path, utm, consent_text, consent_at, complete, marketing_consent, assigned_to, follow_up_on, channel, likelihood, lost_reason, signed_up_on, expected_inr, received_inr, attempted_at, contacted_at, qualified_at, counselled_at, applied_at, submitted_at, offer_at, enrolled_at, created_at, updated_at |
 | `enquiry_notes` | Notes and status history on a lead | id, enquiry_id, user_id, kind, body, created_at |
 | `appointments` | Scheduled consultations | id, enquiry_id, counsellor_id, starts_at, mode, details, status, created_at |
 | `subscribers` | Newsletter list and consent | id, email, name, country, status, token, consent_text, created_at, confirmed_at, unsubscribed_at |
 | `email_outbox` | Email waiting, sent or failed | id, dedupe_key, recipient, reply_to, subject, html, text, status, attempts, last_error, next_attempt_at, created_at, sent_at |
 | `settings` | Contact details, map, home and About text, founder, popup | key, value, updated_at |
 | `media` | Uploaded pictures | id, filename, mime, width, height, alt, data, created_at |
+| `monthly_figures` | Spend, followers and other figures typed in each month | month, metric, value |
 | `page_views` | Daily page counts, without visitor identity | day, path, views |
 
 ## Links between tables
@@ -54,8 +55,8 @@ MySQL 8 or MariaDB 10.6+, on Hostinger. The source of truth is `src/db/schema.ts
 - `relationship`: partner, guidance, discussion
 - `services.stage`: plan, apply, fund, visa, travel. `services.delivery`: own, partners
 - `banners.placement`: notice, promo
-- `enquiry_status`: new, contacted, counselling_scheduled, profile_evaluated, university_shortlisted, application_initiated, offer_received, visa_process, enrolled, closed
+- `enquiry_status`: new, contact_attempted, contacted, qualified, counselling_scheduled, counselling_completed, application_initiated, application_submitted, offer_received, visa_process, enrolled, closed
 
 ## Personal data
 
-Student details are in `enquiries`, `enquiry_notes`, `appointments`, `event_registrations`, `subscribers` and `email_outbox`. **Erase** on a lead removes its enquiry, notes, consultations and stored email. Nothing is deleted on a timer, because the company has not yet set a retention period.
+Student details are in `enquiries`, `enquiry_notes`, `appointments`, `event_registrations`, `subscribers` and `email_outbox`. **Erase** on a lead removes its enquiry, notes, consultations, stored email and any subscription made with the tick box on its form. Nothing is deleted on a timer, because the company has not yet set a retention period.

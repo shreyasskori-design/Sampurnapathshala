@@ -1,19 +1,23 @@
 "use server";
 import { randomBytes } from "node:crypto";
-import { eq } from "drizzle-orm";
+import { and, eq, like as startsWith } from "drizzle-orm";
 import { refresh, updateTag } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import sharp from "sharp";
 import { z } from "zod";
-import { db, errorCode, t, transaction } from "@/db";
+import { db, errorCode, t, transaction, type Tx } from "@/db";
 import { parseForm, publishingRules, type Errors } from "@/lib/admin/parse";
 import { resources, settingGroups } from "@/lib/admin/resources";
 import { audit, can, createSession, destroySession, endSessions, requireUser, type Role } from "@/lib/auth";
 import { mailProvider, processOutbox } from "@/lib/email";
 import { hashPassword, passwordProblem, verifyPassword } from "@/lib/password";
+import { figureMetrics } from "@/lib/performance";
+import { channels, likelihoods, lostReasons, milestonesFor, nextFollowUp } from "@/lib/pipeline";
+import { makeReference } from "@/lib/reference";
 import { clientIp, logError, rateLimit } from "@/lib/security";
-import { enquiryStatuses, type EnquiryStatus } from "@/lib/site";
+import { normalisePhone } from "@/lib/forms";
+import { enquiryStatuses, formatDate, indianDay, marketingText, type EnquiryStatus } from "@/lib/site";
 
 export type FormState = { ok?: boolean; message?: string; errors?: Errors } | null;
 const id = (form: FormData, name = "id") => z.coerce.number().int().positive().parse(form.get(name));
@@ -95,22 +99,114 @@ export async function resetPassword(_: FormState, form: FormData): Promise<FormS
 }
 
 /* ---------- Leads ---------- */
+/** Moves a lead to a stage, with its milestone dates, its next follow-up and a line in its history. */
+async function moveLead(tx: Tx, enquiryId: number, userId: number, status: EnquiryStatus, chosen?: string | null, extra: Partial<typeof t.enquiries.$inferInsert> = {}) {
+  const [before] = await tx.select().from(t.enquiries).where(eq(t.enquiries.id, enquiryId)).for("update");
+  if (!before) return null;
+  const changed = before.status !== status;
+  const followUpOn = nextFollowUp(status, chosen === undefined ? before.followUpOn : chosen, changed);
+  await tx.update(t.enquiries).set({ ...extra, ...(changed ? milestonesFor(before, status) : {}), status, followUpOn, updatedAt: new Date() }).where(eq(t.enquiries.id, enquiryId));
+  if (changed) await tx.insert(t.enquiryNotes).values({ enquiryId, userId, kind: "status", body: `${enquiryStatuses[before.status]} → ${enquiryStatuses[status]}` });
+  return { before, followUpOn };
+}
+const isoDay = (form: FormData, name: string) => (/^\d{4}-\d{2}-\d{2}$/.test(text(form, name)) && !Number.isNaN(Date.parse(text(form, name))) ? text(form, name) : null);
+/** Whole rupees, typed with or without commas. */
+function rupees(form: FormData, name: string): number | null | undefined {
+  const raw = text(form, name, 20).replace(/[₹,\s]/g, "");
+  return raw === "" ? null : /^\d{1,9}$/.test(raw) ? Number(raw) : undefined;
+}
+
 export async function updateEnquiry(_: FormState, form: FormData): Promise<FormState> {
   const me = await requireUser("leads");
   const enquiryId = id(form);
   const status = text(form, "status") as EnquiryStatus;
-  if (!(status in enquiryStatuses)) return { message: "Choose a status." };
-  const followUpOn = /^\d{4}-\d{2}-\d{2}$/.test(text(form, "followUpOn")) ? text(form, "followUpOn") : null;
+  if (!Object.hasOwn(enquiryStatuses, status)) return { message: "Choose a status." };
+  const lostReason = status === "closed" ? text(form, "lostReason") : "";
+  if (status === "closed" && !Object.hasOwn(lostReasons, lostReason)) return { message: "Choose why this lead was lost. It shows us what to fix." };
+  const likelihood = Object.hasOwn(likelihoods, text(form, "likelihood")) ? text(form, "likelihood") : "";
   const assignedTo = form.get("assignedTo") ? id(form, "assignedTo") : null;
+  const moved = await transaction((tx) => moveLead(tx, enquiryId, me.id, status, isoDay(form, "followUpOn"), { lostReason, likelihood, assignedTo }));
+  refresh();
+  if (!moved) return { message: "This enquiry no longer exists." };
+  return { ok: true, message: moved.followUpOn ? `Saved. Next follow-up: ${formatDate(moved.followUpOn)}` : "Saved" };
+}
+/** One press after a call or message, so that logging it takes less time than skipping it. */
+export async function logContact(_: FormState, form: FormData): Promise<FormState> {
+  const me = await requireUser("leads");
+  const enquiryId = id(form);
+  const outcome = z.enum(["no_answer", "messaged", "spoke"]).parse(form.get("outcome"));
+  const said = { no_answer: "Called, no answer", messaged: "Sent a message", spoke: "Spoke with the student" }[outcome];
+  const moved = await transaction(async (tx) => {
+    const [e] = await tx.select({ status: t.enquiries.status, followUpOn: t.enquiries.followUpOn }).from(t.enquiries).where(eq(t.enquiries.id, enquiryId)).for("update");
+    if (!e) return null;
+    const next = outcome === "spoke" ? (e.status === "new" || e.status === "contact_attempted" ? "contacted" : e.status) : e.status === "new" ? "contact_attempted" : e.status;
+    await tx.insert(t.enquiryNotes).values({ enquiryId, userId: me.id, kind: "contact", body: said });
+    // A date that has come has now been dealt with, so the next one is worked out from today.
+    const later = e.followUpOn && e.followUpOn > indianDay() ? e.followUpOn : null;
+    return moveLead(tx, enquiryId, me.id, next, later);
+  });
+  refresh();
+  if (!moved) return { message: "This enquiry no longer exists." };
+  return { ok: true, message: `${said}.${moved.followUpOn ? ` Next follow-up: ${formatDate(moved.followUpOn)}` : ""}` };
+}
+export async function saveOutcome(_: FormState, form: FormData): Promise<FormState> {
+  const me = await requireUser("leads");
+  const enquiryId = id(form);
+  const channel = text(form, "channel");
+  if (!Object.hasOwn(channels, channel)) return { message: "Choose where the lead came from." };
+  const expectedInr = rupees(form, "expectedInr"), receivedInr = rupees(form, "receivedInr");
+  if (expectedInr === undefined || receivedInr === undefined) return { message: "Enter amounts in whole rupees." };
+  const signedUpOn = isoDay(form, "signedUpOn");
+  if (signedUpOn && signedUpOn > indianDay()) return { message: "The sign-up date is in the future." };
   const found = await transaction(async (tx) => {
-    const [before] = await tx.select({ status: t.enquiries.status }).from(t.enquiries).where(eq(t.enquiries.id, enquiryId)).for("update");
+    const [before] = await tx.select({ on: t.enquiries.signedUpOn }).from(t.enquiries).where(eq(t.enquiries.id, enquiryId)).for("update");
     if (!before) return false;
-    await tx.update(t.enquiries).set({ status, followUpOn, assignedTo, updatedAt: new Date() }).where(eq(t.enquiries.id, enquiryId));
-    if (before.status !== status) await tx.insert(t.enquiryNotes).values({ enquiryId, userId: me.id, kind: "status", body: `${enquiryStatuses[before.status]} → ${enquiryStatuses[status]}` });
+    await tx.update(t.enquiries).set({ channel, expectedInr, receivedInr, signedUpOn, updatedAt: new Date() }).where(eq(t.enquiries.id, enquiryId));
+    if (before.on !== signedUpOn) await tx.insert(t.enquiryNotes).values({ enquiryId, userId: me.id, kind: "status", body: signedUpOn ? `Signed up for our services on ${formatDate(signedUpOn)}` : "Sign-up date removed" });
     return true;
   });
   refresh();
   return found ? { ok: true, message: "Saved" } : { message: "This enquiry no longer exists." };
+}
+/** Leads from calls, WhatsApp, visits and events, so that nobody is followed up from memory. */
+export async function createLead(_: FormState, form: FormData): Promise<FormState> {
+  const me = await requireUser("leads");
+  const errors: Errors = {};
+  const name = text(form, "name", 100), phone = normalisePhone(text(form, "phone", 30)), channel = text(form, "channel");
+  const email = text(form, "email", 200).toLowerCase();
+  if (name.length < 2) errors.name = "Enter the student's name";
+  if (!phone) errors.phone = "Enter a 10-digit Indian mobile, or start with + and the country code";
+  if (email && !z.email().safeParse(email).success) errors.email = "Enter a valid email, or leave it empty";
+  if (!Object.hasOwn(channels, channel)) errors.channel = "Choose where the lead came from";
+  if (form.get("consent") !== "on") errors.consent = "Add only people who asked us to contact them";
+  if (Object.keys(errors).length) return { errors, message: "Nothing was saved." };
+  const [same] = await db.select({ reference: t.enquiries.reference, name: t.enquiries.name }).from(t.enquiries).where(eq(t.enquiries.phone, phone!)).limit(1);
+  if (same && form.get("again") !== "on") return { errors: { phone: `This number is already saved for ${same.name} (${same.reference}). Search for it, or tick the last box to add it again.` }, message: "Nothing was saved." };
+  const added = await transaction(async (tx) => {
+    const [row] = await tx.insert(t.enquiries).values({
+      reference: makeReference(), submissionId: crypto.randomUUID(), kind: "staff", name, phone: phone!, email, channel,
+      city: text(form, "city", 80), destination: text(form, "destination", 160), course: text(form, "course", 160), intake: text(form, "intake", 80), qualification: text(form, "qualification", 160), message: text(form, "message", 2000),
+      assignedTo: me.id, followUpOn: indianDay(), consentText: `Recorded by ${me.name}: this person contacted us, or asked us in person, to get in touch about studying abroad.`,
+    }).$returningId();
+    return row.id;
+  });
+  await audit(me.id, "Added a lead", `enquiry ${added}`);
+  redirect(`/admin/enquiries/${added}`);
+}
+export async function saveFigures(_: FormState, form: FormData): Promise<FormState> {
+  const me = await requireUser("performance");
+  const month = text(form, "month", 7);
+  if (!/^20\d{2}-(0[1-9]|1[0-2])$/.test(month)) return { message: "Choose a month." };
+  const values = Object.keys(figureMetrics).map((metric) => [metric, rupees(form, metric)] as const);
+  if (values.some(([, v]) => v === undefined)) return { message: "Nothing was saved. Use whole numbers." };
+  await transaction(async (tx) => {
+    await tx.delete(t.monthlyFigures).where(eq(t.monthlyFigures.month, month));
+    const rows = values.flatMap(([metric, value]) => (value == null ? [] : [{ month, metric, value }]));
+    if (rows.length) await tx.insert(t.monthlyFigures).values(rows);
+  });
+  await audit(me.id, "Saved monthly figures", month);
+  refresh();
+  return { ok: true, message: "Saved" };
 }
 export async function addNote(_: FormState, form: FormData): Promise<FormState> {
   const me = await requireUser("leads");
@@ -131,29 +227,42 @@ export async function addAppointment(_: FormState, form: FormData): Promise<Form
   await transaction(async (tx) => {
     await tx.insert(t.appointments).values({ enquiryId, counsellorId, startsAt, mode, details: text(form, "details", 500) });
     const [e] = await tx.select({ status: t.enquiries.status }).from(t.enquiries).where(eq(t.enquiries.id, enquiryId)).for("update");
-    if (e.status === "new" || e.status === "contacted") {
-      await tx.update(t.enquiries).set({ status: "counselling_scheduled", updatedAt: new Date() }).where(eq(t.enquiries.id, enquiryId));
-      await tx.insert(t.enquiryNotes).values({ enquiryId, userId: me.id, kind: "status", body: `${enquiryStatuses[e.status]} → ${enquiryStatuses.counselling_scheduled}` });
-    }
+    // The next follow-up is the day of the consultation, so a missed one is noticed.
+    const early = ["new", "contact_attempted", "contacted", "qualified"].includes(e.status);
+    await moveLead(tx, enquiryId, me.id, early ? "counselling_scheduled" : e.status, new Date(startsAt.getTime() + 19_800_000).toISOString().slice(0, 10));
   });
   refresh();
   return { ok: true, message: "Consultation scheduled" };
 }
 export async function setAppointmentStatus(form: FormData) {
-  await requireUser("leads");
-  await db.update(t.appointments).set({ status: z.enum(["scheduled", "completed", "cancelled", "missed"]).parse(form.get("status")) }).where(eq(t.appointments.id, id(form)));
+  const me = await requireUser("leads");
+  const status = z.enum(["scheduled", "completed", "cancelled", "missed"]).parse(form.get("status"));
+  await transaction(async (tx) => {
+    const [a] = await tx.select({ enquiryId: t.appointments.enquiryId, lead: t.enquiries.status }).from(t.appointments).innerJoin(t.enquiries, eq(t.enquiries.id, t.appointments.enquiryId)).where(eq(t.appointments.id, id(form)));
+    if (!a) return;
+    await tx.update(t.appointments).set({ status }).where(eq(t.appointments.id, id(form)));
+    const early = ["new", "contact_attempted", "contacted", "qualified", "counselling_scheduled"].includes(a.lead);
+    if (status === "completed" && early) await moveLead(tx, a.enquiryId, me.id, "counselling_completed", null);
+    // Someone who missed or cancelled a consultation should hear from us the same day.
+    else if ((status === "missed" || status === "cancelled") && !["enrolled", "closed"].includes(a.lead)) await moveLead(tx, a.enquiryId, me.id, a.lead, indianDay());
+  });
   redirect(text(form, "back").startsWith("/admin/") ? text(form, "back") : "/admin/calendar");
 }
 /** Permanent erasure, for example after a request under the data protection law. */
 export async function eraseEnquiry(_: FormState, form: FormData): Promise<FormState> {
   const me = await requireUser("leads.export");
   const enquiryId = id(form);
-  const [row] = await db.select({ reference: t.enquiries.reference }).from(t.enquiries).where(eq(t.enquiries.id, enquiryId));
+  const [row] = await db.select({ reference: t.enquiries.reference, email: t.enquiries.email }).from(t.enquiries).where(eq(t.enquiries.id, enquiryId));
   if (!row) return { message: "This enquiry no longer exists." };
   if (text(form, "confirm").toUpperCase() !== row.reference) return { message: `Type ${row.reference} to confirm.` };
   await transaction(async (tx) => {
     await tx.delete(t.emailOutbox).where(eq(t.emailOutbox.dedupeKey, `lead-${enquiryId}`));
     await tx.delete(t.emailOutbox).where(eq(t.emailOutbox.dedupeKey, `ack-${enquiryId}`));
+    await tx.delete(t.emailOutbox).where(startsWith(t.emailOutbox.dedupeKey, `seq-${enquiryId}-%`));
+    // Morning reminders name the students who were due.
+    await tx.delete(t.emailOutbox).where(startsWith(t.emailOutbox.dedupeKey, "digest-%"));
+    // Only the subscription made from this form's tick box. A newsletter sign-up of their own is separate.
+    if (row.email) await tx.delete(t.subscribers).where(and(eq(t.subscribers.email, row.email), eq(t.subscribers.consentText, marketingText)));
     await tx.delete(t.enquiries).where(eq(t.enquiries.id, enquiryId));
   });
   await audit(me.id, "Erased enquiry", row.reference);
