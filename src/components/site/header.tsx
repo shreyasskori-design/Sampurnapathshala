@@ -45,18 +45,18 @@ export function Header({ countries }: { countries: { slug: string; name: string;
 
   return (
     <header ref={root} className={`sticky top-0 z-40 transition-[background-color,box-shadow] duration-300 ${solid || panel || menu ? "bg-white shadow-[0_1px_0_var(--color-line)]" : "bg-white"}`}>
-      <div className="wrap flex h-[4.75rem] items-center justify-between gap-6 lg:h-[5.5rem]">
+      <div className="wrap flex h-[4.75rem] items-center justify-between gap-6 lg:h-[5.5rem] lg:gap-4">
         <Link href="/" aria-label="Sampurna Pathshala, home" className="shrink-0">
           <Image src="/brand/logo-compact-on-light.svg" alt="" width={129} height={76} priority unoptimized className="h-[3.7rem] w-auto lg:h-[4.6rem]" />
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-6 text-[1.02rem] font-medium lg:flex xl:gap-8">
+        <nav aria-label="Main" className="hidden shrink-0 items-center gap-[clamp(.7rem,3.4vw-1.6rem,2rem)] whitespace-nowrap text-[clamp(.93rem,1.3vw,1.02rem)] font-medium lg:flex">
           <button type="button" aria-expanded={panel} aria-controls="destinations-panel" aria-current={active("/destinations") ? "page" : undefined} onClick={() => setPanel(!panel)} className={`${item} flex items-center gap-1`}>
             Destinations <ChevronDown aria-hidden="true" size={17} className={`transition-transform ${panel ? "rotate-180" : ""}`} />
           </button>
           {links.map(([name, href]) => <Link key={href} href={href} aria-current={active(href) ? "page" : undefined} className={item}>{name}</Link>)}
         </nav>
-        <div className="flex items-center gap-2">
-          <ConsultButton className="btn btn-primary btn-sm hidden sm:inline-flex" />
+        <div className="flex shrink-0 items-center gap-2">
+          <ConsultButton className="btn btn-primary btn-sm hidden whitespace-nowrap sm:inline-flex lg:max-xl:px-3" />
           <button type="button" aria-expanded={menu} aria-controls="mobile-menu" onClick={() => setMenu(!menu)} className="grid size-12 place-items-center rounded-md lg:hidden">
             <span className="sr-only">{menu ? "Close menu" : "Open menu"}</span>{menu ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
