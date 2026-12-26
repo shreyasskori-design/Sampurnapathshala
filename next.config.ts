@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import type { NextConfig } from "next";
 
 const securityHeaders = [
@@ -38,12 +37,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-/**
- * Next.js names form handlers with a random key, so a page left open during an update would send its form to a name that no longer exists.
- * A key made from a secret the server already holds keeps the names the same between builds. It is read only while building.
- */
-export default function config(phase: string) {
-  const secret = process.env.APP_SECRET || process.env.DATABASE_URL;
-  if (phase === "phase-production-build" && secret) process.env.NEXT_SERVER_ACTIONS_ENCRYPTION_KEY ||= createHash("sha256").update(`server-actions:${secret}`).digest("base64");
-  return nextConfig;
-}
+export default nextConfig;
