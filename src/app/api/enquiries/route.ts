@@ -26,7 +26,8 @@ function teamMessage(id: number, reference: string, d: EnquiryInput) {
   };
 }
 
-export const POST = publicForm("enquiry", enquirySchema, { max: 12, seconds: 900 }, async (data) => {
+/** The limit is high because a college, an event or a mobile network can put many students behind one address. */
+export const POST = publicForm("enquiry", enquirySchema, { max: 120, seconds: 900 }, async (data) => {
   const { website: _w, startedAt: _s, turnstile: _t, consent: _c, marketing, preferredDate, submissionId, kind, ...rest } = data;
   const values = { ...rest, preferredDate: preferredDate || null, marketingConsent: marketing, consentText };
 
