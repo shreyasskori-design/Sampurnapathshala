@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { channelOf } from "@/lib/pipeline";
 import { universityTitle } from "@/lib/seo";
 import { contactChannel, visitSource } from "@/lib/visit-source";
 
@@ -25,4 +26,11 @@ describe("contact links", () => {
 it("fits long university names into a search title", () => {
   expect(universityTitle("Monash University")).toBe("Monash University: courses, fees and entry for Indian students");
   expect(universityTitle("Technical University of Munich").length).toBeLessThanOrEqual(62);
+});
+it("gives the lead pipeline what it needs to name the channel", () => {
+  const from = (href: string, referrer = "") => channelOf(visitSource(`https://sampurnapathshala.com${href}`, referrer));
+  expect(from("/", "https://www.google.com/")).toBe("google_search");
+  expect(from("/?gclid=x", "https://www.google.com/")).toBe("google_ads");
+  expect(from("/?utm_source=instagram&utm_medium=bio")).toBe("instagram");
+  expect(from("/")).toBe("direct");
 });

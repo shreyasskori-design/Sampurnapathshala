@@ -4,8 +4,9 @@ import { Card, Page, Table } from "@/components/admin/bits";
 import { Bars } from "@/components/admin/ui";
 import { db, t } from "@/db";
 import { can, requireUser } from "@/lib/auth";
+import { closedStatuses } from "@/lib/pipeline";
 import { mailProvider } from "@/lib/email";
-import { enquiryKinds, enquiryStatuses, formatDate, formatDateTime, indianDay } from "@/lib/site";
+import { leadKinds, enquiryStatuses, formatDate, formatDateTime, indianDay } from "@/lib/site";
 
 const enquiryDay = sql<string>`date_format(date_add(${t.enquiries.createdAt}, interval 330 minute), '%Y-%m-%d')`;
 const dayLabel = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "UTC" });
@@ -21,7 +22,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
     db.select({ status: t.enquiries.status, n: count() }).from(t.enquiries).groupBy(t.enquiries.status),
     db.select({ name: t.enquiries.destination, n: count() }).from(t.enquiries).where(ne(t.enquiries.destination, "")).groupBy(t.enquiries.destination).orderBy(desc(count())).limit(6),
     db.select().from(t.enquiries).orderBy(desc(t.enquiries.createdAt)).limit(6),
-    db.select({ id: t.enquiries.id, name: t.enquiries.name, on: t.enquiries.followUpOn }).from(t.enquiries).where(and(lte(t.enquiries.followUpOn, indianDay()), notInArray(t.enquiries.status, ["enrolled", "closed"]))).orderBy(t.enquiries.followUpOn).limit(8),
+    db.select({ id: t.enquiries.id, name: t.enquiries.name, on: t.enquiries.followUpOn }).from(t.enquiries).where(and(lte(t.enquiries.followUpOn, indianDay()), notInArray(t.enquiries.status, closedStatuses))).orderBy(t.enquiries.followUpOn).limit(8),
     db.select({ id: t.appointments.id, at: t.appointments.startsAt, name: t.enquiries.name, enquiryId: t.enquiries.id, mode: t.appointments.mode }).from(t.appointments).innerJoin(t.enquiries, eq(t.enquiries.id, t.appointments.enquiryId)).where(and(eq(t.appointments.status, "scheduled"), gte(t.appointments.startsAt, new Date()))).orderBy(t.appointments.startsAt).limit(6),
     db.select({ n: count() }).from(t.emailOutbox).where(inArray(t.emailOutbox.status, ["queued", "failed"])),
     db.select({ path: t.pageViews.path, n: sum(t.pageViews.views).mapWith(Number) }).from(t.pageViews).where(and(gte(t.pageViews.day, since), like(t.pageViews.path, "/click/%"))).groupBy(t.pageViews.path),
@@ -37,12 +38,12 @@ export default async function Overview({ searchParams }: { searchParams: Promise
         {denied && <p role="alert" className="rounded-md bg-[#fbeceb] px-4 py-3 font-semibold text-danger">Your role does not include that page.</p>}
         {can(me.role, "system") && !mailProvider() && <p className="rounded-md bg-[#fbf6ea] px-4 py-3"><strong className="font-semibold">Email is not connected.</strong> Every enquiry is saved here, but {queue[0].n} messages are waiting to be sent. See the deployment guide.</p>}
         {leads && <>
-          <ul className="grid gap-px overflow-hidden rounded-lg border bg-line sm:grid-cols-2 xl:grid-cols-5">{Object.entries(enquiryStatuses).map(([k, v]) => <li key={k} className="bg-white"><Link href={`/admin/enquiries?status=${k}`} className="flex items-baseline justify-between gap-3 px-4 py-3.5 hover:bg-sky"><span className="text-[.97rem]">{v}</span><strong className="text-xl font-semibold">{statuses[k] ?? 0}</strong></Link></li>)}</ul>
+          <ul className="grid gap-px overflow-hidden rounded-lg border bg-line sm:grid-cols-2 xl:grid-cols-4">{Object.entries(enquiryStatuses).map(([k, v]) => <li key={k} className="bg-white"><Link href={`/admin/enquiries?status=${k}`} className="flex items-baseline justify-between gap-3 px-4 py-3.5 hover:bg-sky"><span className="text-[.97rem]">{v}</span><strong className="text-xl font-semibold">{statuses[k] ?? 0}</strong></Link></li>)}</ul>
           <div className="grid gap-6 xl:grid-cols-2">
-            <Card title="Follow up today">{due.length ? <ul>{due.map((d) => <li key={d.id} className="border-b last:border-0"><Link href={`/admin/enquiries/${d.id}`} className="flex justify-between py-2.5 hover:text-blue"><span className="font-semibold">{d.name}</span><span className="text-slate">{formatDate(d.on)}</span></Link></li>)}</ul> : <p className="text-slate">Nothing is due.</p>}</Card>
+            <Card title="Follow up today">{due.length ? <ul>{due.map((d) => <li key={d.id} className="border-b last:border-0"><Link href={`/admin/enquiries/${d.id}`} className="flex justify-between py-2.5 hover:text-blue"><span className="font-semibold">{d.name}</span><span className={d.on! < indianDay() ? "font-semibold text-danger" : "text-slate"}>{d.on! < indianDay() ? `Late, ${formatDate(d.on)}` : "Today"}</span></Link></li>)}<li className="pt-3"><Link href="/admin/enquiries?due=1" className="font-semibold text-blue underline">See everyone who is due</Link></li></ul> : <p className="text-slate">Nothing is due.</p>}</Card>
             <Card title="Next consultations">{next.length ? <ul>{next.map((d) => <li key={d.id} className="border-b last:border-0"><Link href={`/admin/enquiries/${d.enquiryId}`} className="flex flex-wrap justify-between gap-x-4 py-2.5 hover:text-blue"><span className="font-semibold">{d.name}</span><span className="text-slate">{formatDateTime(d.at)}, {d.mode}</span></Link></li>)}</ul> : <p className="text-slate">None are scheduled.</p>}</Card>
           </div>
-          <Table head={["Latest enquiries", "Type", "Destination", "Status", "Received"]} empty="Enquiries from the website will appear here.">{latest.map((e) => <tr key={e.id}><td><Link href={`/admin/enquiries/${e.id}`} className="font-semibold text-blue hover:underline">{e.name}</Link></td><td>{enquiryKinds[e.kind as keyof typeof enquiryKinds]}</td><td>{e.destination || "Not given"}</td><td>{enquiryStatuses[e.status]}</td><td className="whitespace-nowrap">{formatDateTime(e.createdAt)}</td></tr>)}</Table>
+          <Table head={["Latest enquiries", "Type", "Destination", "Status", "Received"]} empty="Enquiries from the website will appear here.">{latest.map((e) => <tr key={e.id}><td><Link href={`/admin/enquiries/${e.id}`} className="font-semibold text-blue hover:underline">{e.name}</Link></td><td>{leadKinds[e.kind as keyof typeof leadKinds]}</td><td>{e.destination || "Not given"}</td><td>{enquiryStatuses[e.status]}</td><td className="whitespace-nowrap">{formatDateTime(e.createdAt)}</td></tr>)}</Table>
         </>}
         <div className="grid gap-6 xl:grid-cols-2">
           {leads && <Card title="Enquiries, last 30 days"><Bars data={series(perDay)} unit="enquiries" /></Card>}

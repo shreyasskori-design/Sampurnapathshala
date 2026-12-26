@@ -36,6 +36,8 @@ Updated 25 December 2026
 
 - Marketing started on 26 December 2026: see `MARKETING_PLAN.md`. Countries with 8 or more universities have a list page at `/destinations/<country>/universities`. `src/lib/indexnow.ts` tells Bing about changed pages.
 
+- Lead pipeline, follow-up dates, sources, sign-up target and optional emails to students: see `LEAD_FOLLOW_UP.md`. Emails to students are off until Shreyas switches them on.
+
 ## Decisions needed
 
 1. Google Search Console: done on 26 December 2026, verified through the existing DNS record, sitemap submitted.
