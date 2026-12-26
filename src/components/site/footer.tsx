@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { bengaluruPages } from "@/content/bengaluru-pages";
 import { COMPANY_NAME, MAIN_DESTINATIONS, fullAddress, telHref, type Settings } from "@/lib/site";
 import { CookieSettings, WhatsAppLink } from "./client-extras";
 import { ConsultButton } from "./consult";
@@ -11,7 +12,7 @@ export function Footer({ countries, lists, company, services, legal, stories }: 
     ["Explore", [["Universities", "/universities"], ["Courses", "/courses"], ["Scholarships", "/scholarships"], ["Guides", "/blog"], ["Events", "/events"]]],
     ["University lists", lists.map((c) => [`Universities in ${c.name}`, `/destinations/${c.slug}/universities`])],
     ["Services", services.map((s) => [s.name, `/services#${s.slug}`])],
-    ["Company", [["About us", "/about"], ["All services", "/services"], ...(stories ? [["Student stories", "/student-stories"] as [string, string]] : []), ["Our process", "/journey"], ["Study abroad consultants in Bangalore", "/study-abroad-consultants-bangalore"], ["Contact", "/contact"]]],
+    ["Company", [["About us", "/about"], ["All services", "/services"], ...(stories ? [["Student stories", "/student-stories"] as [string, string]] : []), ["Our process", "/journey"], ["Study abroad consultants in Bangalore", "/study-abroad-consultants-bangalore"], ...bengaluruPages.map((p) => [p.title, p.path] as [string, string]), ["Contact", "/contact"]]],
   ];
   const social = (["instagram", "facebook", "linkedin", "youtube"] as const).filter((k) => company[k]);
   return (

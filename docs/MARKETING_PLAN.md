@@ -35,6 +35,14 @@ Chosen on 26 December 2026 from Google's own search suggestions for India and a 
 9. A master's in the UK without IELTS: which proof universities and the visa accept.
 10. Which country suits a master's in computer science.
 
+Order set on 26 December, by deadline and by demand: the UCAS date of 13 January (publish by 30 December), then 1, 2, 3, 8, 4, 6, 9, 7, 10. Topic 5 waits for Shreyas's answer on fees. Link every Germany post to `/study-in-germany-consultants-bangalore` and every UK post to `/study-in-uk-consultants-bangalore`.
+
+## Pages for Bengaluru
+
+`src/content/bengaluru-pages.ts` holds the Germany and UK pages. They carry only the local steps and the order to do them in; the country pages hold the rest. When a date there passes (dMAT 4 January and 1 March, UCAS 13 January), correct the page the same day and check its sources again. Add a country only when we have something local to say about it. No separate pages for areas of the city.
+
+`/review` opens the Google review form. Ask every past student, not only the happy ones, and never offer anything in return.
+
 ## Links we share
 
 Every link in a social post, bio, message, QR code or advertisement carries `utm_source`, `utm_medium` and `utm_campaign`, in lower case with hyphens. Example: `?utm_source=instagram&utm_medium=bio&utm_campaign=jan-2027`. The enquiry then shows where the student came from.
