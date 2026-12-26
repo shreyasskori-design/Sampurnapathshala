@@ -21,7 +21,7 @@ export const defaultSettings = {
     mapQuery: "140C, 8th Main, Canara Bank Layout, Vidyaranyapura Post, Bengaluru 560097",
     instagram: "https://www.instagram.com/sampathshala/",
     facebook: "https://www.facebook.com/Sampathshala/",
-    linkedin: "https://in.linkedin.com/company/sampurna-pathshala",
+    linkedin: "https://www.linkedin.com/company/sampurnapathshala",
     youtube: "",
   },
   home: {
