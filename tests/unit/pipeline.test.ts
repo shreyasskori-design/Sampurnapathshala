@@ -59,5 +59,6 @@ describe("messages to students", () => {
   const l = { name: "Asha Rao", reference: "SP-TEST", destination: "Germany", course: "", intake: "Not decided" };
   const all = [...enquiryEmails(l, "/destinations/germany"), ...nurtureEmails(l)].flatMap((m) => [m.subject, m.heading, ...m.paragraphs]).concat((Object.keys(enquiryStatuses) as EnquiryStatus[]).flatMap((s) => whatsAppMessages(l, s, true).map((m) => m.text)));
   it("promises nothing", () => { for (const x of all) expect(x).not.toMatch(/guarantee|100%|assured|sure shot/i); });
+  it("names countries as people say them", () => expect(whatsAppMessages({ ...l, destination: "United Kingdom" }, "new")[0].text).toContain("studying in the United Kingdom"));
   it("leaves out a destination or intake that is not decided", () => { expect(JSON.stringify(enquiryEmails({ ...l, destination: "Not decided" }, ""))).not.toContain("Not decided"); expect(JSON.stringify(nurtureEmails(l))).not.toContain("Not decided"); });
 });

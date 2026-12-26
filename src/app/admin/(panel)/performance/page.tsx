@@ -48,9 +48,9 @@ export default async function Performance({ searchParams }: { searchParams: Prom
           </div>
           <div className="relative mt-5 h-3 rounded-full bg-sky" aria-hidden="true"><div className="h-full rounded-full bg-blue" style={{ width: `${Math.min(100, (r.target.signups / Math.max(1, r.target.goal)) * 100)}%` }} /><span className="absolute -top-1 h-5 w-0.5 bg-navy" style={{ left: `${Math.min(99.5, (r.target.expected / Math.max(1, r.target.goal)) * 100)}%` }} /></div>
           <p className="mt-4">The plan expects {one(r.target.expected)} by today, shown by the dark line. {r.target.daysLeft} days are left until {formatDate(targets.deadline)}.{r.target.left > 0 && r.target.perMonth !== null && ` Reaching the target needs about ${one(r.target.perMonth)} sign-ups a month from now on.`}</p>
+          <p className="mt-4 border-t pt-4"><strong className="font-semibold">{n(r.travelled)} of {n(targets.sentGoal)}</strong> students have travelled to study abroad. The goal is for {formatDate(targets.sentDeadline)}.</p>
         </Card>
         <ul className="grid gap-px overflow-hidden rounded-lg border bg-line sm:grid-cols-2 xl:grid-cols-4">
-          <Stat label="Travelled to study abroad" value={`${n(r.travelled)} of ${n(targets.sentGoal)}`} note={`Goal for ${formatDate(targets.sentDeadline)}`} />
           <Stat label="Waiting for a first contact" value={n(r.care.waiting)} />
           <Stat label="Late follow-ups" value={n(r.care.late)} />
           <Stat label="Usual time to first contact" value={r.care.medianHours === null ? "–" : `${one(r.care.medianHours)} hours`} note="Half of students waited less" />

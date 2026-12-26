@@ -173,7 +173,7 @@ try {
       await p.goto(`${base}/admin/enquiries/${eid}`); await p.getByLabel(/^Travelled on/).fill("2026-12-25"); await p.getByRole("button", { name: "Save sign-up" }).click(); await p.getByText("Add the sign-up date first").waitFor();
       await p.goto(`${base}/admin/enquiries/${eid}`); await p.getByLabel(/^Travelled on/).fill("2026-12-26"); await p.getByRole("button", { name: "Save sign-up" }).click(); await p.getByText("Travelled to study on 26 December 2026").waitFor(); equal((await one("select travelled_on d from enquiries where id=?", [eid])).d, "2026-12-26");
       await p.getByLabel("Wants to start").selectOption(`September ${year}`); await p.getByRole("button", { name: "Save progress" }).click(); await p.getByText(`Start month: May ${year} → September ${year}`).waitFor(); equal((await one("select intake i from enquiries where id=?", [eid])).i, `September ${year}`);
-      await p.goto(`${base}/admin/performance`); return (await p.getByText("1 of 120").count()) === 1;
+      await p.goto(`${base}/admin/performance`); return (await p.getByText("1 of 120", { exact: true }).count()) === 1;
     });
     await check("Leads", "Staff add a lead by hand, a repeated number is noticed, and one press logs a call", async () => {
       const fill = async () => { await p.goto(`${base}/admin/enquiries/new`); await p.getByLabel("Student's name").fill("Walk In"); await p.getByLabel("Mobile number").fill("98000 00077"); await p.getByLabel("Where they heard of us").selectOption("walk_in"); await p.getByLabel(/asked us to contact them/).check(); await p.getByRole("button", { name: "Add this lead" }).click(); };

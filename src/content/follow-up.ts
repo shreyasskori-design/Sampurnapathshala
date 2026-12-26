@@ -8,7 +8,7 @@ import type { EnquiryStatus } from "@/lib/site";
 export type Lead = { name: string; reference: string; destination: string; course: string; intake: string };
 type Email = { key: string; day: number; subject: string; heading: string; paragraphs: string[]; button: { label: string; path: string } };
 const first = (l: Lead) => l.name.split(" ")[0];
-const place = (l: Lead) => (l.destination && !/not (decided|sure)/i.test(l.destination) ? l.destination : "");
+const place = (l: Lead) => (l.destination && !/not (decided|sure)/i.test(l.destination) ? l.destination.replace(/^(United|Netherlands)/, "the $1") : "");
 
 /** To students who sent an enquiry and have not been reached. Covered by their consent to be answered. */
 export const enquiryEmails = (l: Lead, countryPath: string): Email[] => [
