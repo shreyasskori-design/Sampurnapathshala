@@ -30,3 +30,4 @@ Shreyas asked on 26 December 2026 for two posts a day, written from current rese
 
 - Remove or correct posts when a deadline passes or a rule changes. Editing the file updates the live post. This overwrites changes made to that post in the dashboard.
 - Check Search Console monthly which searches bring visitors and choose topics from that.
+- Read the live official page as well as its PDFs, and look for its "last updated" date. PDFs are often older: the dMAT list from June 2026 had been replaced by the web page.
