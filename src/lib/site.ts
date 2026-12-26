@@ -61,7 +61,7 @@ export const defaultSettings = {
     ],
     commitments: [
       "Tell you which services our own team provides and which we provide with a partner",
-      "Tell you about any fee in writing before you agree to it",
+      "Charge students nothing for our service, and tell you which outside costs to expect",
       "Never promise admission, a scholarship, a visa or a job",
       "Never submit a false or altered document",
       "Keep your personal information private, and delete it when you ask, as the law allows",
