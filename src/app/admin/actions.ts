@@ -4,20 +4,21 @@ import { and, eq, like as startsWith } from "drizzle-orm";
 import { refresh, updateTag } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import sharp from "sharp";
 import { z } from "zod";
 import { db, errorCode, t, transaction, type Tx } from "@/db";
 import { parseForm, publishingRules, type Errors } from "@/lib/admin/parse";
 import { resources, settingGroups } from "@/lib/admin/resources";
-import { audit, can, createSession, destroySession, endSessions, requireUser, type Role } from "@/lib/auth";
-import { mailProvider, processOutbox } from "@/lib/email";
+import { audit, can, createSession, destroySession, endSessions, makeResetToken, readResetToken, requireUser, RESET_MINUTES, type Role } from "@/lib/auth";
+import { mailProvider, processOutbox, sendNow } from "@/lib/email";
 import { hashPassword, passwordProblem, verifyPassword } from "@/lib/password";
 import { figureMetrics } from "@/lib/performance";
 import { channels, likelihoods, lostReasons, milestonesFor, nextFollowUp } from "@/lib/pipeline";
 import { makeReference } from "@/lib/reference";
 import { clientIp, logError, rateLimit } from "@/lib/security";
 import { normalisePhone } from "@/lib/forms";
-import { enquiryStatuses, formatDate, indianDay, marketingText, type EnquiryStatus } from "@/lib/site";
+import { enquiryStatuses, formatDate, indianDay, marketingText, SITE_URL, type EnquiryStatus } from "@/lib/site";
 
 export type FormState = { ok?: boolean; message?: string; errors?: Errors } | null;
 const id = (form: FormData, name = "id") => z.coerce.number().int().positive().parse(form.get(name));
@@ -41,6 +42,42 @@ export async function signIn(_: FormState, form: FormData): Promise<FormState> {
   await createSession(user.id);
   await audit(user.id, "Signed in");
   redirect(user.mustChangePassword ? "/admin/account?first=1" : "/admin");
+}
+/** Emails a reset link. The answer is the same for every address, so nobody can find out who has an account. */
+export async function requestReset(_: FormState, form: FormData): Promise<FormState> {
+  if (!mailProvider()) return { message: "Reset emails are not switched on yet. Please ask an owner." };
+  const email = z.email().safeParse(text(form, "email", 200).toLowerCase());
+  if (!email.success) return { errors: { email: "Enter a valid email" } };
+  const [byIp, byEmail] = await Promise.all([rateLimit("reset-ip", clientIp(await headers()), 10, 3600), rateLimit("reset-email", email.data, 3, 3600)]);
+  if (!byIp || !byEmail) return { message: "Too many requests. Please wait an hour and try again." };
+  after(async () => {
+    try {
+      const [user] = await db.select().from(t.users).where(and(eq(t.users.email, email.data), eq(t.users.active, true)));
+      if (!user) return;
+      await sendNow({
+        to: user.email, subject: "Reset your staff password", heading: "Choose a new password",
+        paragraphs: [`Someone asked to reset the password for your staff account. The link works once, for ${RESET_MINUTES} minutes.`, "If it was not you, ignore this email. Your password stays the same."],
+        button: { label: "Choose a new password", url: `${SITE_URL}/admin/login/reset?token=${makeResetToken(user)}` },
+      });
+      await audit(user.id, "Sent a password reset link", user.email);
+    } catch (error) { await logError("password-reset", error); }
+  });
+  return { ok: true, message: `If that email has an account, a link is on its way. It works for ${RESET_MINUTES} minutes. Check the spam folder too.` };
+}
+export async function setPasswordByLink(_: FormState, form: FormData): Promise<FormState> {
+  if (!(await rateLimit("reset-use-ip", clientIp(await headers()), 20, 900))) return { message: "Too many attempts. Please wait 15 minutes." };
+  const next = String(form.get("next") ?? "");
+  const problem = passwordProblem(next);
+  if (problem) return { errors: { next: problem } };
+  if (next !== form.get("again")) return { errors: { again: "The two passwords differ" } };
+  const user = await readResetToken(text(form, "token", 200));
+  if (!user) return { message: "This link has been used or is too old. Please ask for a new one." };
+  // Matching the old hash as well means that two requests with one link cannot both succeed.
+  const [saved] = await db.update(t.users).set({ passwordHash: await hashPassword(next), mustChangePassword: false }).where(and(eq(t.users.id, user.id), eq(t.users.passwordHash, user.passwordHash)));
+  if (!saved.affectedRows) return { message: "This link has been used or is too old. Please ask for a new one." };
+  await endSessions(user.id);
+  await audit(user.id, "Reset own password by email link");
+  redirect("/admin/login?reset=1");
 }
 export async function signOut() {
   await destroySession();

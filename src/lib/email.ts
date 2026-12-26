@@ -47,7 +47,7 @@ export async function queueEmail(tx: Tx, m: Message, options: { dedupeKey?: stri
 export const mailProvider = () =>
   process.env.RESEND_API_KEY ? "resend" : process.env.SMTP_HOST && (!process.env.SMTP_USER || process.env.SMTP_PASSWORD) ? "smtp" : null;
 
-async function deliver(m: typeof t.emailOutbox.$inferSelect) {
+async function deliver(m: Pick<typeof t.emailOutbox.$inferSelect, "id" | "createdAt" | "recipient" | "replyTo" | "subject" | "html" | "text">) {
   const from = process.env.MAIL_FROM ?? "Sampurna Pathshala <info@sampurnapathshala.com>";
   if (process.env.RESEND_API_KEY) {
     const response = await fetch("https://api.resend.com/emails", {
@@ -66,6 +66,9 @@ async function deliver(m: typeof t.emailOutbox.$inferSelect) {
   });
   await transport.sendMail({ from, to: m.recipient, replyTo: m.replyTo ?? undefined, subject: m.subject, html: m.html, text: m.text });
 }
+
+/** Sends at once and keeps no copy, for messages that hold a private link. */
+export const sendNow = (m: Message) => deliver({ id: 0, createdAt: new Date(), recipient: m.to, replyTo: m.replyTo ?? null, subject: m.subject, ...renderEmail(m) });
 
 /** Sends due messages. Each row is claimed first so two workers never send the same one. */
 export async function processOutbox(limit = 20) {

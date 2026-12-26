@@ -1,10 +1,11 @@
 import "server-only";
-import { createHash, randomBytes } from "node:crypto";
+import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { and, eq, gt, lt, ne } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { db, t } from "@/db";
+import { appSecret } from "./security";
 
 const COOKIE = process.env.NODE_ENV === "production" ? "__Host-sp_session" : "sp_session";
 const SESSION_HOURS = 12;
@@ -63,4 +64,24 @@ export async function requireUser(permission?: Permission, allowPasswordChange =
 
 export async function audit(userId: number | null, action: string, target = "") {
   await db.insert(t.auditLog).values({ userId, action, target: target.slice(0, 300) });
+}
+
+/* ---------- Reset links ---------- */
+export const RESET_MINUTES = 30;
+/** The old password hash is part of the signature, so a link stops working once it, or any other password change, has been used. */
+const signReset = (userId: number, expires: number, passwordHash: string) =>
+  createHmac("sha256", appSecret()).update(`password-reset:${userId}:${expires}:${passwordHash}`).digest();
+
+export function makeResetToken(user: { id: number; passwordHash: string }) {
+  const expires = Date.now() + RESET_MINUTES * 60_000;
+  return `${user.id}.${expires}.${signReset(user.id, expires, user.passwordHash).toString("base64url")}`;
+}
+
+/** The active account a link belongs to, or null when the link is wrong, used or too old. */
+export async function readResetToken(token: string) {
+  const [, userId, expires, signature] = /^(\d{1,9})\.(\d{13})\.([\w-]{43})$/.exec(token) ?? [];
+  if (!userId || Number(expires) < Date.now()) return null;
+  const [user] = await db.select({ id: t.users.id, passwordHash: t.users.passwordHash }).from(t.users).where(and(eq(t.users.id, Number(userId)), eq(t.users.active, true)));
+  if (!user || !timingSafeEqual(Buffer.from(signature, "base64url"), signReset(user.id, Number(expires), user.passwordHash))) return null;
+  return user;
 }
