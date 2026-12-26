@@ -66,7 +66,7 @@ try {
     await f.getByLabel("Full name").fill("Asha Test"); await f.getByLabel("Mobile number").fill("98765 43210"); await f.getByLabel("Email address").fill(email);
     await f.getByRole("checkbox").first().check(); return f;
   };
-  const slugs = async (table: string) => ((await db.query(`select slug from ${table} where published`))[0] as Row[]).map((r) => r.slug as string);
+  const slugs = async (table: string) => ((await db.query(`select slug from ${table} where published${table === "articles" ? " and published_at <= utc_timestamp()" : ""}`))[0] as Row[]).map((r) => r.slug as string);
 
   /* ---------------------------------------------------------------- forms */
   const forms = async () => {
@@ -245,6 +245,7 @@ try {
     await db.query("insert into events (slug,title,kind,summary,body,starts_at,mode,published) values ('e2e-open-day','E2E open day','University webinar','A test event that checks how an event page is drawn, described and listed.','Details.',utc_timestamp()+interval 9 day,'online',true)");
     await db.query("insert into testimonials (name,quote,permission_on_file,published) values ('With Permission','Shown.',true,true),('No Permission','Hidden words.',false,true)");
     const fixed = ["/", "/about", "/destinations", "/universities", "/courses", "/services", "/journey", "/scholarships", "/blog", "/events", "/student-stories", "/photo-credits", "/contact", "/consultation", "/study-abroad-consultants-bangalore", ...["privacy-policy", "terms-and-conditions", "cookie-policy", "disclaimer", "refund-and-cancellation-policy", "data-protection-and-consent"].map((s) => `/legal/${s}`)];
+    await check("Pages", "A post dated in the future stays hidden", async () => { await db.query("insert into articles (slug,title,category,excerpt,body,published,published_at) values ('e2e-future','Future post','Careers','Later.','Later.',true,utc_timestamp()+interval 1 day)"); return equal((await fetch(`${base}/blog/e2e-future`)).status, 404); });
     const all = [...fixed, ...(await slugs("countries")).map((s) => `/destinations/${s}`), ...["united-states", "germany", "singapore"].map((s) => `/destinations/${s}/universities`), ...(await slugs("courses")).map((s) => `/courses/${s}`), ...(await slugs("articles")).map((s) => `/blog/${s}`), ...(await slugs("universities")).map((s) => `/universities/${s}`), "/events/e2e-open-day"];
     const html = new Map<string, string>();
     await check("Pages", "Every public page answers 200", async () => { for (let i = 0; i < all.length; i += 8) await Promise.all(all.slice(i, i + 8).map(async (path) => { const r = await fetch(base + path); equal(r.status, 200, path); html.set(path, await r.text()); })); return `${all.length} pages`; });

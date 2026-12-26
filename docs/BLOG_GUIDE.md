@@ -14,6 +14,8 @@ Shreyas asked on 26 December 2026 for two posts a day, written from current rese
 6. Write one Markdown file per post, named after the main search phrase. Copy the top section of an existing post.
 7. Run `npx vitest run`, `npx tsc --noEmit` and `npx eslint .`. Commit and push to `main`. The site redeploys and publishes the posts by itself in a few minutes.
 
+A post can be pushed the evening before. With `published` set to the next morning, for example `2026-12-27T06:30:00+05:30`, it stays hidden until then and appears within about 10 minutes, without a restart.
+
 ## Standard
 
 - Answer the question in the first few lines. Then give details, a table where it helps, and what to do next.
