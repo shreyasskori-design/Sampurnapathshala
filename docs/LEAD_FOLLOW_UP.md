@@ -27,6 +27,21 @@ How the dashboard makes sure that no student is forgotten, and how results are m
 
 **Signed up for our services on** is separate from the stage. It is the day the student formally agreed, and it is what counts towards the target of 100.
 
+**Travelled on** is the day they left to study abroad. It comes months later and is counted separately, towards the goal of 120 by December 2027.
+
+## Start month
+
+The list shows when each student wants to start, and can be filtered by it. Change it under **Progress** when a student's plan changes. The Performance page counts leads, sign-ups and departures for each start month.
+
+UK starts in May have the least time, so the dashboard marks them:
+
+| Mark | When | What to do |
+|---|---|---|
+| Call today | A new UK May lead, until 20 February | Call the same day. A complete application should go out by 28 February. |
+| Offer September | A UK May lead after 20 February, with no application started | Suggest September. A WhatsApp message is ready on the student's page. |
+
+Only some UK universities start in May. These are our planning dates, so check the course's own page.
+
 Rules are in `src/lib/pipeline.ts`. Moving a lead back clears later milestone dates, so a wrong click does not stay in the reports.
 
 ## Source of each lead

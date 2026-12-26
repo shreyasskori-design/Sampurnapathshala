@@ -3,7 +3,7 @@ import { like, t } from "@/db";
 import { channels, closedStatuses } from "@/lib/pipeline";
 import { enquiryStatuses, indianDay, leadKinds, type EnquiryStatus } from "@/lib/site";
 
-export type LeadFilters = Partial<Record<"q" | "status" | "kind" | "from" | "to" | "assigned" | "channel" | "due" | "page", string>>;
+export type LeadFilters = Partial<Record<"q" | "status" | "kind" | "from" | "to" | "assigned" | "channel" | "intake" | "due" | "page", string>>;
 const day = (v?: string) => (v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(`${v}T00:00:00+05:30`) : null);
 
 /** Shared by the list and the CSV export, so both always show the same people. */
@@ -19,6 +19,7 @@ export function leadWhere(f: LeadFilters): SQL | undefined {
   if (f.assigned === "none") parts.push(isNull(t.enquiries.assignedTo));
   else if (f.assigned && /^\d{1,9}$/.test(f.assigned)) parts.push(eq(t.enquiries.assignedTo, Number(f.assigned)));
   if (f.channel && Object.hasOwn(channels, f.channel)) parts.push(eq(t.enquiries.channel, f.channel));
+  if (f.intake) parts.push(eq(t.enquiries.intake, f.intake.slice(0, 80)));
   if (f.due) parts.push(lte(t.enquiries.followUpOn, indianDay()), notInArray(t.enquiries.status, closedStatuses));
   const from = day(f.from), to = day(f.to);
   if (from) parts.push(gte(t.enquiries.createdAt, from));

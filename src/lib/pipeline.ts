@@ -42,6 +42,25 @@ export function firstFollowUp(at = new Date()) {
   return addDays(india.toISOString().slice(0, 10), india.getUTCHours() >= 18 ? 1 : 0);
 }
 
+const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+/** "May 2027" as 2027-05, so that start months sort by date. Anything else is null. */
+export function startMonth(intake: string) {
+  const [, name, year] = /^([A-Z][a-z]+) (20\d{2})$/.exec(intake.trim()) ?? [];
+  const m = monthNames.indexOf(name) + 1;
+  return m ? `${year}-${String(m).padStart(2, "0")}` : null;
+}
+
+/**
+ * The shortest race in the year. Complete UK applications for May should go out by 28 February, so a new lead is called the
+ * same day until 20 February, and is offered September after that. These are our planning dates, not a university's deadline.
+ */
+export function startAdvice(l: { destination: string; intake: string; status: EnquiryStatus; attemptedAt: Date | null; appliedAt: Date | null }, today = indianDay()): "call_today" | "offer_september" | null {
+  const start = startMonth(l.intake);
+  if (!start?.endsWith("-05") || !/united kingdom|\buk\b/i.test(l.destination) || !isOpen(l.status) || l.appliedAt) return null;
+  if (today > `${start.slice(0, 4)}-02-20`) return "offer_september";
+  return l.attemptedAt ? null : "call_today";
+}
+
 export const lostReasons = {
   no_reply: "Never replied", not_ready: "Not ready yet", budget: "Budget", eligibility: "Not eligible", competitor: "Chose another consultancy",
   plans_changed: "No longer going abroad", wrong_number: "Wrong number or not a student", duplicate: "Duplicate", other: "Other",

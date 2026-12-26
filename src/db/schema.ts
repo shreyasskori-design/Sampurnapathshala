@@ -329,6 +329,8 @@ export const enquiries = mysqlTable("enquiries", {
   lostReason: varchar("lost_reason", { length: 30 }).notNull().default(""),
   // The day the student agreed to use our services. This is what counts towards the company's target.
   signedUpOn: day("signed_up_on"),
+  // The day they left to study abroad. Counted separately, because it comes months after signing up.
+  travelledOn: day("travelled_on"),
   expectedInr: int("expected_inr"),
   receivedInr: int("received_inr"),
   // First time each stage was reached. See src/lib/pipeline.ts.

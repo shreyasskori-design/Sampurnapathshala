@@ -74,7 +74,7 @@ export const defaultSettings = {
   automation: { dailyReminder: true, enquiryFollowUp: false, nurture: false },
   // The realistic scenario of the growth plan of 26 December 2026. These are planning assumptions, not forecasts.
   targets: {
-    goal: 100, deadline: "2027-06-30",
+    goal: 100, deadline: "2027-06-30", sentGoal: 120, sentDeadline: "2027-12-31",
     months: [
       { month: "2026-12", leads: "4", qualified: "2", counselled: "1", applied: "0", signups: "0" },
       { month: "2027-01", leads: "76", qualified: "34", counselled: "19", applied: "1", signups: "1" },

@@ -107,6 +107,7 @@ async function moveLead(tx: Tx, enquiryId: number, userId: number, status: Enqui
   const followUpOn = nextFollowUp(status, chosen === undefined ? before.followUpOn : chosen, changed);
   await tx.update(t.enquiries).set({ ...extra, ...(changed ? milestonesFor(before, status) : {}), status, followUpOn, updatedAt: new Date() }).where(eq(t.enquiries.id, enquiryId));
   if (changed) await tx.insert(t.enquiryNotes).values({ enquiryId, userId, kind: "status", body: `${enquiryStatuses[before.status]} → ${enquiryStatuses[status]}` });
+  if (extra.intake !== undefined && extra.intake !== before.intake) await tx.insert(t.enquiryNotes).values({ enquiryId, userId, kind: "status", body: `Start month: ${before.intake || "not known"} → ${extra.intake || "not known"}` });
   return { before, followUpOn };
 }
 const isoDay = (form: FormData, name: string) => (/^\d{4}-\d{2}-\d{2}$/.test(text(form, name)) && !Number.isNaN(Date.parse(text(form, name))) ? text(form, name) : null);
@@ -125,7 +126,8 @@ export async function updateEnquiry(_: FormState, form: FormData): Promise<FormS
   if (status === "closed" && !Object.hasOwn(lostReasons, lostReason)) return { message: "Choose why this lead was lost. It shows us what to fix." };
   const likelihood = Object.hasOwn(likelihoods, text(form, "likelihood")) ? text(form, "likelihood") : "";
   const assignedTo = form.get("assignedTo") ? id(form, "assignedTo") : null;
-  const moved = await transaction((tx) => moveLead(tx, enquiryId, me.id, status, isoDay(form, "followUpOn"), { lostReason, likelihood, assignedTo }));
+  const intake = text(form, "intake", 80);
+  const moved = await transaction((tx) => moveLead(tx, enquiryId, me.id, status, isoDay(form, "followUpOn"), { lostReason, likelihood, assignedTo, intake }));
   refresh();
   if (!moved) return { message: "This enquiry no longer exists." };
   return { ok: true, message: moved.followUpOn ? `Saved. Next follow-up: ${formatDate(moved.followUpOn)}` : "Saved" };
@@ -158,11 +160,15 @@ export async function saveOutcome(_: FormState, form: FormData): Promise<FormSta
   if (expectedInr === undefined || receivedInr === undefined) return { message: "Enter amounts in whole rupees." };
   const signedUpOn = isoDay(form, "signedUpOn");
   if (signedUpOn && signedUpOn > indianDay()) return { message: "The sign-up date is in the future." };
+  const travelledOn = isoDay(form, "travelledOn");
+  if (travelledOn && travelledOn > indianDay()) return { message: "The travel date is in the future. Add it once the student has left." };
+  if (travelledOn && (!signedUpOn || travelledOn < signedUpOn)) return { message: "Add the sign-up date first. It cannot be later than the travel date." };
   const found = await transaction(async (tx) => {
-    const [before] = await tx.select({ on: t.enquiries.signedUpOn }).from(t.enquiries).where(eq(t.enquiries.id, enquiryId)).for("update");
+    const [before] = await tx.select({ on: t.enquiries.signedUpOn, left: t.enquiries.travelledOn }).from(t.enquiries).where(eq(t.enquiries.id, enquiryId)).for("update");
     if (!before) return false;
-    await tx.update(t.enquiries).set({ channel, expectedInr, receivedInr, signedUpOn, updatedAt: new Date() }).where(eq(t.enquiries.id, enquiryId));
+    await tx.update(t.enquiries).set({ channel, expectedInr, receivedInr, signedUpOn, travelledOn, updatedAt: new Date() }).where(eq(t.enquiries.id, enquiryId));
     if (before.on !== signedUpOn) await tx.insert(t.enquiryNotes).values({ enquiryId, userId: me.id, kind: "status", body: signedUpOn ? `Signed up for our services on ${formatDate(signedUpOn)}` : "Sign-up date removed" });
+    if (before.left !== travelledOn) await tx.insert(t.enquiryNotes).values({ enquiryId, userId: me.id, kind: "status", body: travelledOn ? `Travelled to study on ${formatDate(travelledOn)}` : "Travel date removed" });
     return true;
   });
   refresh();
