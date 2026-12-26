@@ -35,6 +35,7 @@ npm run dev                     # http://localhost:3000, dashboard at /admin
 | [Deployment guide](docs/DEPLOYMENT_GUIDE.md) | Going live, step by step |
 | [Environment variables](docs/ENVIRONMENT_VARIABLES.md) | Every setting |
 | [Testing report](docs/TESTING_REPORT.md) | What was tested and what was not |
+| [Lead follow-up](docs/LEAD_FOLLOW_UP.md) | Stages, sources, automatic email and the performance page |
 | [Architecture](docs/PROJECT_ARCHITECTURE.md), [design system](docs/DESIGN_SYSTEM.md), [database](docs/DATABASE_SCHEMA.md) | How it is built |
 
 ## Rules for anyone editing this site

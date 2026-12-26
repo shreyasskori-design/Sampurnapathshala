@@ -287,8 +287,8 @@ export const legalPages = mysqlTable("legal_pages", {
 
 /* ---------- Leads ---------- */
 export const enquiryStatusValues = [
-  "new", "contacted", "counselling_scheduled", "profile_evaluated", "university_shortlisted",
-  "application_initiated", "offer_received", "visa_process", "enrolled", "closed",
+  "new", "contact_attempted", "contacted", "qualified", "counselling_scheduled", "counselling_completed",
+  "application_initiated", "application_submitted", "offer_received", "visa_process", "enrolled", "closed",
 ] as const;
 
 export const enquiries = mysqlTable("enquiries", {
@@ -324,9 +324,25 @@ export const enquiries = mysqlTable("enquiries", {
   marketingConsent: boolean("marketing_consent").notNull().default(false),
   assignedTo: int("assigned_to").references(() => users.id, { onDelete: "set null" }),
   followUpOn: day("follow_up_on"),
+  channel: varchar({ length: 30 }).notNull().default("direct"),
+  likelihood: varchar({ length: 10 }).notNull().default(""),
+  lostReason: varchar("lost_reason", { length: 30 }).notNull().default(""),
+  // The day the student agreed to use our services. This is what counts towards the company's target.
+  signedUpOn: day("signed_up_on"),
+  expectedInr: int("expected_inr"),
+  receivedInr: int("received_inr"),
+  // First time each stage was reached. See src/lib/pipeline.ts.
+  attemptedAt: time("attempted_at"),
+  contactedAt: time("contacted_at"),
+  qualifiedAt: time("qualified_at"),
+  counselledAt: time("counselled_at"),
+  appliedAt: time("applied_at"),
+  submittedAt: time("submitted_at"),
+  offerAt: time("offer_at"),
+  enrolledAt: time("enrolled_at"),
   createdAt: now("created_at"),
   updatedAt: now("updated_at"),
-}, (t) => [index("enquiries_status_idx").on(t.status), index("enquiries_created_idx").on(t.createdAt), index("enquiries_email_idx").on(t.email)]);
+}, (t) => [index("enquiries_status_idx").on(t.status), index("enquiries_created_idx").on(t.createdAt), index("enquiries_email_idx").on(t.email), index("enquiries_follow_up_idx").on(t.followUpOn)]);
 
 export const enquiryNotes = mysqlTable("enquiry_notes", {
   id: id(),
@@ -385,6 +401,13 @@ export const settings = mysqlTable("settings", {
   value: jsonText().notNull(),
   updatedAt: now("updated_at"),
 });
+
+/** Monthly numbers from other platforms, such as advertising spend and followers. */
+export const monthlyFigures = mysqlTable("monthly_figures", {
+  month: varchar({ length: 7 }).notNull(),
+  metric: varchar({ length: 60 }).notNull(),
+  value: int().notNull(),
+}, (t) => [primaryKey({ columns: [t.month, t.metric] })]);
 
 export const media = mysqlTable("media", {
   id: varchar({ length: 36 }).primaryKey().$defaultFn(() => crypto.randomUUID()),

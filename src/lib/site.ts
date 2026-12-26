@@ -70,6 +70,21 @@ export const defaultSettings = {
   founder: { name: "", title: "", photoUrl: "", biography: "", background: "", message: "", published: false },
   popup: { delayed: true, delaySeconds: 60, exitIntent: true },
   legal: { grievanceContact: "", effectiveDate: "" },
+  // Emails to students stay off until the company has read them and switched them on.
+  automation: { dailyReminder: true, enquiryFollowUp: false, nurture: false },
+  // The realistic scenario of the growth plan of 26 December 2026. These are planning assumptions, not forecasts.
+  targets: {
+    goal: 100, deadline: "2027-06-30",
+    months: [
+      { month: "2026-12", leads: "4", qualified: "2", counselled: "1", applied: "0", signups: "0" },
+      { month: "2027-01", leads: "109", qualified: "47", counselled: "26", applied: "1", signups: "2" },
+      { month: "2027-02", leads: "317", qualified: "128", counselled: "70", applied: "3", signups: "6" },
+      { month: "2027-03", leads: "566", qualified: "228", counselled: "126", applied: "9", signups: "13" },
+      { month: "2027-04", leads: "700", qualified: "284", counselled: "156", applied: "17", signups: "21" },
+      { month: "2027-05", leads: "729", qualified: "298", counselled: "164", applied: "24", signups: "28" },
+      { month: "2027-06", leads: "438", qualified: "186", counselled: "102", applied: "26", signups: "28" },
+    ],
+  },
 };
 export type Settings = typeof defaultSettings;
 export type SettingsKey = keyof Settings;
@@ -146,17 +161,22 @@ export const enquiryKinds = {
   callback: "Callback request",
 } as const;
 
+/** Public forms may only send the types above. Staff can also add a lead by hand. */
+export const leadKinds = { ...enquiryKinds, staff: "Added by staff" } as const;
+
 export const enquiryStatuses = {
-  new: "New enquiry",
+  new: "New lead",
+  contact_attempted: "Contact attempted",
   contacted: "Contacted",
+  qualified: "Qualified",
   counselling_scheduled: "Counselling scheduled",
-  profile_evaluated: "Profile evaluated",
-  university_shortlisted: "University shortlisted",
+  counselling_completed: "Counselling completed",
   application_initiated: "Application initiated",
+  application_submitted: "Application submitted",
   offer_received: "Offer received",
   visa_process: "Visa process",
-  enrolled: "Successfully enrolled",
-  closed: "Closed / Not proceeding",
+  enrolled: "Enrolled at university",
+  closed: "Lost / Not interested",
 } as const;
 export type EnquiryStatus = keyof typeof enquiryStatuses;
 

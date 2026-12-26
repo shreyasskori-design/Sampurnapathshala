@@ -1,6 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { lt } from "drizzle-orm";
 import { db, t } from "@/db";
+import { queueAutomaticEmail } from "@/lib/automation";
 import { processOutbox } from "@/lib/email";
 
 export const dynamic = "force-dynamic";
@@ -12,5 +13,6 @@ export async function GET(request: Request) {
   const wanted = Buffer.from(`Bearer ${secret}`);
   if (!secret || given.length !== wanted.length || !timingSafeEqual(given, wanted)) return new Response("Unauthorised", { status: 401 });
   await db.delete(t.rateLimits).where(lt(t.rateLimits.resetAt, new Date()));
+  await queueAutomaticEmail();
   return Response.json(await processOutbox(50));
 }
