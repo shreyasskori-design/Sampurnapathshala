@@ -24,6 +24,12 @@ export async function BengaluruCountry({ page }: { page: BengaluruPage }) {
         <div className="prose [&>h2:first-child]:mt-0"><h2>{page.first.title}</h2>{page.first.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
         <div><h2 className="h-sub">Bring these to the first meeting</h2><ul className="mt-5 border-t">{page.bring.map((b) => <li key={b} className="border-b py-3">{b}</li>)}</ul></div>
       </section>
+      {page.nextStart && <section className="wrap pb-16 lg:pb-24">
+        <h2 className="h-section">{page.nextStart.title}</h2>
+        {page.nextStart.paragraphs.map((p) => <p key={p} className="mt-4 max-w-[68ch] text-slate">{p}</p>)}
+        <ul className="mt-8 grid gap-x-16 md:grid-cols-2">{page.nextStart.rows.map((r) => <li key={r.university} className="border-t py-5"><h3 className="h-sub">{r.university}</h3>
+          <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1"><dt className="text-slate">Apply by</dt><dd className="font-semibold">{r.apply}</dd><dt className="text-slate">Meet conditions by</dt><dd className="font-semibold">{r.conditions}</dd></dl><p className="mt-3 font-semibold">{r.start}</p></li>)}</ul>
+      </section>}
       <section className="bg-sky py-16 lg:py-24"><div className="wrap">
         <h2 className="h-section max-w-[24ch]">The order we work in</h2>
         <ol className="mt-10 grid gap-x-16 gap-y-10 md:grid-cols-2 lg:grid-cols-3">{page.steps.map((s, i) => <li key={s.title}><h3 className="h-sub">{i + 1}. {s.title}</h3><p className="mt-2 text-slate">{s.text}</p></li>)}</ol>

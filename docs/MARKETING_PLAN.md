@@ -35,11 +35,11 @@ Chosen on 26 December 2026 from Google's own search suggestions for India and a 
 9. A master's in the UK without IELTS: which proof universities and the visa accept.
 10. Which country suits a master's in computer science.
 
-Order set on 26 December, by deadline and by demand: the UCAS date of 13 January (publish by 30 December), then 1, 2, 3, 8, 4, 6, 9, 7, 10. Topic 5 waits for Shreyas's answer on fees. Link every Germany post to `/study-in-germany-consultants-bangalore` and every UK post to `/study-in-uk-consultants-bangalore`.
+Order set on 26 December, by intake: first UK universities with a May 2027 start (publish by 28 December, and name only universities whose own site shows May 2027 dates), then the UCAS date of 13 January (publish by 30 December), then the full cost of a UK May start in rupees, then papers and proof of funds for a UK May start, then 1, 2, 3, 8, 4, 6, 9, 7, 10. From February add Australia in July, then the USA in August and Canada in September. Topic 5 waits for Shreyas's answer on fees. Link every Germany post to `/study-in-germany-consultants-bangalore` and every UK post to `/study-in-uk-consultants-bangalore`.
 
 ## Pages for Bengaluru
 
-`src/content/bengaluru-pages.ts` holds the Germany and UK pages. They carry only the local steps and the order to do them in; the country pages hold the rest. When a date there passes (dMAT 4 January and 1 March, UCAS 13 January), correct the page the same day and check its sources again. Add a country only when we have something local to say about it. No separate pages for areas of the city.
+`src/content/bengaluru-pages.ts` holds the Germany and UK pages. They carry only the local steps and the order to do them in; the country pages hold the rest. When a date there passes (dMAT 4 January and 1 March, UCAS 13 January, May start 15 March and 5 April), correct the page the same day and check its sources again. Add a country only when we have something local to say about it. No separate pages for areas of the city. The January advertisements lead to the UK page, so keep "visa" out of its title, description, introduction, key facts and May section.
 
 `/review` opens the Google review form. Ask every past student, not only the happy ones, and never offer anything in return.
 
