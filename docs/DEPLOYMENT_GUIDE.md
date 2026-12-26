@@ -83,3 +83,9 @@ Hostinger's own guides: [deploying Node.js](https://www.hostinger.com/support/ho
 ## Why the build uses Webpack
 
 `npm run build` runs `next build --webpack`. Hostinger's servers have glibc 2.28, and Next.js's native compiler needs a newer version, so Next.js falls back to its WebAssembly compiler there. Turbopack cannot run on that fallback. Keep the `--webpack` flag, or the build on Hostinger fails.
+
+## Updates while people are using the site
+
+Every push to `main` restarts the live site after about 2 minutes, and a request in that moment can fail. Push non-urgent changes before 10 AM or after 8 PM India time.
+
+Form handler names stay the same between builds because `next.config.ts` makes their key from `APP_SECRET` or `DATABASE_URL`. If a page is still too old, `src/components/ui/page-error.tsx` says so and reloads it.
