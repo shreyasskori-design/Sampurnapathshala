@@ -1,4 +1,4 @@
-import { and, count, desc, eq, gte, inArray, lte, ne, notInArray, sql, sum } from "drizzle-orm";
+import { and, count, desc, eq, gte, inArray, like, lte, ne, notInArray, notLike, sql, sum } from "drizzle-orm";
 import Link from "next/link";
 import { Card, Page, Table } from "@/components/admin/bits";
 import { Bars } from "@/components/admin/ui";
@@ -15,9 +15,9 @@ export default async function Overview({ searchParams }: { searchParams: Promise
   const [me, { denied }] = await Promise.all([requireUser(), searchParams]);
   const leads = can(me.role, "leads");
   const since = indianDay(29);
-  const [views, pages, perDay, byStatus, byDestination, latest, due, next, queue] = await Promise.all([
-    db.select({ day: t.pageViews.day, n: sum(t.pageViews.views).mapWith(Number) }).from(t.pageViews).where(gte(t.pageViews.day, since)).groupBy(t.pageViews.day),
-    db.select({ path: t.pageViews.path, n: sum(t.pageViews.views).mapWith(Number) }).from(t.pageViews).where(gte(t.pageViews.day, since)).groupBy(t.pageViews.path).orderBy(desc(sum(t.pageViews.views))).limit(8),
+  const [views, pages, perDay, byStatus, byDestination, latest, due, next, queue, clicks] = await Promise.all([
+    db.select({ day: t.pageViews.day, n: sum(t.pageViews.views).mapWith(Number) }).from(t.pageViews).where(and(gte(t.pageViews.day, since), notLike(t.pageViews.path, "/click/%"))).groupBy(t.pageViews.day),
+    db.select({ path: t.pageViews.path, n: sum(t.pageViews.views).mapWith(Number) }).from(t.pageViews).where(and(gte(t.pageViews.day, since), notLike(t.pageViews.path, "/click/%"))).groupBy(t.pageViews.path).orderBy(desc(sum(t.pageViews.views))).limit(8),
     db.select({ day: enquiryDay, n: count() }).from(t.enquiries).where(gte(t.enquiries.createdAt, new Date(`${since}T00:00:00+05:30`))).groupBy(enquiryDay),
     db.select({ status: t.enquiries.status, n: count() }).from(t.enquiries).groupBy(t.enquiries.status),
     db.select({ name: t.enquiries.destination, n: count() }).from(t.enquiries).where(ne(t.enquiries.destination, "")).groupBy(t.enquiries.destination).orderBy(desc(count())).limit(6),
@@ -25,6 +25,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
     db.select({ id: t.enquiries.id, name: t.enquiries.name, on: t.enquiries.followUpOn }).from(t.enquiries).where(and(lte(t.enquiries.followUpOn, indianDay()), notInArray(t.enquiries.status, closedStatuses))).orderBy(t.enquiries.followUpOn).limit(8),
     db.select({ id: t.appointments.id, at: t.appointments.startsAt, name: t.enquiries.name, enquiryId: t.enquiries.id, mode: t.appointments.mode }).from(t.appointments).innerJoin(t.enquiries, eq(t.enquiries.id, t.appointments.enquiryId)).where(and(eq(t.appointments.status, "scheduled"), gte(t.appointments.startsAt, new Date()))).orderBy(t.appointments.startsAt).limit(6),
     db.select({ n: count() }).from(t.emailOutbox).where(inArray(t.emailOutbox.status, ["queued", "failed"])),
+    db.select({ path: t.pageViews.path, n: sum(t.pageViews.views).mapWith(Number) }).from(t.pageViews).where(and(gte(t.pageViews.day, since), like(t.pageViews.path, "/click/%"))).groupBy(t.pageViews.path),
   ]);
   const statuses = Object.fromEntries(byStatus.map((s) => [s.status, s.n]));
   const series = (rows: { day: string; n: number }[]) => {
@@ -47,6 +48,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
         <div className="grid gap-6 xl:grid-cols-2">
           {leads && <Card title="Enquiries, last 30 days"><Bars data={series(perDay)} unit="enquiries" /></Card>}
           <Card title="Page views, last 30 days"><Bars data={series(views)} unit="views" /></Card>
+          <Card title="Contact clicks, last 30 days"><dl>{(["whatsapp", "call", "email"] as const).map((k) => <div key={k} className="flex justify-between gap-4 border-b py-2 last:border-0"><dt>{{ whatsapp: "WhatsApp", call: "Call", email: "Email" }[k]}</dt><dd className="tabular-nums">{clicks.find((c) => c.path === `/click/${k}`)?.n ?? 0}</dd></div>)}</dl></Card>
           <Card title="Most read pages">{pages.length ? <ol>{pages.map((p) => <li key={p.path} className="flex justify-between gap-4 border-b py-2 last:border-0"><span className="truncate">{p.path}</span><span className="tabular-nums">{p.n}</span></li>)}</ol> : <p className="text-slate">No visits have been counted yet.</p>}</Card>
           {leads && <Card title="Destinations students ask about">{byDestination.length ? <ol>{byDestination.map((d) => <li key={d.name} className="flex justify-between gap-4 border-b py-2 last:border-0"><span>{d.name}</span><span className="tabular-nums">{d.n}</span></li>)}</ol> : <p className="text-slate">No destinations have been chosen yet.</p>}</Card>}
         </div>

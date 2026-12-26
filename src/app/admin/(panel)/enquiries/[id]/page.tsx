@@ -21,7 +21,7 @@ export default async function Enquiry({ params }: { params: Promise<{ id: string
     db.select({ id: t.users.id, name: t.users.name }).from(t.users).where(eq(t.users.active, true)).orderBy(asc(t.users.name)),
   ]);
   if (!e) notFound();
-  const facts: [string, string][] = [["City", e.city], ["Qualification", e.qualification], ["Percentage or CGPA", e.score], ["Destination", e.destination], ["Course", e.course], ["Degree", e.degree], ["Intake", e.intake], ["English test", e.englishTest], ["Work experience", e.workExperience], ["Budget", e.budget], ["Preferred date", formatDate(e.preferredDate)], ["Asked about", e.subject], ["Sent from", e.sourcePath], ["Campaign", Object.entries(e.utm).map(([k, v]) => `${k.replace("utm_", "")}: ${v}`).join(", ")]];
+  const facts: [string, string][] = [["City", e.city], ["Qualification", e.qualification], ["Percentage or CGPA", e.score], ["Destination", e.destination], ["Course", e.course], ["Degree", e.degree], ["Intake", e.intake], ["English test", e.englishTest], ["Work experience", e.workExperience], ["Budget", e.budget], ["Preferred date", formatDate(e.preferredDate)], ["Asked about", e.subject], ["Sent from", e.sourcePath], ["Visit", Object.entries(e.utm).map(([k, v]) => `${k.replace("utm_", "").replaceAll("_", " ")}: ${v}`).join(", ")]];
   // Logging a contact or a consultation can change the stage, so the form below starts afresh. Its own save keeps its message.
   const moves = `${meetings.map(({ a }) => a.status).join()}-${notes.filter(({ n }) => n.kind === "contact").length}`;
   const messages = whatsAppMessages(e, e.status);

@@ -71,9 +71,10 @@ try {
   /* ---------------------------------------------------------------- forms */
   const forms = async () => {
     await check("Forms", "Empty consultation form shows field errors and sends nothing", async () => {
-      const p = await fresh(); await p.goto(`${base}/consultation`); await p.getByRole("button", { name: "Continue" }).click();
-      await p.getByText("Enter your full name").waitFor(); await p.getByText("Please tick this box").waitFor();
-      return equal((await one("select count(*) n from enquiries")).n, 0, "rows");
+      const p = await fresh(); const sent: string[] = []; p.on("request", (r) => { if (r.method() === "POST" && r.url().includes("/api/enquiries")) sent.push(r.url()); });
+      await p.goto(`${base}/consultation`); await p.getByRole("button", { name: "Continue" }).click();
+      await p.getByText("Enter your full name").waitFor(); await p.getByText("Please tick this box").waitFor(); await p.waitForTimeout(500);
+      return equal(sent.length, 0, "enquiries sent");
     });
     await check("Forms", "Consultation: step 1 saves a partial lead, finishing completes the same lead", async () => {
       const p = await fresh(); await p.goto(`${base}/consultation?utm_source=e2e`); await p.waitForTimeout(2700);
@@ -100,13 +101,13 @@ try {
       });
     await check("Newsletter", "Subscribe, confirm by email, repeat, unsubscribe, subscribe again", async () => {
       const p = await fresh(); const submit = async () => { await p.goto(base); const f = p.locator("main form").last(); await f.scrollIntoViewIfNeeded(); await p.waitForTimeout(2700); await f.getByLabel("Name", { exact: true }).fill("Ravi"); await f.getByLabel("Email address").fill("ravi@example.test"); await f.getByRole("checkbox").check(); await f.getByRole("button", { name: "Subscribe" }).click(); await p.getByText("Check your inbox").waitFor(); };
-      await submit(); equal((await one("select status from subscribers")).status, "pending");
-      const token = (await one("select token from subscribers")).token as string;
+      await submit(); equal((await one("select status from subscribers where email='ravi@example.test'")).status, "pending");
+      const token = (await one("select token from subscribers where email='ravi@example.test'")).token as string;
       await until("confirmation email", () => mail.some((m) => m.includes("Confirm subscription") && m.includes(token)));
-      await p.goto(`${base}/newsletter/confirm?token=${token}`); equal((await one("select status from subscribers")).status, "pending", "opening the link alone"); await p.getByRole("button", { name: "Confirm subscription" }).click(); await p.getByText("You are subscribed").waitFor(); equal((await one("select status from subscribers")).status, "active");
-      await submit(); equal((await one("select count(*) n from subscribers")).n, 1, "no duplicate"); equal((await one("select status from subscribers")).status, "active");
-      await p.goto(`${base}/newsletter/unsubscribe?token=${token}`); await p.getByRole("button", { name: "Unsubscribe me" }).click(); await p.getByText("You are unsubscribed").waitFor(); equal((await one("select status from subscribers")).status, "unsubscribed");
-      await submit(); return equal((await one("select status from subscribers")).status, "pending", "after subscribing again");
+      await p.goto(`${base}/newsletter/confirm?token=${token}`); equal((await one("select status from subscribers where email='ravi@example.test'")).status, "pending", "opening the link alone"); await p.getByRole("button", { name: "Confirm subscription" }).click(); await p.getByText("You are subscribed").waitFor(); equal((await one("select status from subscribers where email='ravi@example.test'")).status, "active");
+      await submit(); equal((await one("select count(*) n from subscribers where email='ravi@example.test'")).n, 1, "no duplicate"); equal((await one("select status from subscribers where email='ravi@example.test'")).status, "active");
+      await p.goto(`${base}/newsletter/unsubscribe?token=${token}`); await p.getByRole("button", { name: "Unsubscribe me" }).click(); await p.getByText("You are unsubscribed").waitFor(); equal((await one("select status from subscribers where email='ravi@example.test'")).status, "unsubscribed");
+      await submit(); return equal((await one("select status from subscribers where email='ravi@example.test'")).status, "pending", "after subscribing again");
     });
     await check("Newsletter", "An invalid token is refused", async () => { const p = await fresh(); await p.goto(`${base}/newsletter/confirm?token=wrong`); await p.getByRole("button", { name: "Confirm subscription" }).click(); await p.getByText("no longer valid").waitFor(); });
     await check("Events", "Registration is stored, a repeat is not duplicated, and a full event refuses", async () => {

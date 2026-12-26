@@ -3,7 +3,7 @@ import { db, t } from "@/db";
 import { indianDay } from "@/lib/site";
 import { clientIp, rateLimit, sameOrigin } from "@/lib/security";
 
-/** Counts page views per day and path. No cookie, address or visitor identifier is stored. */
+/** Counts page views per day and path, and contact clicks as /click/call, /click/whatsapp and /click/email. No cookie, address or visitor identifier is stored. */
 export async function POST(request: Request) {
   const done = new Response(null, { status: 204 });
   if (!sameOrigin(request) || /bot|crawl|spider|headless/i.test(request.headers.get("user-agent") ?? "")) return done;

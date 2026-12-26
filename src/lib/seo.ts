@@ -14,6 +14,9 @@ export function pageMeta(path: string, title: string, description: string, extra
     ...(extra.noindex ? { robots: { index: false, follow: true } } : {}),
   };
 }
+/** The longest wording that still fits in a search result. */
+export const universityTitle = (name: string) =>
+  [`${name}: courses, fees and entry for Indian students`, `${name}: fees and entry for Indian students`, `${name}: courses, fees and entry`].find((t) => t.length <= 62) ?? name;
 /** Opening hours for search engines, read from text such as "10 am to 6 pm, every day". Other wording is left out rather than guessed. */
 export function openingHoursLd(hours: string) {
   const m = /^(\d{1,2}) am to (\d{1,2}) pm, every day$/i.exec(hours.trim());

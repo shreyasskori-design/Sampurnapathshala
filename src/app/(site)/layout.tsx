@@ -41,7 +41,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <JsonLd data={{
         "@context": "https://schema.org", "@graph": [
           { "@type": ["EducationalOrganization", "LocalBusiness"], "@id": `${SITE_URL}/#organisation`, name: BRAND, legalName: COMPANY_NAME, url: SITE_URL, logo: `${SITE_URL}/brand/icon-512.png`, image: `${SITE_URL}/brand/share.png`,
-            telephone: company.phone, ...(company.secondPhone ? { contactPoint: [company.phone, company.secondPhone].map((telephone) => ({ "@type": "ContactPoint", telephone, contactType: "customer service", areaServed: "IN" })) } : {}), email: company.email, areaServed: "IN", ...openingHoursLd(company.hours), ...(social.length ? { sameAs: social } : {}),
+            telephone: company.phone, ...(company.secondPhone ? { contactPoint: [company.phone, company.secondPhone].map((telephone) => ({ "@type": "ContactPoint", telephone, contactType: "customer service", areaServed: "IN" })) } : {}), email: company.email, areaServed: "IN", ...openingHoursLd(company.hours), ...(social.length ? { sameAs: social } : {}), hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.mapQuery)}`,
             address: { "@type": "PostalAddress", streetAddress: company.addressLine, addressLocality: company.city, addressRegion: company.region, postalCode: company.postcode, addressCountry: "IN" } },
           { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: BRAND, publisher: { "@id": `${SITE_URL}/#organisation` }, inLanguage: "en-IN" },
         ],

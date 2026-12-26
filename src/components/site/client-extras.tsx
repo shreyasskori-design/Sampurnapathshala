@@ -3,7 +3,9 @@ import Link from "next/link";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { campaign } from "@/components/forms/use-submit";
 import { waHref } from "@/lib/site";
+import { contactChannel } from "@/lib/visit-source";
 
 /** Lenis, on devices with a mouse and only when motion is welcome. Phones keep their native scrolling. */
 export function SmoothScroll() {
@@ -24,6 +26,15 @@ export function SmoothScroll() {
 export function PageCounter() {
   const pathname = usePathname();
   useEffect(() => { void fetch("/api/views", { method: "POST", body: pathname, keepalive: true }).catch(() => {}); }, [pathname]);
+  useEffect(() => {
+    campaign();
+    const onClick = (e: MouseEvent) => {
+      const channel = contactChannel((e.target as Element | null)?.closest?.("a")?.href ?? "");
+      if (channel) void fetch("/api/views", { method: "POST", body: `/click/${channel}`, keepalive: true }).catch(() => {});
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
   return null;
 }
 
