@@ -14,6 +14,7 @@ Enter these in the host's settings panel. Never commit real values. Names starti
 | `AUTO_MIGRATE` | First start | `true` creates tables and fills empty ones when the server starts. Safe to leave on |
 | `ADMIN_EMAIL` | First start | Email of the first dashboard owner |
 | `ADMIN_INITIAL_PASSWORD` | First start | A long temporary password. It must be changed at first sign-in. Remove it afterwards |
+| `ADMIN_RESET_PASSWORD` | Forgotten password | A new temporary password, 12 characters or more, for `ADMIN_EMAIL`. Works once, at the next start, and must be changed at sign-in. Remove it afterwards |
 | `SMTP_HOST`, `SMTP_PORT` | For email | `smtp.gmail.com` and `465` |
 | `SMTP_USER`, `SMTP_PASSWORD` | For email | The company mailbox and a Google app password made for this website, never the normal password |
 | `RESEND_API_KEY` | No | Only if the company chooses Resend instead. Replaces SMTP |

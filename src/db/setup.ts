@@ -3,12 +3,12 @@ import { count, eq } from "drizzle-orm";
 import { migrate } from "drizzle-orm/mysql2/migrator";
 import type { MySqlTable } from "drizzle-orm/mysql-core";
 import type { RowDataPacket } from "mysql2";
-import { hashPassword, passwordProblem } from "../lib/password";
+import { hashPassword, passwordProblem, verifyPassword } from "../lib/password";
 import { articles, courses, services } from "../content/seed";
 import { legalPages } from "../content/seed/legal";
 import { syncBlog } from "./blog";
 import { importResearch } from "./import-research";
-import { db, pool, t } from "./index";
+import { db, pool, t, type Tx } from "./index";
 
 /** One server at a time may change the schema or load starting content, even if the host starts two. */
 async function locked(run: () => Promise<void>) {
@@ -27,6 +27,29 @@ export const migrateDatabase = () => locked(() => migrate(db, { migrationsFolder
 
 /** Change this when src/content/seed gains countries, universities or scholarships, so live sites load the new rows once. */
 const RESEARCH_VERSION = "2026-12-26";
+
+/**
+ * Lets the owner back in after a forgotten password: ADMIN_RESET_PASSWORD, set in the host's panel, becomes a temporary password for ADMIN_EMAIL.
+ * Each value works once, so leaving it there cannot undo the password chosen next.
+ */
+async function resetOwnerPassword(tx: Tx) {
+  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const password = process.env.ADMIN_RESET_PASSWORD;
+  if (!email || !password) return;
+  const problem = passwordProblem(password);
+  if (problem) throw new Error(`ADMIN_RESET_PASSWORD: ${problem}`);
+  const [used] = await tx.select({ value: t.settings.value }).from(t.settings).where(eq(t.settings.key, "owner-reset"));
+  const usedHash = (used?.value as { hash?: string } | undefined)?.hash;
+  if (usedHash && (await verifyPassword(password, usedHash))) return;
+  const [user] = await tx.select({ id: t.users.id }).from(t.users).where(eq(t.users.email, email));
+  if (!user) throw new Error("ADMIN_RESET_PASSWORD: ADMIN_EMAIL has no account");
+  const hash = await hashPassword(password);
+  await tx.update(t.users).set({ passwordHash: hash, active: true, mustChangePassword: true }).where(eq(t.users.id, user.id));
+  await tx.delete(t.sessions).where(eq(t.sessions.userId, user.id));
+  await tx.insert(t.auditLog).values({ userId: user.id, action: "Password reset from the hosting panel", target: email });
+  const row = { key: "owner-reset", value: { hash }, updatedAt: new Date() };
+  await tx.insert(t.settings).values(row).onDuplicateKeyUpdate({ set: row });
+}
 
 /** Fills empty tables, then adds new research and blog posts, so running it again never overwrites edits made in the admin panel. */
 export const seedDatabase = () => locked(async () => {
@@ -54,4 +77,5 @@ export const seedDatabase = () => locked(async () => {
   });
   // Separate, so that a mistake in a post cannot undo the content above.
   await db.transaction((tx) => syncBlog(tx));
+  await db.transaction(resetOwnerPassword);
 });
