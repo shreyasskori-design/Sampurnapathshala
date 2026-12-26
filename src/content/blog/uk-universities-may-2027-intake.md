@@ -1,14 +1,14 @@
 ---
 title: "UK universities with a May 2027 intake: confirmed dates and deadlines"
 category: Admission updates
-excerpt: Six UK universities show a May 2027 start on their own websites. See the dates, the application deadlines from 15 March, and a week-by-week plan from India.
+excerpt: Five UK universities show a May 2027 start on their own websites. See the dates, the application deadlines from 15 March, and a week-by-week plan from India.
 published: 2026-12-27T06:30:00+05:30
 image: /images/united-kingdom.jpg
 credit: "Photo: Sofía Marquet, Pexels licence"
 source: Cardiff Metropolitan University, important dates | https://www.cardiffmet.ac.uk/international-students/important-dates/
 source: Coventry University, how to apply | https://www.coventry.ac.uk/international-students-hub/apply/
 source: Ulster University London and Birmingham, important dates | https://qa.ulster.ac.uk/apply/important-dates/
-source: Oxford Brookes University, semester dates | https://www.brookes.ac.uk/about-brookes/semester-dates
+source: Oxford Brookes University, International Business Management | https://www.brookes.ac.uk/courses/postgraduate/international-business-management
 source: University of Northampton, term dates | https://www.northampton.ac.uk/student-life/term-dates-and-closed-days/
 source: University of Portsmouth, key dates | https://www.port.ac.uk/about-us/key-dates
 source: GOV.UK, Student visa | https://www.gov.uk/student-visa
@@ -31,13 +31,12 @@ We used only dates that the universities publish themselves, read on 26 December
 
 | University | May 2027 date shown | Level shown |
 |---|---|---|
-| Oxford Brookes | New students enrol 17 to 21 May | Postgraduate |
 | Northampton | Welcome week 24 to 28 May | Postgraduate |
 | Portsmouth | Induction week 24 to 28 May | Not shown |
 
-For these three, ask the university for its last application date before you plan around it.
+For these two, ask the university for its last application date before you plan around it.
 
-You will see longer lists online. Some include courses whose official page now shows a different year, or only says "May". **Not every university or course starts in May**, so always check the course page itself.
+You will see longer lists online. Some are out of date. Oxford Brookes is often named, for example, but when we checked its International Business Management master's, the page showed only January and September 2027. **Not every university or course starts in May**, so always check the course page itself.
 
 ## Why the real deadline is earlier
 
