@@ -8,6 +8,7 @@ import { ArticleItem, ScholarshipItem, UniversityRow } from "@/components/site/c
 import { ConsultButton } from "@/components/site/consult";
 import { Faqs, OnThisPage, Sources } from "@/components/site/parts";
 import { Copy, CountryShape, JsonLd, PageHero } from "@/components/ui/bits";
+import { bengaluruPage } from "@/content/bengaluru-pages";
 import { distanceFromHome, places } from "@/content/geo";
 import { getCountry, listArticles, listCountries, listScholarships, listUniversities } from "@/lib/queries";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
@@ -34,6 +35,7 @@ export default async function CountryPage({ params }: Props) {
   const own = scholarships.filter((s) => s.countrySlug === country.slug);
   const name = withThe(country.name);
   const crumbs = [{ name: "Destinations", href: "/destinations" }, { name: country.name, href: `/destinations/${country.slug}` }];
+  const local = bengaluruPage(country.slug);
   const place = places[country.slug];
   const photo = photos.find((p) => p.src === country.imageUrl);
   const areaSlug = (label: string) => Object.entries(areas).find(([, v]) => v.toLowerCase() === label.toLowerCase())?.[0];
@@ -46,6 +48,7 @@ export default async function CountryPage({ params }: Props) {
       <PageHero title={`Study in ${name}`} crumbs={crumbs} lead={country.summary}
         aside={<CountryShape slug={country.slug} marker className="enter mx-auto w-full max-w-[25rem]" />}>
         <div className="flex flex-wrap gap-3"><ConsultButton destination={country.name} /><a href="#visa" className="btn btn-line bg-white">Visa guidance</a></div>
+        {local && <p className="mt-5"><Link href={local.path} className="link font-semibold text-blue">In Bengaluru? See the steps you can do here</Link></p>}
         <dl className="mt-9 flex flex-wrap gap-x-10 gap-y-3">
           {([["Capital", country.capital], ["Currency", country.currency], ["From Bengaluru", place ? `${distanceFromHome(place).toLocaleString("en-IN")} km to ${place.city}` : ""]] as const).map(([k, v]) => v && <div key={k}><dt className="text-[.95rem] text-slate">{k}</dt><dd className="font-semibold">{v}</dd></div>)}
         </dl>

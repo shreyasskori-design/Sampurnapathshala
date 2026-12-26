@@ -1,14 +1,19 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ApiResult } from "@/lib/public-api";
+import { visitSource } from "@/lib/visit-source";
 
-/** Collects campaign tags kept for this visit only. */
+/**
+ * Where this visit came from: campaign tags, the referring site and the first page. Kept for this browser tab only.
+ * Runs on the first page of a visit, because the tags are gone from the address once the visitor opens another page.
+ */
 export function campaign(): Record<string, string> {
   try {
-    const params = new URLSearchParams(location.search);
-    const found = Object.fromEntries([...params].filter(([k]) => k.startsWith("utm_")).slice(0, 6).map(([k, v]) => [k, v.slice(0, 200)]));
-    if (Object.keys(found).length) sessionStorage.setItem("utm", JSON.stringify(found));
-    return JSON.parse(sessionStorage.getItem("utm") ?? "{}");
+    const found = visitSource(location.href, document.referrer);
+    const kept = JSON.parse(sessionStorage.getItem("utm") ?? "null") as Record<string, string> | null;
+    if (kept && !Object.keys(found).some((k) => k.startsWith("utm_"))) return kept;
+    sessionStorage.setItem("utm", JSON.stringify(found));
+    return found;
   } catch { return {}; }
 }
 
