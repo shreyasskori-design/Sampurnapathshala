@@ -9,6 +9,8 @@ export type BengaluruPage = {
   photo: string; checkedOn: string;
   facts: { label: string; value: string }[];
   first: { title: string; paragraphs: string[] };
+  /** A start date worth acting on now. Remove it once its last application date has passed. */
+  nextStart?: { title: string; paragraphs: string[]; rows: { university: string; apply: string; conditions: string; start: string }[] };
   steps: { title: string; text: string }[];
   local: { title: string; text: string }[];
   bring: string[];
@@ -78,21 +80,31 @@ export const bengaluruPages: BengaluruPage[] = [
   {
     path: "/study-in-uk-consultants-bangalore", country: "united-kingdom", name: "the UK",
     title: "Study in UK consultants in Bangalore",
-    description: "UK counselling in North Bangalore: UCAS and master's applications, costs, proof of English, TB test clinics and the Student visa. First meeting free.",
-    lead: "The UK is quick to apply to and easy to misjudge on cost. We go through the money, the dates and the visa rules with your family before you choose a course.",
+    description: "UK counselling in North Bangalore: UCAS and master's applications, costs, proof of English, and the May and September 2027 starts. First meeting free.",
+    lead: "The UK is quick to apply to and easy to misjudge on cost. We go through the money, the dates and the entry rules with your family before you choose a course.",
     photo: "/images/united-kingdom.jpg", checkedOn: "2026-12-26",
     facts: [
+      { label: "May 2027 start, some universities", value: "Aim to apply by 28 February" },
       { label: "UCAS date, most bachelor's", value: "13 January 2027, 6 pm UK time" },
-      { label: "Student visa fee", value: "£558" },
       { label: "Money to show, outside London", value: "£1,203 a month, up to 9 months" },
-      { label: "Graduate visa from 1 January 2027", value: "18 months" },
     ],
     first: {
       title: "Start with the full cost, not the tuition fee",
       paragraphs: [
         "A master's usually takes one year, so you pay one year of fees and living costs. That is the UK's real advantage. The visa rules decide how much of it your family must have ready before you travel.",
-        "You must show the first year's course fee still owed, plus £1,570 a month in London or £1,203 a month elsewhere, for up to nine months. The money must have been in the account for at least 28 days in a row. You also pay the visa fee and a healthcare surcharge of £776 for each year.",
+        "You must show the first year's course fee still owed, plus £1,570 a month in London or £1,203 a month elsewhere, for up to nine months. The money must have been in the account for at least 28 days in a row. You also pay the visa fee of £558 and a healthcare surcharge of £776 for each year.",
         "From 1 January 2027, the Graduate visa for bachelor's and master's graduates lasts 18 months, not two years. Plan any loan without counting on a UK job.",
+      ],
+    },
+    nextStart: {
+      title: "Starting in May 2027",
+      paragraphs: [
+        "Most UK courses start in September. Some universities also take students in May, usually for a smaller choice of courses. These two publish their May dates, and we read them on 26 December 2026.",
+        "Try to send a complete application by 28 February. That is our own advice, not a university deadline. It leaves time for the offer, the deposit and your papers. A course can close early if it fills up. If May is too tight, we plan for September instead.",
+      ],
+      rows: [
+        { university: "Cardiff Metropolitan University", apply: "15 March 2027", conditions: "22 March 2027", start: "Starts 17 May 2027" },
+        { university: "Coventry University", apply: "5 April 2027", conditions: "8 April 2027", start: "Enrol by 1 June 2027" },
       ],
     },
     steps: [
@@ -111,6 +123,7 @@ export const bengaluruPages: BengaluruPage[] = [
     bring: ["Class 10 and 12 marksheets", "Degree marksheets, if you have them", "Any IELTS, PTE or TOEFL score", "A CV, if you have worked", "Your passport", "A rough yearly budget, including any loan"],
     faqs: [
       { q: "Can I go to the UK without IELTS?", a: "Sometimes. A university may accept another test, or assess your English itself at the required level. The rule depends on the university and the course, so we check it for each one." },
+      { q: "Which UK universities start in May 2027?", a: "Cardiff Metropolitan and Coventry both list a May 2027 start on their websites. Others may offer it for some courses. We check the course page and its dates before we suggest one." },
       { q: "Is it too late for September 2027?", a: "No. The main UCAS date for bachelor's courses is 13 January 2027, and later applications are often possible. Many master's courses are still open in spring, but popular ones fill up." },
       { q: "Can I work while I study?", a: "On a full-time degree course at most universities, up to 20 hours a week in term time. Your visa states your own conditions." },
       { q: "What does it cost to talk to you?", a: "The first consultation is free. If any later service has a fee, we tell you in writing before you agree to it." },
@@ -124,6 +137,8 @@ export const bengaluruPages: BengaluruPage[] = [
     ],
     sources: [
       { label: "UCAS: dates and deadlines for 2027 entry", url: "https://www.ucas.com/applying/applying-to-university/dates-and-deadlines-for-uni-applications" },
+      { label: "Cardiff Metropolitan University: dates for international applicants", url: "https://www.cardiffmet.ac.uk/international-students/important-dates/" },
+      { label: "Coventry University: apply as an international student", url: "https://www.coventry.ac.uk/international-students-hub/apply/" },
       { label: "GOV.UK: Student visa", url: "https://www.gov.uk/student-visa" },
       { label: "GOV.UK: money you need", url: "https://www.gov.uk/student-visa/money" },
       { label: "GOV.UK: knowledge of English", url: "https://www.gov.uk/student-visa/knowledge-of-english" },
