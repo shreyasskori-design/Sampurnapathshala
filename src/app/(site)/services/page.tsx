@@ -11,7 +11,7 @@ const crumbs = [{ name: "Services", href: "/services" }];
 const faqs = [
   { q: "Can I use only one or two of these services?", a: "Yes. Some students come to us only for a loan or for visa interview practice. Tell us what you have already done, and we will start from there." },
   { q: "What does “with our partners” mean?", a: "We arrange the service through an established partnership. A bank decides on its own loan and a housing provider sets its own contract. Our team stays your point of contact." },
-  { q: "Do these services cost anything?", a: "The first consultation is free. If a later service has a fee, we tell you the amount and what it covers in writing before you agree." },
+  { q: "Do these services cost anything?", a: "No. Our service is free for students, from the first consultation to your arrival. You pay only outside costs, such as tuition, application, test and visa fees, flights and rent, straight to the organisations that charge them." },
   { q: "Can you guarantee a loan, an admission or a visa?", a: "No. Banks, universities and governments make those decisions. We make sure that what they receive from you is complete, truthful and on time." },
 ];
 
@@ -40,7 +40,7 @@ export default async function Services() {
         ))}
       </div>
       <section className="bg-ivory py-16 lg:py-24"><div className="wrap grid gap-10 lg:grid-cols-[1fr_1.9fr] lg:gap-20"><div><h2 className="h-section">Common questions</h2><Link href="/journey" className="link mt-5 inline-block font-semibold text-blue">Follow the process step by step</Link></div><Faqs items={faqs} /></div></section>
-      <CallToAction title="Tell us where you are in the process" text="The first consultation is free, whether you are starting out or already hold an offer." />
+      <CallToAction title="Tell us where you are in the process" text="Our service is free for students, whether you are starting out or already hold an offer." />
       <JsonLd data={breadcrumbLd(crumbs)} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "OfferCatalog", name: `${BRAND} services`, itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, description: s.summary, url: `${SITE_URL}/services#${s.slug}`, provider: { "@id": `${SITE_URL}/#organisation` }, areaServed: "IN" } })) }} />
     </>

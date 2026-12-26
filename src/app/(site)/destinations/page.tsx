@@ -30,7 +30,7 @@ export default async function Destinations() {
           </li>
         ))}
       </ul>
-      <CallToAction title="Torn between two countries?" text="We will put both side by side with your marks and your budget. The first consultation is free." />
+      <CallToAction title="Torn between two countries?" text="We will put both side by side with your marks and your budget. Our service is free for students." />
       <JsonLd data={breadcrumbLd(crumbs)} />
     </>
   );

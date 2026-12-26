@@ -23,7 +23,7 @@ export const bengaluruPages: BengaluruPage[] = [
   {
     path: "/study-in-germany-consultants-bangalore", country: "germany", name: "Germany",
     title: "Study in Germany consultants in Bangalore",
-    description: "Germany counselling in North Bangalore: APS certificate, dMAT, blocked account, public or private universities, and the visa steps. First meeting free.",
+    description: "Germany counselling in North Bangalore: APS certificate, dMAT, blocked account, public or private universities, and the visa steps. Free for students.",
     lead: "With Germany, the order of steps matters as much as your marks. We work out with you what to do first, from our office in North Bengaluru or online.",
     photo: "/images/germany.jpg", checkedOn: "2026-12-26",
     facts: [
@@ -58,7 +58,7 @@ export const bengaluruPages: BengaluruPage[] = [
       { q: "Can I study in Germany in English?", a: "Yes, many master's courses are taught in English. There are fewer at bachelor's level. You still need an accepted English certificate for the visa." },
       { q: "Is Germany really free?", a: "Tuition usually is at public universities, with exceptions. Living costs are not. For the visa you normally show EUR 11,904 for the first year, and you also pay for APS, tests, insurance and flights." },
       { q: "Can I apply to APS before I finish my degree?", a: "APS India allows it after two semesters if you scored at least 70 per cent in Class 12. It generally recommends waiting until you finish. An updated certificate later costs extra." },
-      { q: "What does it cost to talk to you?", a: "The first consultation is free. If any later service has a fee, we tell you in writing before you agree to it." },
+      { q: "What do you charge students?", a: "Nothing. Our service is free for students, from the first consultation to your arrival. You pay only outside costs, such as tuition, application and test fees, flights and rent, straight to the organisations that charge them." },
       { q: "Can you guarantee admission or a visa?", a: "No. Universities decide admissions and the German mission decides the visa. We help you prepare a complete and truthful application." },
     ],
     guides: [
@@ -80,7 +80,7 @@ export const bengaluruPages: BengaluruPage[] = [
   {
     path: "/study-in-uk-consultants-bangalore", country: "united-kingdom", name: "the UK",
     title: "Study in UK consultants in Bangalore",
-    description: "UK counselling in North Bangalore: UCAS and master's applications, costs, proof of English, and the May and September 2027 starts. First meeting free.",
+    description: "UK counselling in North Bangalore: UCAS and master's applications, costs, proof of English, and the May and September 2027 starts. Free for students.",
     lead: "The UK is quick to apply to and easy to misjudge on cost. We go through the money, the dates and the entry rules with your family before you choose a course.",
     photo: "/images/united-kingdom.jpg", checkedOn: "2026-12-26",
     facts: [
@@ -126,7 +126,7 @@ export const bengaluruPages: BengaluruPage[] = [
       { q: "Which UK universities start in May 2027?", a: "Cardiff Metropolitan and Coventry both list a May 2027 start on their websites. Others may offer it for some courses. We check the course page and its dates before we suggest one." },
       { q: "Is it too late for September 2027?", a: "No. The main UCAS date for bachelor's courses is 13 January 2027, and later applications are often possible. Many master's courses are still open in spring, but popular ones fill up." },
       { q: "Can I work while I study?", a: "On a full-time degree course at most universities, up to 20 hours a week in term time. Your visa states your own conditions." },
-      { q: "What does it cost to talk to you?", a: "The first consultation is free. If any later service has a fee, we tell you in writing before you agree to it." },
+      { q: "What do you charge students?", a: "Nothing. Our service is free for students, from the first consultation to your arrival. You pay only outside costs, such as tuition, application and test fees, flights and rent, straight to the organisations that charge them." },
       { q: "Can you guarantee a visa?", a: "No. The Home Office decides. We help you prepare a complete and truthful application." },
     ],
     guides: [
