@@ -77,12 +77,12 @@ export const defaultSettings = {
     goal: 100, deadline: "2027-06-30",
     months: [
       { month: "2026-12", leads: "4", qualified: "2", counselled: "1", applied: "0", signups: "0" },
-      { month: "2027-01", leads: "109", qualified: "47", counselled: "26", applied: "1", signups: "2" },
-      { month: "2027-02", leads: "317", qualified: "128", counselled: "70", applied: "3", signups: "6" },
+      { month: "2027-01", leads: "76", qualified: "34", counselled: "19", applied: "1", signups: "1" },
+      { month: "2027-02", leads: "318", qualified: "128", counselled: "70", applied: "3", signups: "6" },
       { month: "2027-03", leads: "566", qualified: "228", counselled: "126", applied: "9", signups: "13" },
-      { month: "2027-04", leads: "700", qualified: "284", counselled: "156", applied: "17", signups: "21" },
-      { month: "2027-05", leads: "729", qualified: "298", counselled: "164", applied: "24", signups: "28" },
-      { month: "2027-06", leads: "438", qualified: "186", counselled: "102", applied: "26", signups: "28" },
+      { month: "2027-04", leads: "699", qualified: "284", counselled: "156", applied: "16", signups: "21" },
+      { month: "2027-05", leads: "730", qualified: "299", counselled: "164", applied: "23", signups: "28" },
+      { month: "2027-06", leads: "437", qualified: "186", counselled: "102", applied: "27", signups: "28" },
     ],
   },
 };
