@@ -88,4 +88,4 @@ Hostinger's own guides: [deploying Node.js](https://www.hostinger.com/support/ho
 
 Every push to `main` restarts the live site after about 2 minutes, and a request in that moment can fail. Push non-urgent changes before 10 AM or after 8 PM India time.
 
-Form handler names stay the same between builds because `next.config.ts` makes their key from `APP_SECRET` or `DATABASE_URL`. If a page is still too old, `src/components/ui/page-error.tsx` says so and reloads it.
+A page left open during an update asks for form handlers that the new version names differently. `src/components/ui/page-error.tsx` then says that the website was updated and reloads the page. A fixed `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` does not prevent this here: the names also depend on the build folder, and they changed between two live builds that both had a fixed key in the config (checked 26 December 2026).
