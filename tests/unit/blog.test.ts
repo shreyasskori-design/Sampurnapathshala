@@ -9,7 +9,7 @@ const files = fs.readdirSync(folder).filter((f) => f.endsWith(".md"));
 const posts = files.map((f) => parsePost(f.slice(0, -3), fs.readFileSync(path.join(folder, f), "utf8")));
 const slugs = (file: string) => (JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/content/seed", file), "utf8")) as { slug: string }[]).map((x) => x.slug);
 const known = new Set([
-  "/contact", "/consultation", "/scholarships", "/universities", "/courses", "/services", "/journey", "/destinations", "/blog",
+  "/study-in-germany-consultants-bangalore", "/study-in-uk-consultants-bangalore", "/contact", "/consultation", "/scholarships", "/universities", "/courses", "/services", "/journey", "/destinations", "/blog",
   ...slugs("countries.json").map((s) => `/destinations/${s}`), ...slugs("universities.json").map((s) => `/universities/${s}`),
   ...[...posts, ...articles].map((p) => `/blog/${p.slug}`),
 ]);

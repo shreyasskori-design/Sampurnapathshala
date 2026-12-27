@@ -1,11 +1,11 @@
 import path from "node:path";
-import { count, eq } from "drizzle-orm";
+import { count, eq, like, sql } from "drizzle-orm";
 import { migrate } from "drizzle-orm/mysql2/migrator";
 import type { MySqlTable } from "drizzle-orm/mysql-core";
 import type { RowDataPacket } from "mysql2";
 import { hashPassword, passwordProblem, verifyPassword } from "../lib/password";
 import { articles, courses, services } from "../content/seed";
-import { legalPages } from "../content/seed/legal";
+import { feeTerms, legalPages, refundTerms } from "../content/seed/legal";
 import { syncBlog } from "./blog";
 import { importResearch } from "./import-research";
 import { db, pool, t, type Tx } from "./index";
@@ -67,6 +67,8 @@ export const seedDatabase = () => locked(async () => {
     if (await empty(t.articles)) await tx.insert(t.articles).values(articles);
     if (await empty(t.services)) await tx.insert(t.services).values(services.map((s, i) => ({ ...s, sortOrder: (i + 1) * 10 })));
     if (await empty(t.legalPages)) await tx.insert(t.legalPages).values(legalPages.map((p, i) => ({ ...p, body: p.body.trim(), sortOrder: (i + 1) * 10 })));
+    // Only the exact old sentence changes, so legal text edited in the admin panel stays as it is.
+    for (const s of [feeTerms, refundTerms]) await tx.update(t.legalPages).set({ body: sql`replace(${t.legalPages.body}, ${s.old}, ${s.new})` }).where(like(t.legalPages.body, `%${s.old}%`));
     const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
     const password = process.env.ADMIN_INITIAL_PASSWORD;
     if (email && password && (await empty(t.users))) {

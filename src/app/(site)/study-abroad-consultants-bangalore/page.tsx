@@ -22,7 +22,7 @@ export default async function Bangalore() {
     { q: "Do I have to live in Bangalore?", a: "No. Students from other cities can talk to us by phone or video, and send documents online." },
     ...(company.hours ? [{ q: "When are you open?", a: `Our hours are ${company.hours}. Call ${company.phone} to fix a time, so that a counsellor is free when you arrive.` }] : []),
     { q: "Can my parents come along?", a: "Please bring them. This is usually a family decision, and the money questions are easier with everyone in the room." },
-    { q: "Is the first consultation free?", a: "Yes. If any later service has a fee, we tell you in writing before you agree to it." },
+    { q: "What do you charge students?", a: "Nothing. Our service is free for students, from the first consultation to your arrival. You pay only outside costs, such as tuition, application, test and visa fees, flights and rent, straight to the organisations that charge them." },
     { q: "Can you guarantee a visa or an admission?", a: "No, and nobody honestly can. Universities decide admissions and governments decide visas. We help you prepare a complete and truthful application." },
     { q: "When should I start?", a: "Around 12 months before your course begins is comfortable. Less time can still work for some countries, with fewer choices." },
   ];

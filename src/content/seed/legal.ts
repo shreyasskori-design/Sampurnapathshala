@@ -6,6 +6,16 @@
 type LegalPage = { slug: string; title: string; intro: string; body: string };
 const company = "SAMPURNA PATHSHALA PRIVATE LIMITED";
 
+/** Wording changed on 26 December 2026, when Shreyas confirmed that students pay nothing. Setup swaps the old sentence on live sites. */
+export const feeTerms = {
+  old: "The first consultation is free. If a later service has a fee, we will tell you the amount, what it covers, applicable taxes and the refund terms in writing before you agree. Payments to universities, governments and other providers are separate from any fee of ours.",
+  new: "Our service is free of charge for students. Payments to universities, test centres, governments and other providers are separate, and you make them to those organisations.",
+};
+export const refundTerms = {
+  old: "The first consultation is free, so there is nothing to refund.",
+  new: "Our service is free of charge for students, so there is nothing to refund.",
+};
+
 export const legalPages: LegalPage[] = [
   { slug: "privacy-policy", title: "Privacy Policy", intro: "What we collect, why, who sees it, how long we keep it and how you stay in control.", body: `
 ${company} ("we", "us") runs this website and provides overseas education guidance from Bengaluru, India. We decide why and how your personal data is used, which makes us the Data Fiduciary under the Digital Personal Data Protection Act, 2023 ("the Act"). You are the Data Principal.
@@ -121,7 +131,7 @@ We arrange some services through partnerships, including education loans and acc
 
 ## Fees
 
-The first consultation is free. If a later service has a fee, we will tell you the amount, what it covers, applicable taxes and the refund terms in writing before you agree. Payments to universities, governments and other providers are separate from any fee of ours.
+${feeTerms.new}
 
 ## This website
 
@@ -192,7 +202,7 @@ We link to other websites for your convenience and do not control what they publ
   { slug: "refund-and-cancellation-policy", title: "Refund and Cancellation Policy", intro: "How cancellations work today, and what still has to be decided before we take payments.", body: `
 ## Free services
 
-The first consultation is free, so there is nothing to refund. Please tell us as early as you can if you need to change or cancel an appointment.
+${refundTerms.new} Please tell us as early as you can if you need to change or cancel an appointment.
 
 ## Paid services
 

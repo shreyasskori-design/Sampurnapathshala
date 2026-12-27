@@ -31,7 +31,7 @@ export function Sources({ items, checkedOn }: { items: Source[]; checkedOn?: str
   );
 }
 
-export function CallToAction({ title = "Talk it through with a counsellor", text = "The first consultation is free. Bring your marks, your questions and your family.", ...prefill }: { title?: string; text?: string; destination?: string; course?: string; subject?: string }) {
+export function CallToAction({ title = "Talk it through with a counsellor", text = "Our service is free for students. Bring your marks, your questions and your family.", ...prefill }: { title?: string; text?: string; destination?: string; course?: string; subject?: string }) {
   return (
     <section className="bg-leaf py-14 lg:py-20">
       <div className="wrap flex flex-wrap items-center justify-between gap-8">
