@@ -15,6 +15,13 @@
       "when": 1798275891307,
       "tag": "0001_lead_pipeline",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1798294928521,
+      "tag": "0002_travelled_on",
+      "breakpoints": true
     }
   ]
 }

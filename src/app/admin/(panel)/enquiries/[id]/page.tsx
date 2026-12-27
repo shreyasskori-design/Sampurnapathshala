@@ -7,7 +7,8 @@ import { ActionForm } from "@/components/admin/ui";
 import { db, t } from "@/db";
 import { can, requireUser } from "@/lib/auth";
 import { whatsAppMessages } from "@/content/follow-up";
-import { channels, likelihoods, lostReasons } from "@/lib/pipeline";
+import { intakes } from "@/components/forms/options";
+import { channels, likelihoods, lostReasons, startAdvice } from "@/lib/pipeline";
 import { leadKinds, enquiryStatuses, formatDate, formatDateTime, telHref, waHref } from "@/lib/site";
 
 export default async function Enquiry({ params }: { params: Promise<{ id: string }> }) {
@@ -24,10 +25,13 @@ export default async function Enquiry({ params }: { params: Promise<{ id: string
   const facts: [string, string][] = [["City", e.city], ["Qualification", e.qualification], ["Percentage or CGPA", e.score], ["Destination", e.destination], ["Course", e.course], ["Degree", e.degree], ["Intake", e.intake], ["English test", e.englishTest], ["Work experience", e.workExperience], ["Budget", e.budget], ["Preferred date", formatDate(e.preferredDate)], ["Asked about", e.subject], ["Sent from", e.sourcePath], ["Visit", Object.entries(e.utm).map(([k, v]) => `${k.replace("utm_", "").replaceAll("_", " ")}: ${v}`).join(", ")]];
   // Logging a contact or a consultation can change the stage, so the form below starts afresh. Its own save keeps its message.
   const moves = `${meetings.map(({ a }) => a.status).join()}-${notes.filter(({ n }) => n.kind === "contact").length}`;
-  const messages = whatsAppMessages(e, e.status);
+  const advice = startAdvice(e);
+  const messages = whatsAppMessages(e, e.status, advice === "offer_september");
+  const startMonths = [...new Set([...(e.intake ? [e.intake] : []), ...intakes()])];
   const people = team.map((u) => <option key={u.id} value={u.id}>{u.name}</option>);
   return (
     <Page title={e.name} intro={`${leadKinds[e.kind as keyof typeof leadKinds]}, ${e.reference}, received ${formatDateTime(e.createdAt)}`} actions={<><a href={telHref(e.phone)} className="btn btn-primary btn-sm">Call {e.phone}</a><a href={waHref(e.whatsapp || e.phone, `Hello ${e.name.split(" ")[0]}, this is Sampurna Pathshala about your enquiry ${e.reference}.`)} target="_blank" rel="noopener noreferrer" className="btn btn-line btn-sm">WhatsApp</a>{e.email && <a href={`mailto:${e.email}?subject=${encodeURIComponent(`Your enquiry ${e.reference}`)}`} className="btn btn-line btn-sm">Email</a>}</>}>
+      {advice && <p className={`mb-6 rounded-md px-4 py-3 ${advice === "call_today" ? "bg-[#fbeceb]" : "bg-[#fbf6ea]"}`}><strong className="font-semibold">{advice === "call_today" ? "Call today." : "Offer September."}</strong> {advice === "call_today" ? "This student wants to start in the UK in May. A complete application should go out by 28 February. Only some universities start in May, so check the course first." : "There is little time left for a UK start in May. Suggest September, and change the start month below once the student agrees."}</p>}
       <div className="grid gap-6 xl:grid-cols-[1.5fr_1fr]">
         <div className="space-y-6">
           <Card title="Details">
@@ -49,11 +53,13 @@ export default async function Enquiry({ params }: { params: Promise<{ id: string
             <label className="block font-semibold">Reason, if lost<select name="lostReason" defaultValue={e.lostReason} className="field mt-1.5 font-normal"><option value="">Not lost</option>{Object.entries(lostReasons).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
             <label className="block font-semibold">Chance of signing up<select name="likelihood" defaultValue={e.likelihood} className="field mt-1.5 font-normal"><option value="">Not judged yet</option>{Object.entries(likelihoods).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
             <label className="block font-semibold">Counsellor<select name="assignedTo" defaultValue={e.assignedTo ?? ""} className="field mt-1.5 font-normal"><option value="">Not assigned</option>{people}</select></label>
+            <label className="block font-semibold">Wants to start<select name="intake" defaultValue={e.intake} className="field mt-1.5 font-normal"><option value="">Not known</option>{startMonths.map((x) => <option key={x}>{x}</option>)}</select></label>
             <label className="block font-semibold">Follow up on<input key={e.followUpOn} name="followUpOn" type="date" defaultValue={e.followUpOn ?? ""} className="field mt-1.5 font-normal" /><span className="mt-1 block text-sm font-normal text-slate">Left empty, a date is chosen for the stage.</span></label>
           </ActionForm></Card>
           <Card title="Source and sign-up"><ActionForm action={saveOutcome} button="Save sign-up" hidden={{ id }}>
             <label className="block font-semibold">Where they heard of us<select name="channel" defaultValue={e.channel} className="field mt-1.5 font-normal">{Object.entries(channels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
             <label className="block font-semibold">Signed up for our services on<input name="signedUpOn" type="date" defaultValue={e.signedUpOn ?? ""} className="field mt-1.5 font-normal" /><span className="mt-1 block text-sm font-normal text-slate">The day they formally agreed. This counts towards the target.</span></label>
+            <label className="block font-semibold">Travelled on<input name="travelledOn" type="date" defaultValue={e.travelledOn ?? ""} className="field mt-1.5 font-normal" /><span className="mt-1 block text-sm font-normal text-slate">The day they left to study abroad. Counted separately from sign-ups.</span></label>
             <label className="block font-semibold">Expected income (₹)<input name="expectedInr" inputMode="numeric" defaultValue={e.expectedInr ?? ""} className="field mt-1.5 font-normal" /></label>
             <label className="block font-semibold">Received so far (₹)<input name="receivedInr" inputMode="numeric" defaultValue={e.receivedInr ?? ""} className="field mt-1.5 font-normal" /></label>
           </ActionForm></Card>

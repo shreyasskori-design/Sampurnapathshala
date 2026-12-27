@@ -166,11 +166,28 @@ try {
       await p.getByLabel(/^Signed up for our services on/).fill("2026-12-26"); await p.getByLabel(/^Expected income/).fill("1,50,000"); await p.getByRole("button", { name: "Save sign-up" }).click(); await p.getByText("Signed up for our services on 26 December 2026").waitFor(); equal((await one("select expected_inr n from enquiries where id=?", [eid])).n, 150000);
       await p.goto(`${base}/admin/performance?month=2027-01`); await p.getByText("of 100", { exact: true }).waitFor(); await p.getByLabel("Meta Ads").fill("35,000"); await p.getByRole("button", { name: "Save Jan 2027" }).click(); await p.getByText("Saved", { exact: true }).waitFor(); equal((await one("select value v from monthly_figures where metric='spend:meta_ads'")).v, 35000); return (await p.getByText("₹35,000").count()) > 0;
     });
+    await check("Leads", "A UK May lead is marked, can be filtered, and travel is recorded apart from sign-up", async () => {
+      const year = new Date().getMonth() > 0 ? new Date().getFullYear() + 1 : new Date().getFullYear();
+      await db.query("update enquiries set destination='United Kingdom', intake=?, status='new', attempted_at=null, applied_at=null where id=?", [`May ${year}`, eid]);
+      await p.goto(`${base}/admin/enquiries?intake=May+${year}`); await p.locator("tbody tr").getByText(/^(Call today|Offer September)$/).waitFor(); equal(await p.locator("tbody tr").count(), 1, "rows");
+      await p.goto(`${base}/admin/enquiries/${eid}`); await p.getByLabel(/^Travelled on/).fill("2026-12-25"); await p.getByRole("button", { name: "Save sign-up" }).click(); await p.getByText("Add the sign-up date first").waitFor();
+      await p.goto(`${base}/admin/enquiries/${eid}`); await p.getByLabel(/^Travelled on/).fill("2026-12-26"); await p.getByRole("button", { name: "Save sign-up" }).click(); await p.getByText("Travelled to study on 26 December 2026").waitFor(); equal((await one("select travelled_on d from enquiries where id=?", [eid])).d, "2026-12-26");
+      await p.getByLabel("Wants to start").selectOption(`September ${year}`); await p.getByRole("button", { name: "Save progress" }).click(); await p.getByText(`Start month: May ${year} → September ${year}`).waitFor(); equal((await one("select intake i from enquiries where id=?", [eid])).i, `September ${year}`);
+      await p.goto(`${base}/admin/performance`); return (await p.getByText("1 of 120", { exact: true }).count()) === 1;
+    });
     await check("Leads", "Staff add a lead by hand, a repeated number is noticed, and one press logs a call", async () => {
       const fill = async () => { await p.goto(`${base}/admin/enquiries/new`); await p.getByLabel("Student's name").fill("Walk In"); await p.getByLabel("Mobile number").fill("98000 00077"); await p.getByLabel("Where they heard of us").selectOption("walk_in"); await p.getByLabel(/asked us to contact them/).check(); await p.getByRole("button", { name: "Add this lead" }).click(); };
       await fill(); await p.getByRole("heading", { name: "Walk In" }).waitFor(); await p.getByRole("button", { name: "Called, no answer" }).click(); await p.getByText("New lead → Contact attempted").waitFor(); const r = await one("select id, status, channel, attempted_at a, contacted_at c, follow_up_on f from enquiries where phone='+919800000077'"); equal(r.status, "contact_attempted"); equal(r.channel, "walk_in"); equal(!!r.a, true); equal(r.c, null);
       const wa = await p.getByRole("link", { name: /After a missed call/ }).getAttribute("href"); equal(wa?.startsWith("https://wa.me/919800000077?text="), true, "WhatsApp link");
       await fill(); await p.getByText("already saved for Walk In").waitFor(); return equal((await one("select count(*) n from enquiries where phone='+919800000077'")).n, 1, "leads");
+    });
+    await check("Leads", "A CSV upload adds and assigns leads, emails the counsellor once and never repeats a number", async () => {
+      const csv = "full_name,whatsapp_number,email,when_would_you_like_to_start\nCsv One,p:+919800000171,csv1@example.test,May 2027\nCsv Two,98000 00172,,Still exploring\nCsv Bad,12,,\nCsv Two Again,9800000172,,\n";
+      const upload = async () => { await p.goto(`${base}/admin/enquiries/import`); await p.getByLabel(/^CSV file/).setInputFiles({ name: "leads.csv", mimeType: "text/csv", buffer: Buffer.from(csv) }); await p.getByLabel(/asked us to contact them/).check(); await p.getByRole("button", { name: "Upload these leads" }).click(); };
+      await upload(); await p.getByText(/^2 added for /).waitFor(); await p.getByText("Row 4, Csv Bad: the phone number is not valid.").waitFor(); await p.getByText("Row 5, Csv Two Again: skipped").waitFor();
+      const r = await one("select count(*) n, count(assigned_to) a, min(channel) c, count(follow_up_on) f from enquiries where name like 'Csv %'"); equal([r.n, r.a, r.c, r.f].join(), "2,2,meta_ads,2");
+      await until("email", () => mail.some((m) => m.includes("2 new leads for you")));
+      await upload(); await p.getByText(/^Nobody was added/).waitFor(); equal((await one("select count(*) n from enquiries where name like 'Csv %'")).n, 2, "leads"); return equal((await one("select count(*) n from email_outbox where subject='2 new leads for you'")).n, 1, "emails");
     });
     await check("Automation", "Student emails follow the switches, consent, dates and unsubscribing, and never repeat", async () => {
       const add = (email: string, days: number, more = "") => db.query(`insert into enquiries (reference,submission_id,kind,name,email,phone,consent_text,destination,created_at,marketing_consent,status,complete) values (?,uuid(),'general','Seq Test',?,'+919800000099','x','Germany',utc_timestamp(3)-interval ? hour${more})`, [`SP-${email.slice(0, 6)}`, email, days * 24 + 1]);

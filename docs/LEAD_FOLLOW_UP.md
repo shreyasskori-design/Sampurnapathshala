@@ -7,6 +7,15 @@ How the dashboard makes sure that no student is forgotten, and how results are m
 1. Open **Enquiries** and tick **Due now**. Late ones come first.
 2. Call or message the student, then press one button under **Log a contact**. It adds a note and sets the next date.
 3. Add everyone who called, sent a WhatsApp message or visited with **Add a lead**.
+4. Have a list, such as the lead export from Meta? Use **Enquiries > Upload a CSV**.
+
+## Upload a CSV
+
+- The first row needs a name column and a phone or WhatsApp column. Email, city, country, course and start month are read when they are there. The rules are in `src/lib/admin/lead-file.ts`.
+- Choose the source and the counsellor. The counsellor gets one email with the list, if the box is ticked.
+- Everyone is due the same day. A number that is already saved is skipped, and rows with a problem are listed while the rest are added.
+- Leads count from the day of the upload. The day they first asked is kept in the message.
+- At most 500 leads and 2 MB a file. Never upload a bought list.
 
 ## Stages
 
@@ -26,6 +35,21 @@ How the dashboard makes sure that no student is forgotten, and how results are m
 | Lost / Not interested | Closed, with a reason | None |
 
 **Signed up for our services on** is separate from the stage. It is the day the student formally agreed, and it is what counts towards the target of 100.
+
+**Travelled on** is the day they left to study abroad. It comes months later and is counted separately, towards the goal of 120 by December 2027.
+
+## Start month
+
+The list shows when each student wants to start, and can be filtered by it. Change it under **Progress** when a student's plan changes. The Performance page counts leads, sign-ups and departures for each start month.
+
+UK starts in May have the least time, so the dashboard marks them:
+
+| Mark | When | What to do |
+|---|---|---|
+| Call today | A new UK May lead, until 20 February | Call the same day. A complete application should go out by 28 February. |
+| Offer September | A UK May lead after 20 February, with no application started | Suggest September. A WhatsApp message is ready on the student's page. |
+
+Only some UK universities start in May. These are our planning dates, so check the course's own page.
 
 Rules are in `src/lib/pipeline.ts`. Moving a lead back clears later milestone dates, so a wrong click does not stay in the reports.
 

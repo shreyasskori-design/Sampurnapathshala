@@ -27,7 +27,7 @@ export default async function Performance({ searchParams }: { searchParams: Prom
   const e = t.enquiries;
   const [{ month: asked }, { targets }, leads, figures] = await Promise.all([
     searchParams, getSettings(),
-    db.select({ createdAt: e.createdAt, status: e.status, channel: e.channel, signedUpOn: e.signedUpOn, receivedInr: e.receivedInr, followUpOn: e.followUpOn, attemptedAt: e.attemptedAt, contactedAt: e.contactedAt, qualifiedAt: e.qualifiedAt, counselledAt: e.counselledAt, appliedAt: e.appliedAt, submittedAt: e.submittedAt, offerAt: e.offerAt, enrolledAt: e.enrolledAt }).from(e),
+    db.select({ createdAt: e.createdAt, status: e.status, channel: e.channel, signedUpOn: e.signedUpOn, travelledOn: e.travelledOn, destination: e.destination, intake: e.intake, receivedInr: e.receivedInr, followUpOn: e.followUpOn, attemptedAt: e.attemptedAt, contactedAt: e.contactedAt, qualifiedAt: e.qualifiedAt, counselledAt: e.counselledAt, appliedAt: e.appliedAt, submittedAt: e.submittedAt, offerAt: e.offerAt, enrolledAt: e.enrolledAt }).from(e),
     db.select().from(t.monthlyFigures).orderBy(asc(t.monthlyFigures.month)),
   ]);
   const today = indianDay();
@@ -48,6 +48,7 @@ export default async function Performance({ searchParams }: { searchParams: Prom
           </div>
           <div className="relative mt-5 h-3 rounded-full bg-sky" aria-hidden="true"><div className="h-full rounded-full bg-blue" style={{ width: `${Math.min(100, (r.target.signups / Math.max(1, r.target.goal)) * 100)}%` }} /><span className="absolute -top-1 h-5 w-0.5 bg-navy" style={{ left: `${Math.min(99.5, (r.target.expected / Math.max(1, r.target.goal)) * 100)}%` }} /></div>
           <p className="mt-4">The plan expects {one(r.target.expected)} by today, shown by the dark line. {r.target.daysLeft} days are left until {formatDate(targets.deadline)}.{r.target.left > 0 && r.target.perMonth !== null && ` Reaching the target needs about ${one(r.target.perMonth)} sign-ups a month from now on.`}</p>
+          <p className="mt-4 border-t pt-4"><strong className="font-semibold">{n(r.travelled)} of {n(targets.sentGoal)}</strong> students have travelled to study abroad. The goal is for {formatDate(targets.sentDeadline)}.</p>
         </Card>
         <ul className="grid gap-px overflow-hidden rounded-lg border bg-line sm:grid-cols-2 xl:grid-cols-4">
           <Stat label="Waiting for a first contact" value={n(r.care.waiting)} />
@@ -62,6 +63,9 @@ export default async function Performance({ searchParams }: { searchParams: Prom
         <section><h2 className="mb-4 text-2xl">Month by month, against the plan</h2>
           <Table head={["Month", "Leads", "Qualified", "Counselled", "Applications", "Sign-ups", "Spent"]} empty="Set the target's deadline in Settings.">{r.months.map((m) => <tr key={m.month}><th scope="row" className="whitespace-nowrap px-4 py-3 text-left font-semibold">{monthName(m.month)}</th>{against(m.leads, m.target?.leads)}{against(m.qualified, m.target?.qualified)}{against(m.counselled, m.target?.counselled)}{against(m.applied, m.target?.applied)}{against(m.signups, m.target?.signups)}<td className="tabular-nums">{inr(m.spend)}</td></tr>)}</Table>
           <p className="mt-3 text-slate">The plan&apos;s numbers are assumptions. Change them in Settings, under Student target.</p>
+        </section>
+        <section><h2 className="mb-4 text-2xl">By start month</h2>
+          <Table head={["Wants to start", "Destinations", "Leads", "Qualified", "Sent to a university", "Sign-ups", "Travelled"]} empty="No leads yet.">{r.byStart.map((s) => <tr key={s.start} className="tabular-nums"><th scope="row" className="whitespace-nowrap px-4 py-3 text-left font-semibold">{s.start ? monthName(s.start) : "Not decided"}</th><td>{s.places.join(", ") || "Not given"}</td><td>{n(s.leads)}</td><td>{n(s.qualified)}</td><td>{n(s.applied)}</td><td>{n(s.signups)}</td><td>{n(s.travelled)}</td></tr>)}</Table>
         </section>
         <Card title="How far leads have come"><ol>{r.funnel.map((f) => <li key={f.name} className="grid items-center gap-x-5 gap-y-1 border-b py-2.5 last:border-0 sm:grid-cols-[15rem_1fr_6rem]"><span>{f.name}</span><span aria-hidden="true" className="h-3"><span className="block h-full rounded-r-[4px] bg-blue" style={{ width: `${(f.share ?? 0) * 100}%` }} /></span><span className="tabular-nums sm:text-right"><strong className="font-semibold">{n(f.n)}</strong> <span className="text-slate">{pc(f.share)}</span></span></li>)}</ol></Card>
         <section><h2 className="mb-4 text-2xl">Where students come from</h2>

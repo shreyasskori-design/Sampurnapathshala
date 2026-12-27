@@ -1,8 +1,8 @@
-import { addDays, channels, isOpen, type Channel, type Milestones } from "./pipeline";
+import { addDays, channels, isOpen, startMonth, type Channel, type Milestones } from "./pipeline";
 import type { EnquiryStatus } from "./site";
 
 /** Turns leads and typed-in figures into the performance page. No database here, so the sums can be tested. */
-export type LeadRow = Milestones & { createdAt: Date; status: EnquiryStatus; channel: string; signedUpOn: string | null; receivedInr: number | null; followUpOn: string | null };
+export type LeadRow = Milestones & { createdAt: Date; status: EnquiryStatus; channel: string; signedUpOn: string | null; travelledOn: string | null; destination: string; intake: string; receivedInr: number | null; followUpOn: string | null };
 export type Figure = { month: string; metric: string; value: number };
 export type Target = { month: string; leads: string; qualified: string; counselled: string; applied: string; signups: string };
 export const TARGET_START = "2026-12-26";
@@ -37,6 +37,7 @@ export function expectedBy(today: string, goal: number, deadline: string, target
 
 export function summarise(leads: LeadRow[], figures: Figure[], targets: Target[], goal: number, deadline: string, today: string) {
   const signups = leads.filter((l) => l.signedUpOn).length;
+  const travelled = leads.filter((l) => l.travelledOn).length;
   const expected = expectedBy(today, goal, deadline, targets);
   const daysLeft = Math.max(0, days(today, deadline));
   const left = Math.max(0, goal - signups);
@@ -58,7 +59,7 @@ export function summarise(leads: LeadRow[], figures: Figure[], targets: Target[]
     ["Enquiries", leads.length], ["Contacted", leads.filter((l) => l.contactedAt).length], ["Qualified", leads.filter((l) => l.qualifiedAt).length],
     ["Counselling completed", leads.filter((l) => l.counselledAt).length], ["Signed up for our services", signups],
     ["Application started", leads.filter((l) => l.appliedAt).length], ["Application submitted", leads.filter((l) => l.submittedAt).length],
-    ["Offer received", leads.filter((l) => l.offerAt).length], ["Enrolled at university", leads.filter((l) => l.enrolledAt).length],
+    ["Offer received", leads.filter((l) => l.offerAt).length], ["Enrolled at university", leads.filter((l) => l.enrolledAt).length], ["Travelled to study", travelled],
   ];
   const funnel = reached.map(([name, n]) => ({ name, n, share: ratio(n, leads.length) }));
 
@@ -69,12 +70,20 @@ export function summarise(leads: LeadRow[], figures: Figure[], targets: Target[]
     return { key, name: channels[key], leads: own.length, qualified, signups: won, spend, received, perLead: spend ? ratio(spend, own.length) : null, perQualified: spend ? ratio(spend, qualified) : null, perSignup: spend ? ratio(spend, won) : null, returned: ratio(received, spend) };
   }).filter((c) => c.leads || c.spend).sort((a, b) => b.leads - a.leads);
 
+  // Every start month a student has named, soonest first, then those who have not decided.
+  const starts = new Map<string, LeadRow[]>();
+  for (const l of leads) { const key = startMonth(l.intake) ?? ""; starts.set(key, [...(starts.get(key) ?? []), l]); }
+  const byStart = [...starts].sort(([a], [b]) => (a || "9999").localeCompare(b || "9999")).map(([start, own]) => ({
+    start, leads: own.length, qualified: own.filter((l) => l.qualifiedAt).length, applied: own.filter((l) => l.submittedAt).length, signups: own.filter((l) => l.signedUpOn).length, travelled: own.filter((l) => l.travelledOn).length,
+    places: [...new Set(own.map((l) => l.destination).filter((d) => d && !/not (decided|sure)/i.test(d)))].sort(),
+  }));
+
   const spend = spendOf(() => true), received = leads.reduce((n, l) => n + (l.receivedInr ?? 0), 0);
   const waits = leads.filter((l) => l.attemptedAt).map((l) => (l.attemptedAt!.getTime() - l.createdAt.getTime()) / 3_600_000).sort((a, b) => a - b);
   const open = leads.filter((l) => isOpen(l.status));
   return {
     target: { goal, deadline, signups, expected, daysLeft, left, perMonth: daysLeft ? (left / daysLeft) * 30.4 : null, state: state as "reached" | "on_track" | "close" | "behind" },
-    months, funnel, byChannel,
+    travelled, months, funnel, byChannel, byStart,
     money: { spend, received, perLead: spend ? ratio(spend, leads.length) : null, perSignup: spend ? ratio(spend, signups) : null, returned: ratio(received, spend) },
     care: {
       waiting: open.filter((l) => !l.attemptedAt).length, late: open.filter((l) => l.followUpOn && l.followUpOn < today).length, noDate: open.filter((l) => !l.followUpOn).length,

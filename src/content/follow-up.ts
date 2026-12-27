@@ -8,7 +8,7 @@ import type { EnquiryStatus } from "@/lib/site";
 export type Lead = { name: string; reference: string; destination: string; course: string; intake: string };
 type Email = { key: string; day: number; subject: string; heading: string; paragraphs: string[]; button: { label: string; path: string } };
 const first = (l: Lead) => l.name.split(" ")[0];
-const place = (l: Lead) => (l.destination && !/not (decided|sure)/i.test(l.destination) ? l.destination : "");
+const place = (l: Lead) => (l.destination && !/not (decided|sure)/i.test(l.destination) ? l.destination.replace(/^(United|Netherlands)/, "the $1") : "");
 
 /** To students who sent an enquiry and have not been reached. Covered by their consent to be answered. */
 export const enquiryEmails = (l: Lead, countryPath: string): Email[] => [
@@ -73,13 +73,14 @@ export const nurtureEmails = (l: Lead): Email[] => [
 ];
 
 /** Offered on the student's page, chosen by stage. */
-export function whatsAppMessages(l: Lead, status: EnquiryStatus): { title: string; text: string }[] {
+export function whatsAppMessages(l: Lead, status: EnquiryStatus, offerSeptember = false): { title: string; text: string }[] {
   const hello = `Hello ${first(l)}, this is Sampurna Pathshala, Bengaluru.`;
   const about = place(l) ? `studying in ${place(l)}` : "studying abroad";
   const all: Record<string, { title: string; text: string }> = {
     welcome: { title: "First reply", text: `${hello} Thank you for your enquiry about ${about} (${l.reference}). When is a good time to call you today or tomorrow, between 10 am and 6 pm?` },
     missed: { title: "After a missed call", text: `${hello} We tried to call you about your enquiry (${l.reference}). Please send us a time that suits you, or call us back on this number.` },
     last: { title: "Last try", text: `${hello} We have not been able to reach you about ${about}. Shall we keep your enquiry open? Reply YES for a call, or NO and we will close it.` },
+    september: { title: "Suggest a September start", text: `${hello} You asked about starting in the UK in May. Little time is left to prepare a complete application for May, and more courses start in September. Shall we look at September together? Send us a time that suits you, between 10 am and 6 pm.` },
     book: { title: "Offer a counselling session", text: `${hello} The next step is a free counselling session. Please bring your marksheets, any English test score and a rough budget. Would you like to meet at our office, by video or by phone? A parent is welcome to join.` },
     remind: { title: "Remind about the session", text: `${hello} A reminder of your counselling session: [day and time]. Please keep your marksheets ready. If you need another time, reply here.` },
     summary: { title: "After the session", text: `${hello} Thank you for your time today. As discussed: [two or three options]. Next step: [what, and by when]. Please send any questions here.` },
@@ -93,5 +94,5 @@ export function whatsAppMessages(l: Lead, status: EnquiryStatus): { title: strin
     new: ["welcome", "missed"], contact_attempted: ["missed", "last"], contacted: ["book"], qualified: ["book"], counselling_scheduled: ["remind"],
     counselling_completed: ["summary", "documents"], application_initiated: ["documents", "submitted"], application_submitted: ["submitted", "offer"], offer_received: ["offer", "visa"], visa_process: ["visa"], enrolled: ["review"], closed: [],
   };
-  return byStage[status].map((k) => all[k]);
+  return [...(offerSeptember ? ["september"] : []), ...byStage[status]].map((k) => all[k]);
 }
