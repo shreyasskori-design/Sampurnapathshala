@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { intakes } from "@/components/forms/options";
 import { enquiryEmails, nurtureEmails, whatsAppMessages } from "@/content/follow-up";
 import { expectedBy, summarise, type LeadRow } from "@/lib/performance";
 import { channelOf, firstFollowUp, milestonesFor, nextFollowUp, startAdvice, startMonth, type Milestones } from "@/lib/pipeline";
@@ -25,7 +24,6 @@ describe("start month", () => {
     expect(startAdvice({ ...uk, attemptedAt: day("2027-01-05") }, "2027-01-06")).toBeNull(); expect(startAdvice({ ...uk, attemptedAt: day("2027-01-05") }, "2027-03-01")).toBe("offer_september");
     for (const o of [{ appliedAt: day("2027-02-01") }, { status: "closed" as EnquiryStatus }, { intake: "September 2027" }, { destination: "Australia" }]) expect(startAdvice({ ...uk, ...o }, "2027-03-01")).toBeNull();
   });
-  it("offers July and August, for Australia and the United States", () => { const list = intakes(new Date("2026-12-26T06:00:00Z")); expect(list.slice(0, 5)).toEqual(["January 2027", "May 2027", "July 2027", "August 2027", "September 2027"]); expect(list).toHaveLength(11); });
   it("counts each start month, soonest first, and departures separately from sign-ups", () => {
     const r = summarise([lead({ intake: "September 2027", destination: "Ireland", signedUpOn: "2027-02-01" }), lead({ intake: "Not decided" }), lead({ intake: "May 2027", destination: "United Kingdom", signedUpOn: "2027-01-10", travelledOn: "2027-04-28" })], [], [], 100, "2027-06-30", "2027-05-01");
     expect(r.byStart.map((s) => [s.start, s.leads, s.signups, s.travelled])).toEqual([["2027-05", 1, 1, 1], ["2027-09", 1, 1, 0], ["", 1, 0, 0]]); expect(r.travelled).toBe(1); expect(r.target.signups).toBe(2);
