@@ -1,6 +1,6 @@
 "use server";
 import { randomBytes } from "node:crypto";
-import { and, eq, like as startsWith } from "drizzle-orm";
+import { and, eq, inArray, like as startsWith } from "drizzle-orm";
 import { refresh, updateTag } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -9,9 +9,10 @@ import sharp from "sharp";
 import { z } from "zod";
 import { db, errorCode, t, transaction, type Tx } from "@/db";
 import { parseForm, publishingRules, type Errors } from "@/lib/admin/parse";
+import { decode, readLeads } from "@/lib/admin/lead-file";
 import { resources, settingGroups } from "@/lib/admin/resources";
 import { audit, can, createSession, destroySession, endSessions, makeResetToken, readResetToken, requireUser, RESET_MINUTES, type Role } from "@/lib/auth";
-import { mailProvider, processOutbox, sendNow } from "@/lib/email";
+import { mailProvider, processOutbox, queueEmail, sendNow } from "@/lib/email";
 import { hashPassword, passwordProblem, verifyPassword } from "@/lib/password";
 import { figureMetrics } from "@/lib/performance";
 import { channels, likelihoods, lostReasons, milestonesFor, nextFollowUp } from "@/lib/pipeline";
@@ -235,6 +236,48 @@ export async function createLead(_: FormState, form: FormData): Promise<FormStat
   });
   await audit(me.id, "Added a lead", `enquiry ${added}`);
   redirect(`/admin/enquiries/${added}`);
+}
+/** Many leads from one file. Good rows are saved even when others have a problem, and a saved number is never added twice. */
+export async function importLeads(_: FormState, form: FormData): Promise<FormState> {
+  const me = await requireUser("leads");
+  const file = form.get("file"), channel = text(form, "channel");
+  if (!(file instanceof File) || !file.size) return { message: "Choose a CSV file." };
+  if (file.size > 2_000_000) return { message: "The file is too large. The limit is 2 MB." };
+  if (!Object.hasOwn(channels, channel)) return { message: "Choose where the leads came from." };
+  if (form.get("consent") !== "on") return { message: "Upload only people who asked us to contact them." };
+  const [owner] = await db.select({ id: t.users.id, name: t.users.name, email: t.users.email }).from(t.users).where(and(eq(t.users.id, id(form, "assignedTo")), eq(t.users.active, true)));
+  if (!owner) return { message: "Choose a counsellor." };
+  const { leads, problems } = readLeads(decode(new Uint8Array(await file.arrayBuffer())));
+  const fileName = file.name.replace(/[^\w. -]/g, "").slice(0, 80) || "a file";
+  const errors: Errors = Object.fromEntries(problems.map((p, i) => [`row${i}`, p]));
+  const added = !leads.length ? [] : await transaction(async (tx) => {
+    const known = new Set((await tx.select({ phone: t.enquiries.phone }).from(t.enquiries).where(inArray(t.enquiries.phone, leads.map((l) => l.phone)))).map((r) => r.phone));
+    const fresh = leads.filter((l) => {
+      if (known.has(l.phone)) { errors[`line${l.line}`] = `Row ${l.line}, ${l.name}: skipped, this number is already saved.`; return false; }
+      known.add(l.phone);
+      return true;
+    });
+    const values = fresh.map(({ line: _line, ...l }) => ({
+      ...l, reference: makeReference(), submissionId: crypto.randomUUID(), kind: "staff", channel, assignedTo: owner.id, followUpOn: indianDay(),
+      consentText: `Uploaded by ${me.name} from ${fileName}, who confirmed that this person asked us to get in touch about studying abroad.`,
+    }));
+    if (!values.length) return values;
+    await tx.insert(t.enquiries).values(values);
+    if (form.get("tell") === "on") await queueEmail(tx, {
+      to: owner.email, subject: `${values.length} new ${values.length === 1 ? "lead" : "leads"} for you`, heading: `${owner.name.split(" ")[0]}, you have ${values.length} new ${values.length === 1 ? "lead" : "leads"}`,
+      paragraphs: [`${me.name} assigned ${values.length === 1 ? "this student" : "these students"} to you. Please call or message them today, then log each contact in the dashboard.`, ...(values.length > 25 ? ["The first 25 are below. The dashboard has the rest."] : [])],
+      rows: values.slice(0, 25).map((v) => [v.name.split(" ")[0], [v.reference, v.intake && `wants to start: ${v.intake}`].filter(Boolean).join(", ")]),
+      button: { label: "Open your leads", url: `${SITE_URL}/admin/enquiries?assigned=${owner.id}&due=1` },
+    });
+    return values;
+  });
+  if (added.length) {
+    await audit(me.id, "Uploaded leads", `${added.length} from ${fileName}, for ${owner.name}`);
+    after(() => processOutbox());
+  }
+  refresh();
+  const skipped = Object.keys(errors).length;
+  return { ok: added.length > 0, errors, message: `${added.length ? `${added.length} added for ${owner.name}.` : "Nobody was added."}${skipped && leads.length ? ` ${skipped} not added, see above.` : ""}` };
 }
 export async function saveFigures(_: FormState, form: FormData): Promise<FormState> {
   const me = await requireUser("performance");

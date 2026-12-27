@@ -7,6 +7,15 @@ How the dashboard makes sure that no student is forgotten, and how results are m
 1. Open **Enquiries** and tick **Due now**. Late ones come first.
 2. Call or message the student, then press one button under **Log a contact**. It adds a note and sets the next date.
 3. Add everyone who called, sent a WhatsApp message or visited with **Add a lead**.
+4. Have a list, such as the lead export from Meta? Use **Enquiries > Upload a CSV**.
+
+## Upload a CSV
+
+- The first row needs a name column and a phone or WhatsApp column. Email, city, country, course and start month are read when they are there. The rules are in `src/lib/admin/lead-file.ts`.
+- Choose the source and the counsellor. The counsellor gets one email with the list, if the box is ticked.
+- Everyone is due the same day. A number that is already saved is skipped, and rows with a problem are listed while the rest are added.
+- Leads count from the day of the upload. The day they first asked is kept in the message.
+- At most 500 leads and 2 MB a file. Never upload a bought list.
 
 ## Stages
 

@@ -181,6 +181,14 @@ try {
       const wa = await p.getByRole("link", { name: /After a missed call/ }).getAttribute("href"); equal(wa?.startsWith("https://wa.me/919800000077?text="), true, "WhatsApp link");
       await fill(); await p.getByText("already saved for Walk In").waitFor(); return equal((await one("select count(*) n from enquiries where phone='+919800000077'")).n, 1, "leads");
     });
+    await check("Leads", "A CSV upload adds and assigns leads, emails the counsellor once and never repeats a number", async () => {
+      const csv = "full_name,whatsapp_number,email,when_would_you_like_to_start\nCsv One,p:+919800000171,csv1@example.test,May 2027\nCsv Two,98000 00172,,Still exploring\nCsv Bad,12,,\nCsv Two Again,9800000172,,\n";
+      const upload = async () => { await p.goto(`${base}/admin/enquiries/import`); await p.getByLabel(/^CSV file/).setInputFiles({ name: "leads.csv", mimeType: "text/csv", buffer: Buffer.from(csv) }); await p.getByLabel(/asked us to contact them/).check(); await p.getByRole("button", { name: "Upload these leads" }).click(); };
+      await upload(); await p.getByText(/^2 added for /).waitFor(); await p.getByText("Row 4, Csv Bad: the phone number is not valid.").waitFor(); await p.getByText("Row 5, Csv Two Again: skipped").waitFor();
+      const r = await one("select count(*) n, count(assigned_to) a, min(channel) c, count(follow_up_on) f from enquiries where name like 'Csv %'"); equal([r.n, r.a, r.c, r.f].join(), "2,2,meta_ads,2");
+      await until("email", () => mail.some((m) => m.includes("2 new leads for you")));
+      await upload(); await p.getByText(/^Nobody was added/).waitFor(); equal((await one("select count(*) n from enquiries where name like 'Csv %'")).n, 2, "leads"); return equal((await one("select count(*) n from email_outbox where subject='2 new leads for you'")).n, 1, "emails");
+    });
     await check("Automation", "Student emails follow the switches, consent, dates and unsubscribing, and never repeat", async () => {
       const add = (email: string, days: number, more = "") => db.query(`insert into enquiries (reference,submission_id,kind,name,email,phone,consent_text,destination,created_at,marketing_consent,status,complete) values (?,uuid(),'general','Seq Test',?,'+919800000099','x','Germany',utc_timestamp(3)-interval ? hour${more})`, [`SP-${email.slice(0, 6)}`, email, days * 24 + 1]);
       await add("follow@example.test", 2, ",false,'new',true"); await add("spoken@example.test", 2, ",false,'contacted',true"); await add("halfwa@example.test", 2, ",false,'new',false"); await add("agreed@example.test", 7, ",true,'contacted',true"); await add("optout@example.test", 7, ",true,'contacted',true"); await add("oldone@example.test", 20, ",false,'new',true");

@@ -21,7 +21,7 @@ export default async function Enquiries({ searchParams }: { searchParams: Promis
   const rows = await db.select({ e: t.enquiries, owner: t.users.name }).from(t.enquiries).leftJoin(t.users, eq(t.users.id, t.enquiries.assignedTo)).where(where).orderBy(...(f.due ? [asc(t.enquiries.followUpOn)] : []), desc(t.enquiries.createdAt)).limit(SIZE).offset((page - 1) * SIZE);
   const query = (extra: object = {}) => new URLSearchParams({ ...f, ...extra } as Record<string, string>).toString();
   return (
-    <Page title="Enquiries" intro={`${total} ${total === 1 ? "person" : "people"} in this view`} actions={<><Link href="/admin/enquiries/new" className="btn btn-primary btn-sm">Add a lead</Link>{can(me.role, "leads.export") && <a href={`/admin/export/enquiries?${query()}`} className="btn btn-line btn-sm">Export this view to CSV</a>}</>}>
+    <Page title="Enquiries" intro={`${total} ${total === 1 ? "person" : "people"} in this view`} actions={<><Link href="/admin/enquiries/new" className="btn btn-primary btn-sm">Add a lead</Link><Link href="/admin/enquiries/import" className="btn btn-line btn-sm">Upload a CSV</Link>{can(me.role, "leads.export") && <a href={`/admin/export/enquiries?${query()}`} className="btn btn-line btn-sm">Export this view to CSV</a>}</>}>
       {erased && <p role="status" className="mb-5 rounded-md bg-[#eef6dd] px-4 py-2.5 font-semibold text-leafink">The enquiry has been permanently erased.</p>}
       <form className="mb-6 grid gap-3 rounded-lg bg-ivory p-4 sm:grid-cols-2 xl:grid-cols-4">
         <input name="q" type="search" defaultValue={f.q} aria-label="Search" placeholder="Name, phone, email, reference" className="field" />
