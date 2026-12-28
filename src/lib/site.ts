@@ -131,6 +131,15 @@ export const shortName = (c: { slug: string; name: string }) => shortNames[c.slu
 export const mentions = (c: { slug: string; name: string }, text: string) =>
   [c.name, shortName(c).replace("the ", "")].some((n) => new RegExp(`\\b${n}\\b`).test(text));
 
+type Guide = { slug: string; title: string; excerpt: string; category: string };
+/** What to read after a guide: first about the same country, then the same category, then the newest. */
+export function readNext<T extends Guide>(guide: Guide, all: T[], countries: { slug: string; name: string }[], count = 3): T[] {
+  const about = (g: Guide) => countries.filter((c) => mentions(c, `${g.title} ${g.excerpt}`)).map((c) => c.slug);
+  const own = about(guide);
+  const rank = (g: Guide) => (about(g).some((c) => own.includes(c)) ? 0 : g.category === guide.category ? 1 : 2);
+  return all.filter((g) => g.slug !== guide.slug).sort((a, b) => rank(a) - rank(b)).slice(0, count);
+}
+
 export const months = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December",

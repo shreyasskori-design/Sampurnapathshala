@@ -30,7 +30,7 @@ export default async function CountryPage({ params }: Props) {
   const country = await getCountry((await params).slug);
   if (!country) notFound();
   const [universities, scholarships, articles, countries] = await Promise.all([listUniversities({ country: country.slug }, 6), listScholarships(country.slug), listArticles(), listCountries()]);
-  const guides = articles.filter((a) => mentions(country, `${a.title} ${a.excerpt}`)).slice(0, 4);
+  const guides = articles.filter((a) => mentions(country, `${a.title} ${a.excerpt}`)).slice(0, 8);
   const total = countries.find((c) => c.slug === country.slug)?.universities ?? 0;
   const own = scholarships.filter((s) => s.countrySlug === country.slug);
   const name = withThe(country.name);
