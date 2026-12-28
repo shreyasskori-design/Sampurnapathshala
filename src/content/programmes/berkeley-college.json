@@ -1,0 +1,22 @@
+{"kind": "subjects", "source": "US Department of Education, College Scorecard", "sourceUrl": "https://collegescorecard.ed.gov/data/", "checkedOn": "2026-12-28", "programmes": [
+["Accounting and Related Services (Bachelor's)", "accounting", "undergraduate", "", "", [], ""],
+["Business Administration, Management and Operations (Associate's)", "business-management", "undergraduate", "", "", [], ""],
+["Business Administration, Management and Operations (Bachelor's)", "business-management", "undergraduate", "", "", [], ""],
+["Computer/Information Technology Administration and Management (Associate's)", "computer-science", "undergraduate", "", "", [], ""],
+["Computer/Information Technology Administration and Management (Bachelor's)", "computer-science", "undergraduate", "", "", [], ""],
+["Criminal Justice and Corrections (Associate's)", "law", "undergraduate", "", "", [], ""],
+["Criminal Justice and Corrections (Bachelor's)", "law", "undergraduate", "", "", [], ""],
+["Finance and Financial Management Services (Associate's)", "finance", "undergraduate", "", "", [], ""],
+["Finance and Financial Management Services (Bachelor's)", "finance", "undergraduate", "", "", [], ""],
+["Health and Medical Administrative Services (Associate's)", "healthcare", "undergraduate", "", "", [], ""],
+["Health and Medical Administrative Services (Bachelor's)", "healthcare", "undergraduate", "", "", [], ""],
+["International Business (Associate's)", "business-management", "undergraduate", "", "", [], ""],
+["International Business (Bachelor's)", "business-management", "undergraduate", "", "", [], ""],
+["Legal Professions and Studies (Associate's)", "law", "undergraduate", "", "", [], ""],
+["Legal Professions and Studies (Bachelor's)", "law", "undergraduate", "", "", [], ""],
+["Marketing (Associate's)", "business-management", "undergraduate", "", "", [], ""],
+["Marketing (Bachelor's)", "business-management", "undergraduate", "", "", [], ""],
+["Specialized Sales, Merchandising and  Marketing Operations (Associate's)", "business-management", "undergraduate", "", "", [], ""],
+["Specialized Sales, Merchandising and  Marketing Operations (Bachelor's)", "business-management", "undergraduate", "", "", [], ""],
+["Business Administration, Management and Operations (Master's)", "business-management", "postgraduate", "", "", [], ""]
+]}

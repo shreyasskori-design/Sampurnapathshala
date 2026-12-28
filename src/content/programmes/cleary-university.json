@@ -1,0 +1,12 @@
+{"kind": "subjects", "source": "US Department of Education, College Scorecard", "sourceUrl": "https://collegescorecard.ed.gov/data/", "checkedOn": "2026-12-28", "programmes": [
+["Accounting and Related Services (Bachelor's)", "accounting", "undergraduate", "", "", [], ""],
+["Business Administration, Management and Operations (Associate's)", "business-management", "undergraduate", "", "", [], ""],
+["Business Administration, Management and Operations (Bachelor's)", "business-management", "undergraduate", "", "", [], ""],
+["Hospitality Administration/Management (Bachelor's)", "hospitality", "undergraduate", "", "", [], ""],
+["Management Sciences and Quantitative Methods (Associate's)", "business-management", "undergraduate", "", "", [], ""],
+["Business Administration, Management and Operations (Master's)", "business-management", "postgraduate", "", "", [], ""],
+["Finance and Financial Management Services (Master's)", "finance", "postgraduate", "", "", [], ""],
+["Human Resources Management and Services (Master's)", "business-management", "postgraduate", "", "", [], ""],
+["International Business (Master's)", "business-management", "postgraduate", "", "", [], ""],
+["Management Information Systems and Services (Master's)", "computer-science", "postgraduate", "", "", [], ""]
+]}

@@ -47,3 +47,11 @@ Updated 25 December 2026
 ## Next phase
 
 Connect website email, and finish the legal pages and DKIM.
+
+## Course lists, started 28 December 2026
+
+- One file per university in `src/content/programmes`. `kind: "courses"` lists named courses from the university's own site, with start months and the international tuition fee where the page states them. `kind: "subjects"` lists the subjects of recent US degrees, from the College Scorecard.
+- A new or changed file loads by itself at the next start (`src/db/programmes.ts`). It replaces rows from earlier files and keeps courses that staff added or edited.
+- Values that a page does not state stay empty and show as "Ask us". Never fill them by guessing.
+- Shreyas's rule: show tuition fees, and never mention universities' application fees, not even to say there are none.
+- The scripts that read the sites are in the project files, `research/course-reader`.

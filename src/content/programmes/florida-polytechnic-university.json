@@ -1,0 +1,23 @@
+{"kind": "subjects", "source": "US Department of Education, College Scorecard", "sourceUrl": "https://collegescorecard.ed.gov/data/", "checkedOn": "2026-12-28", "programmes": [
+["Applied Mathematics (Bachelor's)", "sciences", "undergraduate", "", "", [], ""],
+["Computer Engineering (Associate's)", "computer-science", "undergraduate", "", "", [], ""],
+["Computer Engineering (Bachelor's)", "computer-science", "undergraduate", "", "", [], ""],
+["Computer Science (Associate's)", "computer-science", "undergraduate", "", "", [], ""],
+["Computer Science (Bachelor's)", "computer-science", "undergraduate", "", "", [], ""],
+["Data Analytics (Associate's)", "data-science", "undergraduate", "", "", [], ""],
+["Data Analytics (Bachelor's)", "data-science", "undergraduate", "", "", [], ""],
+["Data Science (Associate's)", "data-science", "undergraduate", "", "", [], ""],
+["Data Science (Bachelor's)", "data-science", "undergraduate", "", "", [], ""],
+["Electrical, Electronics, and Communications Engineering (Bachelor's)", "engineering", "undergraduate", "", "", [], ""],
+["Engineering Physics (Bachelor's)", "engineering", "undergraduate", "", "", [], ""],
+["Environmental/Environmental Health Engineering (Associate's)", "healthcare", "undergraduate", "", "", [], ""],
+["Environmental/Environmental Health Engineering (Bachelor's)", "healthcare", "undergraduate", "", "", [], ""],
+["Intelligence, Command Control and Information Operations (Bachelor's)", "social-sciences", "undergraduate", "", "", [], ""],
+["Liberal Arts and Sciences, General Studies and Humanities (Associate's)", "sciences", "undergraduate", "", "", [], ""],
+["Liberal Arts and Sciences, General Studies and Humanities (Bachelor's)", "sciences", "undergraduate", "", "", [], ""],
+["Mechanical Engineering (Bachelor's)", "engineering", "undergraduate", "", "", [], ""],
+["Computer and Information Sciences (Master's)", "computer-science", "postgraduate", "", "", [], ""],
+["Data Science (Master's)", "data-science", "postgraduate", "", "", [], ""],
+["Engineering (Master's)", "engineering", "postgraduate", "", "", [], ""],
+["Engineering-Related Fields (Master's)", "engineering", "postgraduate", "", "", [], ""]
+]}

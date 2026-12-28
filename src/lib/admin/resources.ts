@@ -39,9 +39,9 @@ export const resources: Record<string, Resource> = {
     ],
   },
   programmes: {
-    table: table(t.programmes), title: "Programmes", one: "programme", nameField: "title", search: ["title"], intro: "Individual courses offered by a university.",
+    table: table(t.programmes), title: "Programmes", one: "programme", nameField: "title", search: ["title"], intro: "Individual courses offered by a university. A course you add or edit here stays as you leave it when the lists are checked again.",
     columns: [["title", "Programme"], ["level", "Level"], ["area", "Subject"]],
-    fields: [{ name: "title", label: "Programme name", type: "text", required: true }, { name: "universityId", label: "University", type: "reference", to: "universities", required: true }, { name: "area", label: "Subject", type: "select", options: { ...areas }, required: true }, { name: "level", label: "Level", type: "select", options: { ...levels }, required: true }, { name: "duration", label: "Length", type: "text" }, { name: "url", label: "Programme page", type: "url" }],
+    fields: [{ name: "title", label: "Programme name", type: "text", required: true }, { name: "universityId", label: "University", type: "reference", to: "universities", required: true }, { name: "area", label: "Subject", type: "select", options: { ...areas }, required: true }, { name: "level", label: "Level", type: "select", options: { ...levels }, required: true }, { name: "duration", label: "Length", type: "text" }, { name: "intakes", label: "Start months", type: "multi", options: same(months), wide: true }, { name: "tuition", label: "Tuition fee for international students", type: "text", help: "With its year, for example £18,500 (2027/28)." }, { name: "url", label: "Programme page", type: "url" }],
   },
   countries: {
     table: table(t.countries), title: "Destinations", one: "destination", nameField: "name", publicPath: "/destinations", search: ["name"], intro: "One page per country. Visa and work facts need an official source and a date.",

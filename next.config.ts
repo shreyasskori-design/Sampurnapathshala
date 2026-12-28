@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // Images uploaded in the admin panel are served by /media/[id].
   images: { formats: ["image/avif", "image/webp"], localPatterns: [{ pathname: "/**" }] },
-  outputFileTracingIncludes: { "/**": ["./drizzle/**", "./src/content/seed/**", "./src/content/blog/**"] },
+  outputFileTracingIncludes: { "/**": ["./drizzle/**", "./src/content/seed/**", "./src/content/programmes/**", "./src/content/blog/**"] },
   experimental: { serverActions: { bodySizeLimit: "6mb" } },
   async headers() {
     return [

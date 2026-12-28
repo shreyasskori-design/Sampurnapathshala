@@ -118,7 +118,7 @@ A realistic budget protects your studies. It also makes loan and visa paperwork 
 
 ## Before you leave
 
-- Application fees and test fees
+- Test fees
 - Tuition deposit
 - Visa fee and any health charge
 - Medical tests, where required

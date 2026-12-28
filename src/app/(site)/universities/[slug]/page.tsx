@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { EnquiryForm } from "@/components/forms/enquiry-form";
 import { UniversityRow } from "@/components/site/cards";
 import { ConsultButton } from "@/components/site/consult";
+import { CourseList } from "@/components/site/course-list";
 import { Sources } from "@/components/site/parts";
 import { Copy, CountryShape, JsonLd, PageHero } from "@/components/ui/bits";
 import { getUniversity, listUniversities } from "@/lib/queries";
@@ -26,6 +27,9 @@ export default async function UniversityPage({ params }: Props) {
   if (!found) notFound();
   const { university: u, country, programmes } = found;
   const similar = (await listUniversities({ country: country.slug }, 4)).filter((x) => x.slug !== u.slug).slice(0, 3);
+  // Lists from the university's site link to each course. Lists from an official register name subjects only.
+  const named = programmes.some((p) => p.url || !p.researchedOn);
+  const researchedOn = programmes.map((p) => p.researchedOn).filter((d) => d !== null).sort().at(-1);
   const crumbs = [{ name: "Universities", href: "/universities" }, { name: u.name, href: `/universities/${u.slug}` }];
   const facts: [string, string][] = [
     ["Tuition", formatFees(u) ? `${formatFees(u)}${u.tuitionNote ? ". See the note below" : ""}` : "Confirm with a counsellor"], ["Intakes", u.intakes.join(", ") || "Confirm with a counsellor"],
@@ -42,14 +46,12 @@ export default async function UniversityPage({ params }: Props) {
       <dl className="wrap grid gap-px pt-10 sm:grid-cols-2 lg:grid-cols-4">{facts.map(([k, v]) => <div key={k} className="border-t-2 border-navy py-4 pr-6"><dt className="text-slate">{k}</dt><dd className="mt-1 font-semibold">{v}</dd></div>)}</dl>
       <div className="wrap grid gap-14 py-16 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-20">
         <div className="space-y-14">
-          <section aria-labelledby="programmes"><h2 id="programmes" className="h-section">Programmes</h2>
-            {programmes.length ? (
-              <div className="mt-6 overflow-x-auto"><table className="w-full min-w-[34rem] text-left">
-                <thead><tr className="border-b-2 border-navy"><th className="py-2.5 pr-4 font-semibold">Programme</th><th className="py-2.5 pr-4 font-semibold">Level</th><th className="py-2.5 pr-4 font-semibold">Length</th></tr></thead>
-                <tbody>{programmes.map((p) => <tr key={p.id} className="border-b align-top"><td className="py-3 pr-4">{p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue underline underline-offset-2">{p.title}</a> : <span className="font-semibold">{p.title}</span>}<span className="block text-[.95rem] text-slate">{areaName(p.area)}</span></td><td className="py-3 pr-4">{levelName(p.level)}</td><td className="py-3 pr-4">{p.duration || "Ask us"}</td></tr>)}</tbody>
-              </table></div>
-            ) : <p className="mt-4 text-slate">Subjects include {u.areas.map(areaName).join(", ") || "a range of disciplines"}. Ask us for the current programme list.</p>}
-            {programmes.length > 0 && <p className="mt-4 text-slate">This is a selection. The university&apos;s own site has the full list.</p>}
+          <section aria-labelledby="programmes"><h2 id="programmes" className="h-section">{named ? "Courses" : programmes.length ? "Degree subjects" : "Courses"}</h2>
+            {programmes.length ? <CourseList items={programmes.map(({ id, title, level, duration, url, intakes, tuition }) => ({ id, title, level, duration, url, intakes, tuition }))} />
+              : <p className="mt-4 text-slate">Subjects include {u.areas.map(areaName).join(", ") || "a range of disciplines"}. Ask us for the current course list.</p>}
+            {programmes.length > 0 && <p className="mt-4 text-slate">{named
+              ? `From the university's own website${researchedOn ? `, checked on ${formatDate(researchedOn)}` : ""}. Fees are tuition for international students. Where a start month or fee is missing, the page did not state it clearly. We confirm both with the university before you apply.`
+              : `Subjects in which this university has recently awarded degrees, from the US Department of Education${researchedOn ? `, checked on ${formatDate(researchedOn)}` : ""}. Course names, start months and fees are on the university's own site, and we confirm them with you.`}</p>}
           </section>
           {([["Entry requirements", u.entryRequirements], ["English language", u.englishRequirements], ["Tuition fees", [formatFees(u), u.tuitionNote].filter(Boolean).join(". ").replace("..", ".")], ["Application deadlines", u.deadlines], ["Scholarships", u.scholarships]] as const).filter(([, text]) => text?.trim()).map(([title, text]) => <section key={title}><h2 className="h-section mb-4 text-[clamp(1.6rem,2.5vw,2.1rem)]">{title}</h2><Copy text={text} /></section>)}
           {!u.entryRequirements.trim() && <section><h2 className="h-section mb-4 text-[clamp(1.6rem,2.5vw,2.1rem)]">Entry requirements and dates</h2><p className="text-slate">These depend on your course and intake. Ask us and we will check them with the university for you.</p></section>}
