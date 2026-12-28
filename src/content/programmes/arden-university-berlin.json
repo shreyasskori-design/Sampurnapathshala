@@ -1,0 +1,16 @@
+{"kind": "courses", "source": "Course pages on the university website", "sourceUrl": "https://arden.ac.uk/", "checkedOn": "2026-12-28", "programmes": [
+["BA (Hons) Business Management", "business-management", "undergraduate", "3 years", "https://arden.ac.uk/berlin/our-courses/undergraduate/business-degrees/ba-hons-business-management", [], ""],
+["BA (Hons) Business Management (Marketing)", "business-management", "undergraduate", "3 years", "https://arden.ac.uk/berlin/our-courses/undergraduate/business-degrees/ba-hons-business-management-marketing", [], ""],
+["BA (Hons) Business Management (Tourism)", "hospitality", "undergraduate", "3 years", "https://arden.ac.uk/berlin/our-courses/undergraduate/business-degrees/ba-hons-business-management-tourism", [], ""],
+["BSc (Hons) Computing", "computer-science", "undergraduate", "3 years", "https://arden.ac.uk/berlin/our-courses/undergraduate/degrees/bsc-computing", [], ""],
+["BSc (Hons) Health and Care Management", "healthcare", "undergraduate", "3 years", "https://arden.ac.uk/berlin/our-courses/undergraduate/healthcare-and-social-care/bsc-hons-health-and-care-management", [], ""],
+["Business Management (Human Resource Management) (Bachelor's)", "business-management", "undergraduate", "3 years", "https://arden.ac.uk/berlin/our-courses/undergraduate/business-degrees/ba-hons-business-management-human-resource-management", [], ""],
+["Master of Public Health (MPH)", "healthcare", "postgraduate", "1 year", "https://arden.ac.uk/berlin/our-courses/postgraduate/masters/master-of-public-health", [], ""],
+["MSc Cyber Security", "computer-science", "postgraduate", "1 year", "https://arden.ac.uk/berlin/our-courses/postgraduate/masters/msc-cyber-security", [], ""],
+["MSc Data Science", "data-science", "postgraduate", "1 year", "https://arden.ac.uk/berlin/our-courses/postgraduate/masters/msc-data-science", [], ""],
+["MSc Engineering Management", "engineering", "postgraduate", "", "https://arden.ac.uk/berlin/our-courses/postgraduate/masters/msc-engineering-management", [], ""],
+["MSc Project Management", "business-management", "postgraduate", "1 year", "https://arden.ac.uk/berlin/our-courses/postgraduate/masters/msc-project-management", [], ""],
+["MSc Strategic Digital Marketing", "business-management", "postgraduate", "1 year", "https://arden.ac.uk/berlin/our-courses/postgraduate/masters/msc-strategic-digital-marketing", [], ""],
+["MSc Strategic Human Resource Management", "business-management", "postgraduate", "1 year", "https://arden.ac.uk/berlin/our-courses/postgraduate/masters/msc-strategic-human-resource-management", [], ""],
+["MSc Supply Chain Management and Logistics", "business-management", "postgraduate", "1 year", "https://arden.ac.uk/berlin/our-courses/postgraduate/masters/msc-supply-chain-management-and-logistics", [], ""]
+]}

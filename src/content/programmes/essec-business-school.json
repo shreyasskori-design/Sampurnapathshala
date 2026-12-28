@@ -1,0 +1,13 @@
+{"kind": "courses", "source": "Course pages on the university website", "sourceUrl": "https://www.essec.edu/", "checkedOn": "2026-12-28", "programmes": [
+["BSc in Artificial Intelligence, Data & Management Sciences", "artificial-intelligence", "undergraduate", "", "https://www.essec.edu/en/program/bsc-artificial-intelligence-data-management-sciences-parcoursup/", [], ""],
+["Global MBA", "business-management", "postgraduate", "", "https://www.essec.edu/en/program/global-mba/", [], ""],
+["Master in Finance (MIF)", "finance", "postgraduate", "", "https://www.essec.edu/en/program/master-in-finance/", [], ""],
+["Master in Financial Engineering and Data Analysis (FEDA)", "data-science", "postgraduate", "", "https://www.essec.edu/en/program/master-financial-engineering-and-data-analysis-feda/", [], ""],
+["Master in International Business & Supply Chain Management (IBSCM)", "business-management", "postgraduate", "", "https://www.essec.edu/en/program/master-international-business-and-supply-chain-management-ibscm/", [], ""],
+["Master in Luxury Management", "business-management", "postgraduate", "", "https://www.essec.edu/en/program/master-in-luxury-management/", [], ""],
+["Master in Strategy & Management of International Business (SMIB)", "business-management", "postgraduate", "", "https://www.essec.edu/en/program/master-strategy-management-international-business/", [], ""],
+["MSc CentraleSupélec-ESSEC Entrepreneurs (ENTREP)", "business-management", "postgraduate", "", "https://www.essec.edu/en/program/msc-centralesupelec-essec-entrepreneurs/", [], ""],
+["MSc in Hospitality Management (IMHI)", "hospitality", "postgraduate", "", "https://www.essec.edu/en/program/msc-hospitality-management/", [], ""],
+["MSc in Marketing Management and Digital (MMD)", "business-management", "postgraduate", "", "https://www.essec.edu/en/program/msc-marketing-management-digital/", [], ""],
+["PhD Program", "social-sciences", "doctoral", "", "https://www.essec.edu/en/program/program-phd/", [], ""]
+]}

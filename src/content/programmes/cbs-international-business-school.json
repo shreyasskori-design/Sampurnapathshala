@@ -1,0 +1,14 @@
+{"kind": "courses", "source": "Course pages on the university website", "sourceUrl": "https://www.cbs.de/", "checkedOn": "2026-12-28", "programmes": [
+["Business & AI (B.Sc.)", "artificial-intelligence", "undergraduate", "", "https://www.cbs.de/en/bachelors-degree-germany/business-ai", ["September"], ""],
+["Business Psychology (B.Sc.)", "business-management", "undergraduate", "", "https://www.cbs.de/en/bachelors-degree-germany/business-psychology", ["March", "September"], ""],
+["Finance and Management (B.Sc.)", "finance", "undergraduate", "", "https://www.cbs.de/en/bachelors-degree-germany/finance-and-management", ["March", "September"], ""],
+["International Business (B.Sc.)", "business-management", "undergraduate", "", "https://www.cbs.de/en/bachelors-degree-germany/international-business", ["March", "September"], ""],
+["AI & Digital Transformation (M.Sc.)", "artificial-intelligence", "postgraduate", "", "https://www.cbs.de/en/masters-degree-germany/ai-digital-transformation", ["September"], ""],
+["Business Psychology and Management (M.Sc.)", "business-management", "postgraduate", "", "https://www.cbs.de/en/masters-degree-germany/business-psychology", ["September"], ""],
+["Business Technology part-time (Master's)", "business-management", "postgraduate", "", "https://www.cbs.de/en/masters-degree-germany/mbt-business-and-technology", ["September"], ""],
+["Global Finance (M.Sc.)", "finance", "postgraduate", "", "https://www.cbs.de/en/masters-degree-germany/msc-global-finance", ["March", "September"], ""],
+["International Business & Management Master (M.Sc.)", "business-management", "postgraduate", "", "https://www.cbs.de/en/masters-degree-germany/ma-international-business", ["March", "September"], ""],
+["Strategic Management Part-Time (M.Sc.)", "business-management", "postgraduate", "", "https://www.cbs.de/en/masters-degree-germany/msc-strategic-management-consulting", ["September"], ""],
+["Strategy & Consulting (M.Sc.)", "social-sciences", "postgraduate", "", "https://www.cbs.de/en/masters-degree-germany/business-consulting", ["September"], ""],
+["Supply Chain & Logistics (M.Sc.)", "business-management", "postgraduate", "", "https://www.cbs.de/en/masters-degree-germany/masters-supply-chain-management", ["September"], ""]
+]}
