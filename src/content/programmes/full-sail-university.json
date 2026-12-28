@@ -1,4 +1,4 @@
-{"kind": "courses", "source": "Programme list on the university website", "sourceUrl": "https://www.fullsail.edu/", "checkedOn": "2026-12-28", "programmes": [
+{"kind": "subjects", "source": "US Department of Education, College Scorecard", "sourceUrl": "https://collegescorecard.ed.gov/data/", "checkedOn": "2026-12-28", "programmes": [
 ["Arts, Entertainment, and Media Management (Associate's)", "design", "undergraduate", "", "", [], ""],
 ["Arts, Entertainment, and Media Management (Bachelor's)", "design", "undergraduate", "", "", [], ""],
 ["Audiovisual Communications Technologies/Technicians (Associate's)", "design", "undergraduate", "", "", [], ""],
@@ -43,17 +43,16 @@
 ["Rhetoric and Composition/Writing Studies (Bachelor's)", "social-sciences", "undergraduate", "", "", [], ""],
 ["Visual and Performing Arts (Associate's)", "design", "undergraduate", "", "", [], ""],
 ["Visual and Performing Arts (Bachelor's)", "design", "undergraduate", "", "", [], ""],
-["Business Intelligence Master's", "business-management", "postgraduate", "", "https://www.fullsail.edu/degrees/business-intelligence-master", [], ""],
-["Computer Science Master's", "computer-science", "postgraduate", "", "https://www.fullsail.edu/degrees/computer-science-master", [], ""],
-["Creative Writing MFA", "media-communication", "postgraduate", "", "https://www.fullsail.edu/degrees/creative-writing-mfa", [], ""],
-["Digital Marketing Master's", "business-management", "postgraduate", "", "https://www.fullsail.edu/degrees/digital-marketing-master", [], ""],
-["Entertainment Business - Sports Management Track Master's", "healthcare", "postgraduate", "", "https://www.fullsail.edu/degrees/ebms-sports-management-track", [], ""],
-["Entertainment Business Master's", "business-management", "postgraduate", "", "https://www.fullsail.edu/degrees/entertainment-business-master", [], ""],
-["Film Production MFA", "design", "postgraduate", "", "https://www.fullsail.edu/degrees/film-production-mfa", [], ""],
-["Game Design Master's", "design", "postgraduate", "", "https://www.fullsail.edu/degrees/game-design-master", [], ""],
-["Innovation & Entrepreneurship Master's", "business-management", "postgraduate", "", "https://www.fullsail.edu/degrees/innovation-and-entrepreneurship-master", [], ""],
-["Instructional Design & Technology Master's", "design", "postgraduate", "", "https://www.fullsail.edu/degrees/instructional-design-and-technology-master", [], ""],
-["Media Design MFA", "design", "postgraduate", "", "https://www.fullsail.edu/degrees/media-design-mfa", [], ""],
-["New Media Journalism Master's", "media-communication", "postgraduate", "", "https://www.fullsail.edu/degrees/new-media-journalism-master", [], ""],
-["Public Relations Master's", "media-communication", "postgraduate", "", "https://www.fullsail.edu/degrees/public-relations-master", [], ""]
+["Arts, Entertainment, and Media Management (Master's)", "design", "postgraduate", "", "", [], ""],
+["Computer Engineering (Master's)", "computer-science", "postgraduate", "", "", [], ""],
+["Design and Applied Arts (Master's)", "design", "postgraduate", "", "", [], ""],
+["Educational/Instructional Media Design (Master's)", "design", "postgraduate", "", "", [], ""],
+["Entrepreneurial and Small Business Operations (Master's)", "business-management", "postgraduate", "", "", [], ""],
+["Film/Video and Photographic Arts (Master's)", "design", "postgraduate", "", "", [], ""],
+["Human Computer Interaction (Master's)", "computer-science", "postgraduate", "", "", [], ""],
+["Journalism (Master's)", "media-communication", "postgraduate", "", "", [], ""],
+["Management Information Systems and Services (Master's)", "computer-science", "postgraduate", "", "", [], ""],
+["Marketing (Master's)", "business-management", "postgraduate", "", "", [], ""],
+["Public Relations, Advertising, and Applied Communication (Master's)", "media-communication", "postgraduate", "", "", [], ""],
+["Rhetoric and Composition/Writing Studies (Master's)", "social-sciences", "postgraduate", "", "", [], ""]
 ]}
