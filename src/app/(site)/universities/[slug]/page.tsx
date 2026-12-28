@@ -29,6 +29,7 @@ export default async function UniversityPage({ params }: Props) {
   const similar = (await listUniversities({ country: country.slug }, 4)).filter((x) => x.slug !== u.slug).slice(0, 3);
   // Lists from the university's site link to each course. Lists from an official register name subjects only.
   const named = programmes.some((p) => p.url || !p.researchedOn);
+  const fromRegister = named && programmes.some((p) => !p.url && p.researchedOn);
   const researchedOn = programmes.map((p) => p.researchedOn).filter((d) => d !== null).sort().at(-1);
   const crumbs = [{ name: "Universities", href: "/universities" }, { name: u.name, href: `/universities/${u.slug}` }];
   const facts: [string, string][] = [
@@ -50,7 +51,7 @@ export default async function UniversityPage({ params }: Props) {
             {programmes.length ? <CourseList items={programmes.map(({ id, title, level, duration, url, intakes, tuition }) => ({ id, title, level, duration, url, intakes, tuition }))} />
               : <p className="mt-4 text-slate">Subjects include {u.areas.map(areaName).join(", ") || "a range of disciplines"}. Ask us for the current course list.</p>}
             {programmes.length > 0 && <p className="mt-4 text-slate">{named
-              ? `From the university's own website${researchedOn ? `, checked on ${formatDate(researchedOn)}` : ""}. Fees are tuition for international students. Where a start month or fee is missing, the page did not state it clearly. We confirm both with the university before you apply.`
+              ? `From the university's own website${researchedOn ? `, checked on ${formatDate(researchedOn)}` : ""}. Fees are tuition for international students. Where a start month or fee is missing, the page did not state it clearly. We confirm both with the university before you apply.${fromRegister ? " Subjects without a link are from the US Department of Education's list of degrees awarded." : ""}`
               : `Subjects in which this university has recently awarded degrees, from the US Department of Education${researchedOn ? `, checked on ${formatDate(researchedOn)}` : ""}. Course names, start months and fees are on the university's own site, and we confirm them with you.`}</p>}
           </section>
           {([["Entry requirements", u.entryRequirements], ["English language", u.englishRequirements], ["Tuition fees", [formatFees(u), u.tuitionNote].filter(Boolean).join(". ").replace("..", ".")], ["Application deadlines", u.deadlines], ["Scholarships", u.scholarships]] as const).filter(([, text]) => text?.trim()).map(([title, text]) => <section key={title}><h2 className="h-section mb-4 text-[clamp(1.6rem,2.5vw,2.1rem)]">{title}</h2><Copy text={text} /></section>)}

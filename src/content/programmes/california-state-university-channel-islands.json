@@ -1,4 +1,4 @@
-{"kind": "subjects", "source": "US Department of Education, College Scorecard", "sourceUrl": "https://collegescorecard.ed.gov/data/", "checkedOn": "2026-12-28", "programmes": [
+{"kind": "courses", "source": "Programme list on the university website", "sourceUrl": "https://www.csuci.edu/admissions/graduates/", "checkedOn": "2026-12-28", "programmes": [
 ["Anthropology (Bachelor's)", "social-sciences", "undergraduate", "", "", [], ""],
 ["Biology (Bachelor's)", "sciences", "undergraduate", "", "", [], ""],
 ["Business Administration, Management and Operations (Bachelor's)", "business-management", "undergraduate", "", "", [], ""],
@@ -26,10 +26,18 @@
 ["Romance Languages, Literatures, and Linguistics (Bachelor's)", "social-sciences", "undergraduate", "", "", [], ""],
 ["Sociology (Bachelor's)", "social-sciences", "undergraduate", "", "", [], ""],
 ["Visual and Performing Arts (Bachelor's)", "design", "undergraduate", "", "", [], ""],
-["Biotechnology (Master's)", "social-sciences", "postgraduate", "", "", [], ""],
-["Business Administration, Management and Operations (Master's)", "business-management", "postgraduate", "", "", [], ""],
-["Computer Science (Master's)", "computer-science", "postgraduate", "", "", [], ""],
-["Education (Master's)", "social-sciences", "postgraduate", "", "", [], ""],
-["Mathematics (Master's)", "sciences", "postgraduate", "", "", [], ""],
-["Registered Nursing, Nursing Administration, Nursing Research and Clinical Nursing (Master's)", "healthcare", "postgraduate", "", "", [], ""]
+["Master of Arts in Early Childhood Studies", "social-sciences", "postgraduate", "", "https://www.csuci.edu/education/programs/ecs/ma-ecs/index.html", [], ""],
+["Master of Arts in Education", "social-sciences", "postgraduate", "", "https://www.csuci.edu/education/programs/masters-arts-education/index.html", [], ""],
+["Master of Arts in English", "social-sciences", "postgraduate", "", "https://ext.csuci.edu/programs/graduate/ma-english/index.htm", [], ""],
+["Master of Arts in Psychology", "social-sciences", "postgraduate", "", "https://www.csuci.edu/arts-sciences/psychology/masters.html", [], ""],
+["Master of Business Administration (MBA)", "business-management", "postgraduate", "", "https://ext.csuci.edu/programs/graduate/mba/index.htm", [], ""],
+["Master of Healthcare Administration (MHA)", "healthcare", "postgraduate", "", "https://ext.csuci.edu/programs/graduate/mha/index.htm", [], ""],
+["Master of Public Administration (MPA)", "business-management", "postgraduate", "", "https://www.csuci.edu/arts-sciences/political-science/mpa/index.html", [], ""],
+["Master of Science in Biotechnology and Bioinformatics", "data-science", "postgraduate", "", "https://ext.csuci.edu/programs/graduate/ms-biotech-bioinfo/", [], ""],
+["Master of Science in Business Analytics (MSBA)", "data-science", "postgraduate", "", "https://www.csuci.edu/business/programs/ms-business-analytics/index.html", [], ""],
+["Master of Science in Computer Science", "computer-science", "postgraduate", "", "https://ext.csuci.edu/programs/graduate/ms-computer-science/index.htm", [], ""],
+["Master of Science in Mathematics", "sciences", "postgraduate", "", "https://ext.csuci.edu/programs/graduate/ms-mathematics/", [], ""],
+["Master of Science in Nursing (MSN)", "healthcare", "postgraduate", "", "https://ext.csuci.edu/programs/graduate/ms-nursing/index.htm", [], ""],
+["Master of Science in School Counseling with Pupil Personnel Services Credential", "healthcare", "postgraduate", "", "https://www.csuci.edu/education/programs/ms-school-counseling/index.html", [], ""],
+["Doctor of Education in Educational Leadership", "business-management", "doctoral", "", "https://www.csuci.edu/education/programs/educational-leadership/index.html", [], ""]
 ]}
