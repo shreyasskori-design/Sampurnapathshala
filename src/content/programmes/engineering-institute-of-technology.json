@@ -1,0 +1,15 @@
+{"kind": "courses", "source": "Course pages on the university website", "sourceUrl": "https://www.eit.edu.au/", "checkedOn": "2026-12-28", "programmes": [
+["Bachelor of Science (Civil and Structural Engineering)", "engineering", "undergraduate", "", "https://www.eit.edu.au/courses/on-campus-bachelor-of-science-civil-and-structural-engineering/", ["February", "July"], ""],
+["Bachelor of Science (Electrical Engineering)", "engineering", "undergraduate", "", "https://www.eit.edu.au/courses/on-campus-bachelor-of-science-electrical-engineering/", ["February", "July"], ""],
+["Bachelor of Science (Industrial Automation Engineering)", "engineering", "undergraduate", "", "https://www.eit.edu.au/courses/on-campus-bachelor-of-science-industrial-automation-engineering/", [], ""],
+["Bachelor of Science (Mechanical Engineering)", "engineering", "undergraduate", "", "https://www.eit.edu.au/courses/on-campus-bachelor-of-science-mechanical-engineering/", ["February", "July"], ""],
+["Master of Engineering (Civil: Structural)", "engineering", "postgraduate", "24 months", "https://www.eit.edu.au/courses/on-campus-master-of-engineering-civil-structural/", ["February", "July"], ""],
+["Master of Engineering (Electrical Systems)", "engineering", "postgraduate", "24 months", "https://www.eit.edu.au/courses/on-campus-master-of-engineering-electrical-systems/", ["February", "July"], ""],
+["Master of Engineering (Industrial Automation)", "engineering", "postgraduate", "24 months", "https://www.eit.edu.au/courses/on-campus-master-of-engineering-industrial-automation/", ["February", "July"], ""],
+["Master of Engineering (Mechanical)", "engineering", "postgraduate", "24 months", "https://www.eit.edu.au/courses/on-campus-master-of-engineering-mechanical/", ["February", "July"], ""],
+["Master of Engineering – Applied Research (Civil: Structural)", "engineering", "postgraduate", "24 months", "https://www.eit.edu.au/courses/on-campus-master-of-engineering-applied-research-civil-structural/", ["February", "July"], ""],
+["Master of Engineering – Applied Research (Electrical Systems)", "engineering", "postgraduate", "24 months", "https://www.eit.edu.au/courses/on-campus-master-of-engineering-applied-research-electrical-systems/", ["February", "July"], ""],
+["Master of Engineering – Applied Research (Industrial Automation)", "engineering", "postgraduate", "24 months", "https://www.eit.edu.au/courses/on-campus-master-of-engineering-applied-research-industrial-automation/", ["February", "July"], ""],
+["Master of Engineering – Applied Research (Mechanical)", "engineering", "postgraduate", "24 months", "https://www.eit.edu.au/courses/on-campus-master-of-engineering-applied-research-mechanical/", ["February", "July"], ""],
+["Doctor of Engineering", "engineering", "doctoral", "36 months", "https://www.eit.edu.au/courses/doctor-of-engineering/", ["February", "July"], ""]
+]}

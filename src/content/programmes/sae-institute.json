@@ -1,0 +1,15 @@
+{"kind": "courses", "source": "Course pages on the university website", "sourceUrl": "https://sae.edu.au/", "checkedOn": "2026-12-28", "programmes": [
+["Bachelor of Animation", "design", "undergraduate", "", "https://sae.edu.au/courses/animation/bachelor-of-animation/", ["February", "May", "September"], "A$29,640 a year"],
+["Bachelor of Audio", "social-sciences", "undergraduate", "", "https://sae.edu.au/courses/audio/bachelor-of-audio/", ["February", "May", "September"], "A$29,640 a year"],
+["Bachelor of Computer Science", "computer-science", "undergraduate", "", "https://sae.edu.au/courses/computer-science/bachelor-of-computer-science/", ["February", "May", "September"], "A$29,640 a year"],
+["Bachelor of Creative Industries", "social-sciences", "undergraduate", "", "https://sae.edu.au/courses/creative-industries/bachelor-of-creative-industries/", ["February", "May", "September"], "A$29,640 a year"],
+["Bachelor of Design & Visual Communication", "design", "undergraduate", "", "https://sae.edu.au/courses/design/bachelor-of-design-visual-communication/", ["February", "May", "September"], ""],
+["Bachelor of Film (Production)", "design", "undergraduate", "", "https://sae.edu.au/courses/film/bachelor-of-film/", ["February", "May", "September"], "A$29,640 a year"],
+["Bachelor of Games Development (Games Design)", "computer-science", "undergraduate", "", "https://sae.edu.au/courses/games/bachelor-of-games-development/", ["February", "May", "September"], "A$29,640 a year"],
+["Bachelor of Games Development (Games Programming)", "computer-science", "undergraduate", "", "https://sae.edu.au/courses/games/bachelor-of-games-development-programming/", ["February", "May", "September"], "A$29,640 a year"],
+["Bachelor of Information Technology", "computer-science", "undergraduate", "", "https://sae.edu.au/courses/information-technology/bachelor-of-information-technology/", ["February", "May"], "A$29,640 a year"],
+["Bachelor of Music", "design", "undergraduate", "", "https://sae.edu.au/courses/music/bachelor-of-music/", ["February", "May", "September"], "A$29,640 a year"],
+["Bachelor of VFX and Virtual Production", "social-sciences", "undergraduate", "", "https://sae.edu.au/courses/vfx-virtual-production/bachelor-of-vfx-virtual-production/", ["February", "May", "September"], "A$29,640 a year"],
+["Master of Creative Industries", "social-sciences", "postgraduate", "", "https://sae.edu.au/courses/creative-industries/master-of-creative-industries/", ["February", "May", "September"], ""],
+["Master of Information Technology", "computer-science", "postgraduate", "", "https://sae.edu.au/courses/information-technology/master-of-information-technology/", ["February", "May", "September"], "A$25,440 a year"]
+]}
