@@ -1,0 +1,8 @@
+{"kind": "courses", "source": "Course pages on the university website", "sourceUrl": "https://www.spjain.org/", "checkedOn": "2026-12-28", "programmes": [
+["Bachelor of Business Administration", "business-management", "undergraduate", "", "https://www.spjain.org/programs/undergraduate/bba", ["January", "September"], ""],
+["Bachelor of Data Science", "data-science", "undergraduate", "", "https://www.spjain.org/programs/undergraduate/bachelor-of-data-science", ["January", "September"], ""],
+["Bachelor of Economics", "business-management", "undergraduate", "", "https://www.spjain.org/programs/undergraduate/bachelor-of-economics", [], ""],
+["Master of Applied Finance and Wealth Management", "finance", "postgraduate", "", "https://www.spjain.org/programs/postgraduate/master-of-applied-finance-and-wealth-management", ["January"], ""],
+["Master of Artificial Intelligence in Business", "artificial-intelligence", "postgraduate", "", "https://www.spjain.org/programs/postgraduate/master-of-artificial-intelligence-in-business", ["March", "September"], ""],
+["Master of Management", "business-management", "postgraduate", "", "https://www.spjain.org/programs/postgraduate/master-of-management", ["January"], ""]
+]}
