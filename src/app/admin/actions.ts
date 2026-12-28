@@ -372,7 +372,9 @@ export async function saveRecord(_: FormState, form: FormData): Promise<FormStat
   // Numbers left empty fall back to the column default when the column needs a value.
   if (values.sortOrder === null) values.sortOrder = 100;
   if (key === "articles") { if (values.published && !values.publishedAt) values.publishedAt = new Date(); }
-  if (key !== "programmes") values.updatedAt = new Date();
+  // A course saved by staff is theirs: the next check of the university's site must not replace it.
+  if (key === "programmes") values.researchedOn = null;
+  else values.updatedAt = new Date();
   const table = resource.table as unknown as typeof t.courses;
   let savedId: number;
   try {

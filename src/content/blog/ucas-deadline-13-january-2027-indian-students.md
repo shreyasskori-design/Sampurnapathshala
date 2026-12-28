@@ -7,7 +7,6 @@ image: /images/students.jpg
 credit: "Photo: Yan Krukov, Pexels licence"
 source: UCAS, 13 January 2027 deadline | https://www.ucas.com/events/2027-entry-deadline-for-all-undergraduate-courses-except-those-with-a-15-october-deadline-475546
 source: UCAS, when to apply | https://www.ucas.com/undergraduate/applying-university/ucas-undergraduate-when-apply
-source: UCAS, application fee for 2027 | https://www.ucas.com/faqs/what-is-the-application-fee-for-the-2027-cycle
 source: UCAS, personal statement | https://www.ucas.com/applying/applying-to-university/writing-your-personal-statement/how-to-write-your-personal-statement
 source: UCAS, references | https://www.ucas.com/applying/applying-university/how-get-ucas-reference
 checked: 2026-12-26
@@ -44,9 +43,7 @@ You have 4,000 characters in total, including spaces, and each answer needs at l
 
 Be specific. "I built a small app that tracks our shop's stock and learned why databases matter" says far more than "I have been passionate about computers since childhood". Write it yourself, because an interviewer may ask about anything in it.
 
-## What it costs
-
-The UCAS fee for 2027 entry is **£34.50**. One application covers up to five courses.
+One application covers up to five courses.
 
 ## A plan for the last days
 

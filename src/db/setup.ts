@@ -8,7 +8,14 @@ import { articles, courses, services } from "../content/seed";
 import { feeTerms, legalPages, refundTerms } from "../content/seed/legal";
 import { syncBlog } from "./blog";
 import { importResearch } from "./import-research";
+import { syncProgrammes } from "./programmes";
 import { db, pool, t, type Tx } from "./index";
+
+const oldTuitionNotes = [
+  { old: "A deposit of €8,000 and an application fee of €180 apply.", new: "A deposit of €8,000 applies." },
+  { old: "A €60 application fee and €212 deposit apply.", new: "A €212 deposit applies." },
+];
+const oldBudgetLine = { old: "- Application fees and test fees", new: "- Test fees" };
 
 /** One server at a time may change the schema or load starting content, even if the host starts two. */
 async function locked(run: () => Promise<void>) {
@@ -51,6 +58,12 @@ async function resetOwnerPassword(tx: Tx) {
   await tx.insert(t.settings).values(row).onDuplicateKeyUpdate({ set: row });
 }
 
+/** Text about universities' own application charges, taken off the site at Shreyas's request on 28 December 2026. Only the exact old text changes. */
+async function removeOldText(tx: Tx) {
+  for (const s of oldTuitionNotes) await tx.update(t.universities).set({ tuitionNote: sql`replace(${t.universities.tuitionNote}, ${s.old}, ${s.new})` }).where(like(t.universities.tuitionNote, `%${s.old}%`));
+  await tx.update(t.articles).set({ body: sql`replace(${t.articles.body}, ${oldBudgetLine.old}, ${oldBudgetLine.new})` }).where(like(t.articles.body, `%${oldBudgetLine.old}%`));
+}
+
 /** Fills empty tables, then adds new research and blog posts, so running it again never overwrites edits made in the admin panel. */
 export const seedDatabase = () => locked(async () => {
   await db.transaction(async (tx) => {
@@ -79,5 +92,7 @@ export const seedDatabase = () => locked(async () => {
   });
   // Separate, so that a mistake in a post cannot undo the content above.
   await db.transaction((tx) => syncBlog(tx));
+  await db.transaction((tx) => syncProgrammes(tx));
+  await db.transaction((tx) => removeOldText(tx));
   await db.transaction(resetOwnerPassword);
 });

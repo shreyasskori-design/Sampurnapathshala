@@ -1,0 +1,14 @@
+{"kind": "subjects", "source": "US Department of Education, College Scorecard", "sourceUrl": "https://collegescorecard.ed.gov/data/", "checkedOn": "2026-12-28", "programmes": [
+["Business Administration, Management and Operations (Bachelor's)", "business-management", "undergraduate", "", "", [], ""],
+["Business/Commerce (Bachelor's)", "business-management", "undergraduate", "", "", [], ""],
+["Communication and Media Studies (Bachelor's)", "media-communication", "undergraduate", "", "", [], ""],
+["Design and Applied Arts (Bachelor's)", "design", "undergraduate", "", "", [], ""],
+["International Business (Bachelor's)", "business-management", "undergraduate", "", "", [], ""],
+["Marketing (Bachelor's)", "business-management", "undergraduate", "", "", [], ""],
+["Specialized Sales, Merchandising and  Marketing Operations (Associate's)", "business-management", "undergraduate", "", "", [], ""],
+["Specialized Sales, Merchandising and  Marketing Operations (Bachelor's)", "business-management", "undergraduate", "", "", [], ""],
+["Business Administration, Management and Operations (Master's)", "business-management", "postgraduate", "", "", [], ""],
+["Business/Commerce (Master's)", "business-management", "postgraduate", "", "", [], ""],
+["Management Sciences and Quantitative Methods (Master's)", "business-management", "postgraduate", "", "", [], ""],
+["Marketing (Master's)", "business-management", "postgraduate", "", "", [], ""]
+]}

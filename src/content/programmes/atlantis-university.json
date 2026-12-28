@@ -1,0 +1,17 @@
+{"kind": "subjects", "source": "US Department of Education, College Scorecard", "sourceUrl": "https://collegescorecard.ed.gov/data/", "checkedOn": "2026-12-28", "programmes": [
+["Business Administration, Management and Operations (Associate's)", "business-management", "undergraduate", "", "", [], ""],
+["Business Administration, Management and Operations (Bachelor's)", "business-management", "undergraduate", "", "", [], ""],
+["Computer and Information Sciences (Associate's)", "computer-science", "undergraduate", "", "", [], ""],
+["Computer and Information Sciences (Bachelor's)", "computer-science", "undergraduate", "", "", [], ""],
+["Computer Engineering (Bachelor's)", "computer-science", "undergraduate", "", "", [], ""],
+["International Business (Associate's)", "business-management", "undergraduate", "", "", [], ""],
+["Registered Nursing, Nursing Administration, Nursing Research and Clinical Nursing (Bachelor's)", "healthcare", "undergraduate", "", "", [], ""],
+["Business Administration, Management and Operations (Master's)", "business-management", "postgraduate", "", "", [], ""],
+["Computer and Information Sciences (Master's)", "computer-science", "postgraduate", "", "", [], ""],
+["Computer Engineering (Master's)", "computer-science", "postgraduate", "", "", [], ""],
+["Computer/Information Technology Administration and Management (Master's)", "computer-science", "postgraduate", "", "", [], ""],
+["Education (Master's)", "social-sciences", "postgraduate", "", "", [], ""],
+["Health and Medical Administrative Services (Master's)", "healthcare", "postgraduate", "", "", [], ""],
+["Hospitality Administration/Management (Master's)", "hospitality", "postgraduate", "", "", [], ""],
+["Registered Nursing, Nursing Administration, Nursing Research and Clinical Nursing (Master's)", "healthcare", "postgraduate", "", "", [], ""]
+]}

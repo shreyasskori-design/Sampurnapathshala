@@ -145,6 +145,12 @@ export const programmes = mysqlTable("programmes", {
   level: varchar({ length: 40 }).notNull(),
   duration: text().notNull().default(sql`('')`),
   url: text().notNull().default(sql`('')`),
+  /** Start months, from the university's own page. Empty when it does not say. */
+  intakes: list<string[]>(),
+  /** The university's tuition fee for international students, with its year. */
+  tuition: varchar({ length: 120 }).notNull().default(""),
+  /** Set on rows loaded from src/content/programmes, which the next check replaces. Empty on rows written or edited by staff, which it leaves alone. */
+  researchedOn: day("researched_on"),
 }, (t) => [index("programmes_university_idx").on(t.universityId), index("programmes_area_idx").on(t.area)]);
 
 export const courses = mysqlTable("courses", {

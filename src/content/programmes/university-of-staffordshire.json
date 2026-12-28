@@ -1,0 +1,16 @@
+{"kind": "courses", "source": "Course pages on the university website", "sourceUrl": "https://www.staffs.ac.uk/", "checkedOn": "2026-12-28", "programmes": [
+["Animation BA", "design", "undergraduate", "", "https://www.staffs.ac.uk/course/animation-ba", ["September"], "£17,285"],
+["Architecture BArch", "architecture", "undergraduate", "", "https://www.staffs.ac.uk/course/architecture-barch", ["September"], "£17,285"],
+["Biomedical Science BSc", "medicine", "undergraduate", "", "https://www.staffs.ac.uk/course/biomedical-science-bsc-msci", ["September"], ""],
+["Criminology BSc", "social-sciences", "undergraduate", "", "https://www.staffs.ac.uk/course/criminology-bsc-msci", ["September"], "£17,285"],
+["Fashion BA", "design", "undergraduate", "", "https://www.staffs.ac.uk/course/fashion-ba", ["September"], "£17,285"],
+["Health and Social Care BSc", "healthcare", "undergraduate", "", "https://www.staffs.ac.uk/course/health-social-care-bsc", ["September"], ""],
+["Midwifery BMid", "healthcare", "undergraduate", "", "https://www.staffs.ac.uk/course/midwifery-bmid", ["September"], "£17,085"],
+["Operating Department Practice BSc", "social-sciences", "undergraduate", "", "https://www.staffs.ac.uk/course/operating-department-practice-bsc", ["September"], "£17,085"],
+["Paramedic Science BSc", "healthcare", "undergraduate", "", "https://www.staffs.ac.uk/course/paramedic-science-bsc", ["September"], "£17,085"],
+["Social Work BA", "social-sciences", "undergraduate", "", "https://www.staffs.ac.uk/course/social-work-ba", ["September"], "£17,285"],
+["Advanced Biomedical Science MSc", "medicine", "postgraduate", "", "https://www.staffs.ac.uk/course/advanced-biomedical-science-msc", ["September"], "£17,700"],
+["Molecular Biology and Health MSc", "healthcare", "postgraduate", "", "https://www.staffs.ac.uk/course/molecular-biology-and-health-msc", ["September"], "£17,700"],
+["Social Work MA", "social-sciences", "postgraduate", "", "https://www.staffs.ac.uk/course/social-work-ma", ["January"], ""],
+["Sociology and Social Justice MA", "social-sciences", "postgraduate", "", "https://www.staffs.ac.uk/course/sociology-social-justice-ma", ["September"], "£17,700"]
+]}

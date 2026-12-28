@@ -1,0 +1,9 @@
+{"kind": "subjects", "source": "US Department of Education, College Scorecard", "sourceUrl": "https://collegescorecard.ed.gov/data/", "checkedOn": "2026-12-28", "programmes": [
+["Business Administration, Management and Operations (Bachelor's)", "business-management", "undergraduate", "", "", [], ""],
+["Business Administration, Management and Operations (Master's)", "business-management", "postgraduate", "", "", [], ""],
+["Data Analytics (Master's)", "data-science", "postgraduate", "", "", [], ""],
+["Entrepreneurial and Small Business Operations (Master's)", "business-management", "postgraduate", "", "", [], ""],
+["Finance and Financial Management Services (Master's)", "finance", "postgraduate", "", "", [], ""],
+["International Business (Master's)", "business-management", "postgraduate", "", "", [], ""],
+["Marketing (Master's)", "business-management", "postgraduate", "", "", [], ""]
+]}

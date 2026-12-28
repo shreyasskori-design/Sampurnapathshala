@@ -1,0 +1,11 @@
+{"kind": "courses", "source": "Course pages on the university website", "sourceUrl": "https://www.ebs.edu/", "checkedOn": "2026-12-28", "programmes": [
+["Bachelor in Business Studies", "business-management", "undergraduate", "", "https://www.ebs.edu/en/ebs-business-school/bachelor-in-business-studies", [], ""],
+["Bachelor in Law, Politics and Economics", "law", "undergraduate", "", "https://www.ebs.edu/en/ebs-law-school/bachelor-in-law-politics-and-economics", [], ""],
+["Master in Business Analytics and AI", "artificial-intelligence", "postgraduate", "", "https://www.ebs.edu/en/ebs-business-school/master-in-business-analytics-and-ai", [], ""],
+["Master in Finance", "finance", "postgraduate", "", "https://www.ebs.edu/en/ebs-business-school/master-in-finance", [], ""],
+["Master in Real Estate", "social-sciences", "postgraduate", "", "https://www.ebs.edu/en/ebs-business-school/master-in-real-estate", [], ""],
+["Master of Laws", "law", "postgraduate", "", "https://www.ebs.edu/en/ebs-law-school/llm-in-international-law-politics-economics", [], ""],
+["MBA, full-time or part-time", "business-management", "postgraduate", "", "https://www.ebs.edu/en/ebs-business-school/mba", [], ""],
+["Doctoral studies in business", "business-management", "doctoral", "", "https://www.ebs.edu/en/ebs-business-school/doctoral-studies", [], ""],
+["Doctoral studies in law", "law", "doctoral", "", "https://www.ebs.edu/en/ebs-law-school/doctoral-studies", [], ""]
+]}

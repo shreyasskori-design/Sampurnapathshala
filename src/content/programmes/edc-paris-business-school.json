@@ -1,0 +1,20 @@
+{"kind": "courses", "source": "Course pages on the university website", "sourceUrl": "https://www.edcparis.edu/", "checkedOn": "2026-12-28", "programmes": [
+["Bachelor in Luxury", "social-sciences", "undergraduate", "", "https://www.edcparis.edu/en/programs/bachelor-luxury", [], "€33,600 in total"],
+["Bachelor of Science in Management", "business-management", "undergraduate", "", "https://www.edcparis.edu/en/programs/bachelor-management", [], ""],
+["Master In Management", "business-management", "postgraduate", "", "https://www.edcparis.edu/en/programs/grande-ecole-program", [], ""],
+["Master In Management Full-time specialisation 100% English (Full-English track) 4th and 5th year", "business-management", "postgraduate", "", "https://www.edcparis.edu/en/programs/programme-grande-ecole-master-full-english-track", [], ""],
+["Master In Management specialisation in work-study 4th and 5th year", "business-management", "postgraduate", "", "https://www.edcparis.edu/en/programs/grande-ecole-program-sandwich-course", [], ""],
+["MSc Artificial Intelligence in Business Analytics", "artificial-intelligence", "postgraduate", "", "https://www.edcparis.edu/en/programs/msc-artificial-intelligence-business-analysis", ["March", "September"], "€13,900 first year, €8,100 second year (2027 start)"],
+["MSc Audit & Control", "accounting", "postgraduate", "", "https://www.edcparis.edu/en/programs/master-finance-control-audit", ["March", "September"], "€22,000 in total"],
+["MSc Business Development & Business Management", "business-management", "postgraduate", "", "https://www.edcparis.edu/en/programs/master-management-commercial-business-development", ["September"], ""],
+["MSc Business Development & Project Management", "business-management", "postgraduate", "", "https://www.edcparis.edu/en/programs/master-business-project-management", ["September", "March"], "€22,000 in total"],
+["MSc Corporate Finance", "finance", "postgraduate", "", "https://www.edcparis.edu/en/programs/master-science-msc-finance-dentreprise", ["March", "September"], "€22,000 in total"],
+["MSc Digital Marketing", "business-management", "postgraduate", "", "https://www.edcparis.edu/en/programs/master-science-msc-digital-marketing", ["September"], ""],
+["MSc Digital Marketing and Data-Driven Strategy", "business-management", "postgraduate", "", "https://www.edcparis.edu/en/programs/msc-digital-marketing-and-data-driven-strategy", ["March", "September"], ""],
+["MSc Entrepreneurship & Innovation", "business-management", "postgraduate", "", "https://www.edcparis.edu/en/programs/master-science-msc-innovation-entrepreneuriat", ["September"], ""],
+["MSc Hospitality & Tourism Management", "hospitality", "postgraduate", "", "https://www.edcparis.edu/en/programs/msc-hospitality-tourism-management", ["March", "September"], ""],
+["MSc International Business", "business-management", "postgraduate", "", "https://www.edcparis.edu/en/programs/master-international-business", ["March", "September"], "€22,000 in total"],
+["MSc International Finance", "finance", "postgraduate", "", "https://www.edcparis.edu/en/programs/msc-international-finance", ["March", "September"], ""],
+["MSc Project Management", "business-management", "postgraduate", "", "https://www.edcparis.edu/en/programs/msc-project-management", ["September"], ""],
+["MSc Supply Chain Strategy", "business-management", "postgraduate", "", "https://www.edcparis.edu/en/programs/master-supply-chain-strategy", ["March", "September"], "€22,000 in total"]
+]}

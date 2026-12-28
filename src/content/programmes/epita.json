@@ -1,0 +1,17 @@
+{"kind": "courses", "source": "Course pages on the university website", "sourceUrl": "https://www.epita.fr/", "checkedOn": "2026-12-28", "programmes": [
+["Bachelor Computer Science", "computer-science", "undergraduate", "", "https://www.epita.fr/bachelor-ingenieur/bachelor-computer-science-parcours-francophone/", [], ""],
+["Bachelor Cybersécurité EPITA x École polytechnique", "computer-science", "undergraduate", "", "https://www.epita.fr/bachelor-ingenieur/bachelor-cybersecurite/", ["September"], ""],
+["Bachelor Cybersécurité à Rennes et Strasbourg", "computer-science", "undergraduate", "", "https://www.epita.fr/bachelor-ingenieur/bachelor-bac3-cybersecurite/", ["September"], ""],
+["Bachelor IA & Business", "business-management", "undergraduate", "", "https://www.epita.fr/bachelor-ingenieur/bachelor-ia-business/", ["September"], ""],
+["Bachelor IA & Data", "social-sciences", "undergraduate", "", "https://www.epita.fr/bachelor-ingenieur/bachelor-data-ia/", ["September"], ""],
+["Bachelor IA, Santé & Biotechnologie", "social-sciences", "undergraduate", "", "https://www.epita.fr/bachelor-ingenieur/bachelor-biotechnologie-ia/", ["September"], ""],
+["Bachelor of Science in Computer Science", "computer-science", "undergraduate", "", "https://www.epita.fr/bachelor-ingenieur/bachelor-computer-science/", ["September"], ""],
+["MSc Artificial Intelligence for Marketing Strategy", "artificial-intelligence", "postgraduate", "", "https://www.epita.fr/master-of-science/master-marketing-ia/", ["March", "September"], ""],
+["MSc Artificial Intelligence Systems", "artificial-intelligence", "postgraduate", "", "https://www.epita.fr/master-of-science/master-intelligence-artificielle/", ["March", "September"], ""],
+["MSc Computer Science", "computer-science", "postgraduate", "", "https://www.epita.fr/master-of-science/master-informatique/", ["March", "September"], ""],
+["MSc Informatique et Management, un Bac+5 pour piloter les projets numériques", "business-management", "postgraduate", "", "https://www.epita.fr/master-of-science/msc-master-of-science-informatique-et-management/", [], ""],
+["MSc Space Data & Engineering", "engineering", "postgraduate", "", "https://www.epita.fr/master-of-science/master-space-data/", ["October"], ""],
+["MSc Systèmes d’information & IA", "social-sciences", "postgraduate", "", "https://www.epita.fr/master-of-science/master-management-systeme-information/", ["September"], ""],
+["Spécialité de cycle master : Gouvernance de la cybersécurité", "computer-science", "postgraduate", "", "https://www.epita.fr/master-of-science/master-cybersecurite/", ["September"], ""],
+["Spécialité de cycle master : Valorisation & Stratégie Data", "social-sciences", "postgraduate", "", "https://www.epita.fr/master-of-science/master-data-management/", ["September"], ""]
+]}

@@ -1,0 +1,10 @@
+{"kind": "subjects", "source": "US Department of Education, College Scorecard", "sourceUrl": "https://collegescorecard.ed.gov/data/", "checkedOn": "2026-12-28", "programmes": [
+["Computer Software and Media Applications (Bachelor's)", "computer-science", "undergraduate", "", "", [], ""],
+["Design and Applied Arts (Bachelor's)", "design", "undergraduate", "", "", [], ""],
+["Film/Video and Photographic Arts (Bachelor's)", "design", "undergraduate", "", "", [], ""],
+["Fine and Studio Arts (Bachelor's)", "design", "undergraduate", "", "", [], ""],
+["Graphic Communications (Bachelor's)", "design", "undergraduate", "", "", [], ""],
+["Music (Bachelor's)", "design", "undergraduate", "", "", [], ""],
+["Teacher Education and Professional Development, Specific Subject Areas (Bachelor's)", "social-sciences", "undergraduate", "", "", [], ""],
+["Educational/Instructional Media Design (Master's)", "design", "postgraduate", "", "", [], ""]
+]}

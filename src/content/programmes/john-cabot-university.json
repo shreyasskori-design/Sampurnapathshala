@@ -1,0 +1,20 @@
+{"kind": "courses", "source": "Course pages on the university website", "sourceUrl": "https://www.johncabot.edu/", "checkedOn": "2026-12-28", "programmes": [
+["Art and Design (Bachelor's)", "design", "undergraduate", "", "https://www.johncabot.edu/art-and-design/degree.aspx", [], ""],
+["Art History (Bachelor's)", "design", "undergraduate", "", "https://www.johncabot.edu/art-history/degree.aspx", [], ""],
+["Business Administration (Bachelor's)", "business-management", "undergraduate", "", "https://www.johncabot.edu/business-administration/degree.aspx", [], ""],
+["Classical Studies (Bachelor's)", "social-sciences", "undergraduate", "", "https://www.johncabot.edu/history-humanities/classical-studies-degree.aspx", [], ""],
+["Communications (Bachelor's)", "media-communication", "undergraduate", "", "https://www.johncabot.edu/communication-media-studies/degree.aspx", [], ""],
+["Computer and Information Science (Bachelor's)", "computer-science", "undergraduate", "", "https://www.johncabot.edu/math-natural-applied-sciences/computer-information-science-degree.aspx", [], ""],
+["Economics and Finance (Bachelor's)", "finance", "undergraduate", "", "https://www.johncabot.edu/economics/degree.aspx", [], ""],
+["English Literature (Bachelor's)", "social-sciences", "undergraduate", "", "https://www.johncabot.edu/english-language-literature/degree.aspx", [], ""],
+["History (Bachelor's)", "social-sciences", "undergraduate", "", "https://www.johncabot.edu/history-humanities/history-degree.aspx", [], ""],
+["Humanistic Studies (Bachelor's)", "social-sciences", "undergraduate", "", "https://www.johncabot.edu/history-humanities/humanistic-studies-degree.aspx", [], ""],
+["International Affairs (Bachelor's)", "social-sciences", "undergraduate", "", "https://www.johncabot.edu/political-science-international-affairs/international-affairs-degree.aspx", [], ""],
+["International Business (Bachelor's)", "business-management", "undergraduate", "", "https://www.johncabot.edu/business-administration/international-business-degree.aspx", [], ""],
+["Italian Studies (Bachelor's)", "social-sciences", "undergraduate", "", "https://www.johncabot.edu/modern-languages-literature/italian-studies-degree.aspx", [], ""],
+["Marketing (Bachelor's)", "business-management", "undergraduate", "", "https://www.johncabot.edu/business-administration/marketing-degree.aspx", [], ""],
+["Political Science (Bachelor's)", "sciences", "undergraduate", "", "https://www.johncabot.edu/political-science-international-affairs/political-science-degree.aspx", [], ""],
+["Psychological Science (Bachelor's)", "sciences", "undergraduate", "", "https://www.johncabot.edu/psychological-and-social-sciences/degree.aspx", [], ""],
+["MA in Art History", "design", "postgraduate", "", "https://www.johncabot.edu/master-art-history/index.aspx", [], ""],
+["MA in International Affairs", "social-sciences", "postgraduate", "", "https://www.johncabot.edu/master-international-affairs/index.aspx", [], ""]
+]}
