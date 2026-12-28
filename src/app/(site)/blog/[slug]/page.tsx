@@ -5,9 +5,9 @@ import { ShareLinks } from "@/components/site/client-extras";
 import { CallToAction, Sources } from "@/components/site/parts";
 import { JsonLd, PageHero } from "@/components/ui/bits";
 import { Markdown } from "@/components/ui/markdown";
-import { getArticle, listArticles, readingMinutes } from "@/lib/queries";
+import { getArticle, listArticles, listCountries, readingMinutes } from "@/lib/queries";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
-import { BRAND, SITE_URL, formatDate } from "@/lib/site";
+import { BRAND, SITE_URL, formatDate, readNext } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props) {
@@ -18,8 +18,8 @@ export async function generateMetadata({ params }: Props) {
 export default async function Article({ params }: Props) {
   const a = await getArticle((await params).slug);
   if (!a) notFound();
-  const others = (await listArticles()).filter((x) => x.slug !== a.slug);
-  const related = [...others.filter((x) => x.category === a.category), ...others.filter((x) => x.category !== a.category)].slice(0, 3);
+  const [articles, countries] = await Promise.all([listArticles(), listCountries()]);
+  const related = readNext(a, articles, countries);
   const crumbs = [{ name: "Guides", href: "/blog" }, { name: a.title, href: `/blog/${a.slug}` }];
   const url = `${SITE_URL}/blog/${a.slug}`;
   const updated = formatDate(a.updatedAt) !== formatDate(a.publishedAt);

@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { bengaluruPages } from "@/content/bengaluru-pages";
 
@@ -12,6 +13,13 @@ describe("country pages for Bengaluru", () => {
   it("keeps visas out of the text that advertisements lead to", () => {
     const uk = bengaluruPages.find((p) => p.country === "united-kingdom")!;
     expect(JSON.stringify([uk.title, uk.description, uk.lead, uk.facts, uk.nextStart])).not.toMatch(/visa/i);
+  });
+  it("links only to guides that exist", () => {
+    const seeded = fs.readFileSync("src/content/seed/articles.ts", "utf8");
+    for (const { href } of bengaluruPages.flatMap((p) => p.guides).filter((g) => g.href.startsWith("/blog/"))) {
+      const slug = href.replace("/blog/", "");
+      expect(fs.existsSync(`src/content/blog/${slug}.md`) || seeded.includes(slug), slug).toBe(true);
+    }
   });
   it("never promises a visa or calls a university a partner", () => {
     const text = JSON.stringify(bengaluruPages);

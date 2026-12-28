@@ -2,7 +2,7 @@ import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { indexNowKey, readSitemap } from "@/lib/indexnow";
 import { openingHoursLd, pageMeta } from "@/lib/seo";
-import { mentions, shortName } from "@/lib/site";
+import { mentions, readNext, shortName } from "@/lib/site";
 
 describe("search engines", () => {
   it("keeps the brand on short titles only", () => {
@@ -14,6 +14,13 @@ describe("search engines", () => {
   it("gives search engines opening hours only when the days are clear", () => {
     expect(openingHoursLd("10 am to 6 pm, every day").openingHoursSpecification).toMatchObject({ opens: "10:00", closes: "18:00" });
     expect(openingHoursLd("10 am to 6 pm")).toEqual({});
+  });
+  it("suggests guides about the same country first, then the same category, then the newest", () => {
+    const g = (slug: string, title: string, category: string) => ({ slug, title, excerpt: "", category });
+    const all = [g("new", "IELTS or PTE", "Tests"), g("cost", "Cost of a UK master's", "Costs"), g("dmat", "dMAT for Germany", "Visas"), g("visa", "UK student visa", "Visas"), g("ucas", "UK UCAS dates", "Dates")];
+    const countries = [{ slug: "united-kingdom", name: "United Kingdom" }, { slug: "germany", name: "Germany" }];
+    expect(readNext(all[3], all, countries).map((x) => x.slug)).toEqual(["cost", "ucas", "dmat"]);
+    expect(readNext(all[2], all, countries, 2).map((x) => x.slug)).toEqual(["visa", "new"]);
   });
   it("matches guides to countries by the name students use", () => {
     const uk = { slug: "united-kingdom", name: "United Kingdom" };
