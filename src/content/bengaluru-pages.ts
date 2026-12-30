@@ -10,7 +10,7 @@ export type BengaluruPage = {
   facts: { label: string; value: string }[];
   first: { title: string; paragraphs: string[] };
   /** A start date worth acting on now. Remove it once its last application date has passed. */
-  nextStart?: { title: string; paragraphs: string[]; rows: { university: string; apply: string; conditions: string; start: string }[] };
+  nextStart?: { title: string; paragraphs: string[]; rows: { university: string; apply: string; conditions?: string; start: string }[] };
   steps: { title: string; text: string }[];
   local: { title: string; text: string }[];
   bring: string[];
@@ -148,6 +148,79 @@ export const bengaluruPages: BengaluruPage[] = [
       { label: "GOV.UK: knowledge of English", url: "https://www.gov.uk/student-visa/knowledge-of-english" },
       { label: "GOV.UK: healthcare surcharge", url: "https://www.gov.uk/healthcare-immigration-application/how-much-pay" },
       { label: "GOV.UK: tuberculosis testing in India", url: "https://www.gov.uk/government/publications/india-tuberculosis-test-clinics-for-a-uk-visa/tuberculosis-testing-in-india" },
+    ],
+  },
+  {
+    path: "/study-in-australia-consultants-bangalore", country: "australia", name: "Australia",
+    title: "Study in Australia consultants in Bangalore",
+    description: "Australia counselling in North Bangalore: July and August 2027 starts, course choice, real costs in Australian dollars and applications. Free for students.",
+    lead: "Australia has a second main start in July, so you do not have to wait for February. We plan the course, the full cost and the dates with you, from our office in North Bengaluru or online.",
+    photo: "/images/australia.jpg", checkedOn: "2026-12-30",
+    facts: [
+      { label: "July and August 2027 starts", value: "Aim to apply by 31 March" },
+      { label: "University closing dates we checked", value: "29 to 31 May 2027" },
+      { label: "Living costs to show for a year", value: "AUD 29,710" },
+    ],
+    first: {
+      title: "Start with the money you must show",
+      paragraphs: [
+        "If the Department of Home Affairs asks for proof of funds, a student must show AUD 29,710 for 12 months of living costs, plus tuition and travel. The student visa itself costs from AUD 2,500.",
+        "Tuition is the larger part. For 2027, the first year of a master's in IT or data science is AUD 57,540 at Monash and AUD 68,480 at Melbourne. Other universities and subjects cost less or more, so we compare the full course, not one year.",
+        "Students may work up to 48 hours a fortnight while the course is in session. Treat that as help with daily costs, not as a way to pay the fees.",
+      ],
+    },
+    nextStart: {
+      title: "Starting in July or August 2027",
+      paragraphs: [
+        "Many universities take new students in the second semester, but not every course is open. We read these dates on the universities' own websites on 30 December 2026. Some courses close earlier.",
+        "Try to send a complete application by 31 March. That is our own advice, not a university deadline. It leaves time for the offer, the deposit, your health cover and your papers.",
+      ],
+      rows: [
+        { university: "University of Queensland", apply: "31 May 2027", start: "Semester 2 starts 26 July 2027" },
+        { university: "University of Sydney", apply: "29 May 2027", start: "Semester 2 starts 2 August 2027" },
+      ],
+    },
+    steps: [
+      { title: "Choose the course first", text: "Check that the course you want takes students in July. Some start only in February or March." },
+      { title: "Add up the whole cost", text: "Tuition for every year, living costs, health cover, the visa charge, flights and a rent deposit." },
+      { title: "Take an English test at a centre", text: "Home Affairs does not accept tests taken fully at home or online, such as the TOEFL iBT Home Edition. Universities set their own scores, often higher." },
+      { title: "Apply and accept the offer", text: "You apply to each university. After you accept and pay the deposit, the university sends a Confirmation of Enrolment." },
+      { title: "Arrange health cover", text: "Most students need Overseas Student Health Cover for the whole stay." },
+      { title: "Apply for the visa from India", text: "Most applicants must now apply from outside Australia. You answer the Genuine Student questions honestly and in your own words. We help you prepare, but we do not write them for you." },
+    ],
+    local: [
+      { title: "Fingerprints and photo", text: "Since 26 October 2026, applicants in India may be asked for biometrics. Home Affairs tells you if you need them and how to give them, so wait for its instructions." },
+      { title: "Health examination", text: "You may need one. My Health Declarations, the official online service, shows whether you do. Use only a clinic that Home Affairs has approved." },
+      { title: "Still in your final year?", text: "You can start planning now. Bring the marksheets you have, and we check what each university accepts before your final result." },
+    ],
+    bring: ["Class 10 and 12 marksheets", "Degree marksheets for every semester so far", "Any IELTS, PTE or TOEFL score", "A CV, if you have worked", "Your passport", "A rough yearly budget, including any loan"],
+    faqs: [
+      { q: "Can I start in Australia in July 2027?", a: "Yes, on many courses. The University of Queensland starts its second semester on 26 July 2027 and the University of Sydney on 2 August. RMIT starts degree classes on 19 July. Check that your own course is open for that start." },
+      { q: "Is August 2027 a separate intake?", a: "Usually not. It is the same second semester, which starts on different dates: 5 July 2027 at Deakin and 2 August at Sydney, for example." },
+      { q: "What if I miss the July start?", a: "The next main start is February or March 2028. Applying early for it is often better than rushing a weak application." },
+      { q: "Can I stay and work after my degree?", a: "Indian graduates can apply for a Temporary Graduate visa: two years after most bachelor's degrees, three after a master's and four after a PhD. You must usually be 35 or under. It costs from AUD 5,750, and since 28 November 2026 most applicants pay an extra Onshore Application Charge. It is not a job offer." },
+      { q: "What do you charge students?", a: "Nothing. Our service is free for students, from the first consultation to your arrival. You pay only outside costs, such as tuition, application and test fees, flights and rent, straight to the organisations that charge them." },
+      { q: "Can you guarantee a visa?", a: "No. The Department of Home Affairs decides. We help you prepare a complete and truthful application." },
+    ],
+    guides: [
+      { label: "Study in Australia: fees, visa and work rules", href: "/destinations/australia" },
+      { label: "Universities in Australia", href: "/destinations/australia/universities" },
+      { label: "IELTS, PTE or TOEFL: which test", href: "/blog/ielts-pte-toefl-which-test" },
+      { label: "Plan your study abroad budget", href: "/blog/planning-your-study-abroad-budget" },
+      { label: "Documents for university applications", href: "/blog/documents-for-university-applications" },
+    ],
+    sources: [
+      { label: "Home Affairs: Student visa (subclass 500)", url: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500" },
+      { label: "Home Affairs: Temporary Graduate visa (subclass 485)", url: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485/post-higher-education-work" },
+      { label: "Australian High Commission, New Delhi: biometrics", url: "https://india.highcommission.gov.au/ndli/vm_Biometric_collection_requirements_for_Australia_visa_applicants_in_India.html" },
+      { label: "Study Australia: visa application steps", url: "https://www.studyaustralia.gov.au/en/plan-your-move/visa-application-process" },
+      { label: "Study Australia: mid-year entry", url: "https://www.studyaustralia.gov.au/en/tools-and-resources/tips-and-advice-for-students/understanding-mid-year-entry" },
+      { label: "University of Queensland: Master of Data Science, dates", url: "https://study.uq.edu.au/study-options/programs/master-data-science-5660?year=2027" },
+      { label: "University of Sydney: application dates", url: "https://sydney.edu.au/study/applying/application-dates.html" },
+      { label: "Deakin University: 2027 trimester dates", url: "https://www.deakin.edu.au/students/enrolment-and-fees/manage-your-course/handbooks/2027-handbook/2027-trimester-dates" },
+      { label: "RMIT: intakes for international students", url: "https://www.rmit.edu.au/study-with-us/international-students/intakes-in-australia-for-international-students" },
+      { label: "Monash: Master of Data Science, fees", url: "https://www.monash.edu/study/courses/find-a-course/data-science-c6004?international=true" },
+      { label: "Melbourne: Master of Information Technology, fees", url: "https://study.unimelb.edu.au/find/courses/graduate/master-of-information-technology/fees/" },
     ],
   },
 ];

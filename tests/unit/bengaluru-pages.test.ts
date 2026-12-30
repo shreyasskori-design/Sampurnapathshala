@@ -11,8 +11,7 @@ describe("country pages for Bengaluru", () => {
     expect(page.sources.every((s) => s.url.startsWith("https://"))).toBe(true);
   });
   it("keeps visas out of the text that advertisements lead to", () => {
-    const uk = bengaluruPages.find((p) => p.country === "united-kingdom")!;
-    expect(JSON.stringify([uk.title, uk.description, uk.lead, uk.facts, uk.nextStart])).not.toMatch(/visa/i);
+    for (const p of bengaluruPages.filter((b) => b.nextStart)) expect(JSON.stringify([p.title, p.description, p.lead, p.facts, p.nextStart])).not.toMatch(/visa/i);
   });
   it("links only to guides that exist", () => {
     const seeded = fs.readFileSync("src/content/seed/articles.ts", "utf8");
