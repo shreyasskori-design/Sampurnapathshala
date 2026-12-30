@@ -82,6 +82,6 @@ UCAS says that many universities keep accepting international students until lat
 
 ## Need a second opinion?
 
-[Book a free consultation](/consultation) if you want help with your shortlist before you send it. Our [UK page](/destinations/united-kingdom) covers fees, living costs and the Student visa, and our [UK page for students in Bengaluru](/study-in-uk-consultants-bangalore) explains how we work.
+[Book a free consultation](/consultation) if you want help with your shortlist before you send it. Our [UK page](/destinations/united-kingdom) covers fees, living costs and the Student visa, and our [guide to applying from India](/study-in-uk-consultants) explains how we work.
 
 *Dates and fees were read on the UCAS website on 26 December 2026. Check them again before you apply.*

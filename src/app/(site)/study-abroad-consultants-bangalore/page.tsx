@@ -4,13 +4,13 @@ import { ConsultButton } from "@/components/site/consult";
 import { ArticleItem } from "@/components/site/cards";
 import { Faqs } from "@/components/site/parts";
 import { JsonLd, PageHero } from "@/components/ui/bits";
-import { bengaluruPages } from "@/content/bengaluru-pages";
+import { helpPages } from "@/content/country-help";
 import { listArticles, listCountries, listServices } from "@/lib/queries";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
 import { COUNTRY_LIST_MIN, fullAddress, serviceStages, shortName, telHref } from "@/lib/site";
 
-export const metadata = pageMeta("/study-abroad-consultants-bangalore", "Study abroad consultants in Bangalore", "Study abroad consultants in Vidyaranyapura, North Bangalore. Free first consultation on countries, universities, scholarships, loans and student visas.");
+export const metadata = pageMeta("/study-abroad-consultants-bangalore", "Study abroad consultants in Bangalore", "Study abroad consultants in Vidyaranyapura, North Bangalore. Free guidance on countries, universities, scholarships, loans and student visas.");
 const crumbs = [{ name: "Study abroad consultants in Bangalore", href: "/study-abroad-consultants-bangalore" }];
 
 export default async function Bangalore() {
@@ -34,7 +34,7 @@ export default async function Bangalore() {
           <h2>What happens in the first meeting</h2><ol><li>You tell us what you have studied, what you want to do next, and what your family can spend.</li><li>We read your marks and any gaps the way an admissions office is likely to, and say what is realistic.</li><li>We compare two or three countries on cost, course length, entry rules and work rules after study.</li><li>You leave with the next steps in order. There is no charge, and no need to decide that day.</li></ol>
           <h2>What to bring</h2><ul><li>Class 10 and 12 marksheets, and degree marksheets if you have them</li><li>Your CV, if you have worked</li><li>Any IELTS, PTE, TOEFL, GRE or GMAT score</li><li>Your passport, if you have one</li><li>A rough yearly budget, including any loan you are considering</li></ul></div>
         <div><h2 className="h-sub">Countries we guide students to</h2><ul className="mt-5 grid grid-cols-2 gap-x-8 border-t">{countries.map((c) => <li key={c.slug} className="border-b"><Link href={`/destinations/${c.slug}`} className="block py-3 font-semibold hover:text-blue">{c.name}</Link></li>)}</ul>
-          <h2 className="h-sub mt-10">Already have a country in mind?</h2><ul className="mt-5 border-t">{bengaluruPages.map((p) => <li key={p.path} className="border-b"><Link href={p.path} className="block py-3 font-semibold hover:text-blue">{p.title}</Link></li>)}</ul></div>
+          <h2 className="h-sub mt-10">Already have a country in mind?</h2><ul className="mt-5 border-t">{helpPages.map((p) => <li key={p.path} className="border-b"><Link href={p.path} className="block py-3 font-semibold hover:text-blue">{p.title}</Link></li>)}</ul></div>
       </section>
       <section className="bg-sky py-16 lg:py-24"><div className="wrap">
         <h2 className="h-section max-w-[24ch]">What our Bangalore team can do for you</h2>

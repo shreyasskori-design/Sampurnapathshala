@@ -28,7 +28,7 @@ export const defaultSettings = {
     headline: "Your Global Education Journey Starts Here.",
     subline:
       "From choosing the right university to stepping onto your international campus, Sampurna Pathshala guides you at every step.",
-    statement: "Studying abroad is hundreds of small decisions. We sit with you and your family in Bengaluru and work through them in the right order.",
+    statement: "Studying abroad is hundreds of small decisions. Wherever you live in India, we sit down with you and your family, online or in Bengaluru, and take them in the right order.",
     statementNote: "From the first conversation about marks and money to your first week on campus, one team keeps the whole picture in view.",
     servicesHeading: "One team, from first question to first week abroad",
     servicesText: "Studying abroad usually means dealing with a counsellor, a bank, a visa desk, a travel agent and a landlord separately. We manage these services through our own operations, teams and established partnerships, so you deal with one office.",
@@ -43,7 +43,7 @@ export const defaultSettings = {
   },
   about: {
     title: "Complete guidance, in the full sense of the word",
-    intro: "Sampurna means complete, and pathshala means a place of learning. SAMPURNA PATHSHALA PRIVATE LIMITED is an overseas education consultancy in Bengaluru for Indian students who want to study abroad.",
+    intro: "Sampurna means complete, and pathshala means a place of learning. SAMPURNA PATHSHALA PRIVATE LIMITED is an overseas education consultancy for students across India who want to study abroad. We help you online or at our office in Bengaluru.",
     vision: "Every capable student in India should be able to weigh a global education on clear facts, whatever school or city they come from.",
     mission: "To guide students and their families through choosing, applying for, funding and beginning an education abroad, with honest advice and practical help at each step.",
     philosophy: "The best university for you is the one where your mind, your budget and your life all fit. A ranking knows nothing about two of those.",

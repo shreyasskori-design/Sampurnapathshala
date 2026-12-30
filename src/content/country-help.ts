@@ -1,33 +1,34 @@
 /**
- * Pages for students who already have a country in mind. A page with `allIndia` is written for students anywhere in India.
- * Each one holds only what the country page does not: the local steps, the order to do them in, and what to bring.
+ * Pages for students anywhere in India who already have a country in mind.
+ * Each one holds only what the country page does not: the steps to take from India, their order, and what to keep ready.
  * Read every source again before changing `checkedOn`.
  */
 type Link = { label: string; url: string };
-export type BengaluruPage = {
+export type HelpPage = {
   path: string; country: string; name: string; title: string; description: string; lead: string;
   photo: string; checkedOn: string;
-  /** For students across India: the text of the link from the country page. Leave out on a page about Bengaluru. */
-  allIndia?: string;
+  /** The text of the link from the country page. */
+  link: string;
   facts: { label: string; value: string }[];
   first: { title: string; paragraphs: string[] };
   /** A start date worth acting on now. Remove it once its last application date has passed. */
   nextStart?: { title: string; paragraphs: string[]; rows: { university: string; apply: string; conditions?: string; start: string }[] };
   steps: { title: string; text: string }[];
-  local: { title: string; text: string }[];
+  fromIndia: { title: string; text: string }[];
   bring: string[];
   faqs: { q: string; a: string }[];
   guides: { label: string; href: string }[];
   sources: Link[];
 };
 
-export const bengaluruPages: BengaluruPage[] = [
+export const helpPages: HelpPage[] = [
   {
-    path: "/study-in-germany-consultants-bangalore", country: "germany", name: "Germany",
-    title: "Study in Germany consultants in Bangalore",
-    description: "Germany counselling in North Bangalore: APS certificate, dMAT, blocked account, public or private universities, and the visa steps. Free for students.",
-    lead: "With Germany, the order of steps matters as much as your marks. We work out with you what to do first, from our office in North Bengaluru or online.",
+    path: "/study-in-germany-consultants", country: "germany", name: "Germany",
+    title: "Study in Germany consultants for Indian students",
+    description: "Germany from India, step by step: APS certificate, dMAT, blocked account, public or private universities, visa. Free guidance online or in Bengaluru.",
+    lead: "With Germany, the order of steps matters as much as your marks. Wherever you live in India, we work out with you what to do first, online or at our Bengaluru office.",
     photo: "/images/germany.jpg", checkedOn: "2026-12-26",
+    link: "Applying from India? See what to do first",
     facts: [
       { label: "APS check", value: "INR 18,000, at least two weeks" },
       { label: "Blocked account", value: "EUR 11,904 for the first year" },
@@ -38,7 +39,7 @@ export const bengaluruPages: BengaluruPage[] = [
       title: "Start with one question: do you need the dMAT?",
       paragraphs: [
         "The dMAT is an aptitude test. For some subjects, APS India will not issue its certificate without it, and most Indian students need that certificate for the German student visa. It applies to master's courses that start in the summer semester of 2027 or later.",
-        "Every BTech and BEng is on the list, whatever the branch. So are commerce, economics, business, and hotel or tourism management degrees. Applicants who passed both JEE Main and JEE Advanced are exempt. Bengaluru is a test centre.",
+        "Every BTech and BEng is on the list, whatever the branch. So are commerce, economics, business, and hotel or tourism management degrees. Applicants who passed both JEE Main and JEE Advanced are exempt.",
         "Registration for the January test closes on 4 January 2027. For the March test it closes on 1 March.",
       ],
     },
@@ -50,10 +51,10 @@ export const bengaluruPages: BengaluruPage[] = [
       { title: "Apply to universities", text: "Dates and routes differ by university. We put them on one list with your APS and dMAT dates." },
       { title: "Show the money, then apply for the visa", text: "The usual proof is a blocked account with EUR 11,904, which releases EUR 992 a month. The visa application is online first, through the Consular Services Portal. You book the appointment after your papers pass the check there." },
     ],
-    local: [
-      { title: "dMAT", text: "Bengaluru is one of the test cities. Seats are first come, first served." },
-      { title: "APS", text: "There is no counter in Bengaluru. APS India takes papers by post or courier only." },
-      { title: "Visa", text: "Choose the German mission responsible for the state you live in. VFS offers optional paid help with the portal at its Bangalore centre. The German missions say you do not need an agent to apply." },
+    fromIndia: [
+      { title: "dMAT", text: "The test cities are Ahmedabad, Bengaluru, Bhopal, Chandigarh, Chennai, Kolkata, Mananthavady, Mumbai, New Delhi and Pune. The final list appears when you register. Seats are first come, first served." },
+      { title: "APS", text: "You can apply from any city, because APS India takes papers by post or courier only." },
+      { title: "Visa", text: "Choose the German mission responsible for the state you live in. VFS Global offers optional paid help with the portal. The German missions say you do not need an agent to apply." },
     ],
     bring: ["Class 10 and 12 marksheets", "Degree marksheets for every semester so far", "JEE Main and JEE Advanced results, if you passed both", "Any German or English certificate", "Your passport", "A rough yearly budget, including any loan"],
     faqs: [
@@ -65,6 +66,7 @@ export const bengaluruPages: BengaluruPage[] = [
     ],
     guides: [
       { label: "dMAT: who needs it, dates and fees", href: "/blog/dmat-test-germany-masters-indian-students" },
+      { label: "APS certificate: documents, fee and time needed", href: "/blog/aps-certificate-germany-indian-students" },
       { label: "Study in Germany: fees, visa and work rules", href: "/destinations/germany" },
       { label: "Universities in Germany", href: "/destinations/germany/universities" },
       { label: "Documents for university applications", href: "/blog/documents-for-university-applications" },
@@ -80,11 +82,12 @@ export const bengaluruPages: BengaluruPage[] = [
     ],
   },
   {
-    path: "/study-in-uk-consultants-bangalore", country: "united-kingdom", name: "the UK",
-    title: "Study in UK consultants in Bangalore",
-    description: "UK counselling in North Bangalore: UCAS and master's applications, costs, proof of English, and the May and September 2027 starts. Free for students.",
-    lead: "The UK is quick to apply to and easy to misjudge on cost. We go through the money, the dates and the entry rules with your family before you choose a course.",
+    path: "/study-in-uk-consultants", country: "united-kingdom", name: "the UK",
+    title: "Study in UK consultants for Indian students",
+    description: "The UK from India: May and September 2027 starts, UCAS and master's applications, costs, proof of English. Free guidance online or in Bengaluru.",
+    lead: "The UK is quick to apply to and easy to misjudge on cost. We go through the money, the dates and the entry rules with your family before you choose a course, online from anywhere in India or at our Bengaluru office.",
     photo: "/images/united-kingdom.jpg", checkedOn: "2026-12-26",
+    link: "Applying from India? See the dates, costs and steps",
     facts: [
       { label: "May 2027 start, some universities", value: "Aim to apply by 28 February" },
       { label: "UCAS date, most bachelor's", value: "13 January 2027, 6 pm UK time" },
@@ -117,9 +120,9 @@ export const bengaluruPages: BengaluruPage[] = [
       { title: "Take the TB test", text: "Students from India on courses longer than six months need a certificate from an approved clinic." },
       { title: "Apply for the visa", text: "You can apply up to six months before the course starts. Decisions usually take about three weeks from outside the UK." },
     ],
-    local: [
-      { title: "TB test clinics", text: "The UK government lists three approved clinics in the city: Elim Visa Medical Centre on Cunningham Road, Fortis Hospital on Bannerghatta Road, and SCK Diagnostics in HSR Layout. Book only with a clinic on the official list." },
-      { title: "UCAS from Bengaluru", text: "You need a reference from a teacher before you can submit. Ask early, because colleges close for holidays." },
+    fromIndia: [
+      { title: "TB test clinics", text: "The UK government lists approved clinics in many cities, including Ahmedabad, Bengaluru, Chandigarh, Chennai, Hyderabad, Kochi, Kolkata, Ludhiana, Mumbai, New Delhi and Pune. Book only with a clinic on the official list." },
+      { title: "Your UCAS reference", text: "You need a reference from a teacher before you can submit. Ask early, because colleges close for holidays." },
       { title: "Missed 13 January?", text: "Many universities take international students later in the year. UCAS sends applications on until 30 June, then Clearing begins." },
     ],
     bring: ["Class 10 and 12 marksheets", "Degree marksheets, if you have them", "Any IELTS, PTE or TOEFL score", "A CV, if you have worked", "Your passport", "A rough yearly budget, including any loan"],
@@ -158,7 +161,7 @@ export const bengaluruPages: BengaluruPage[] = [
     description: "July and August 2027 starts in Australia: application dates, course choice, real costs and the steps from India. Free guidance online or in Bengaluru.",
     lead: "Australia has a second main start in July, so you do not have to wait for February. Wherever you live in India, we plan the course, the full cost and the dates with you, online or at our Bengaluru office.",
     photo: "/images/australia.jpg", checkedOn: "2026-12-30",
-    allIndia: "Starting in July 2027? See the dates, costs and steps",
+    link: "Starting in July 2027? See the dates, costs and steps",
     facts: [
       { label: "July and August 2027 starts", value: "Aim to apply by 31 March" },
       { label: "University closing dates we checked", value: "29 to 31 May 2027" },
@@ -191,7 +194,7 @@ export const bengaluruPages: BengaluruPage[] = [
       { title: "Arrange health cover", text: "Most students need Overseas Student Health Cover for the whole stay." },
       { title: "Apply for the visa from India", text: "Most applicants must now apply from outside Australia. You answer the Genuine Student questions honestly and in your own words. We help you prepare, but we do not write them for you." },
     ],
-    local: [
+    fromIndia: [
       { title: "Fingerprints and photo", text: "Since 26 October 2026, applicants in India may be asked for biometrics. Home Affairs tells you if you need them and how to give them, so wait for its instructions." },
       { title: "Health examination", text: "You may need one. My Health Declarations, the official online service, shows whether you do. Use only a clinic that Home Affairs has approved." },
       { title: "Still in your final year?", text: "You can start planning now. Share the marksheets you have, and we check what each university accepts before your final result." },
@@ -227,4 +230,4 @@ export const bengaluruPages: BengaluruPage[] = [
     ],
   },
 ];
-export const bengaluruPage = (country: string) => bengaluruPages.find((p) => p.country === country);
+export const helpPage = (country: string) => helpPages.find((p) => p.country === country);

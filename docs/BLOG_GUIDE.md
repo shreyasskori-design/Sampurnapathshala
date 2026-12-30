@@ -9,7 +9,7 @@ Shreyas asked on 26 December 2026 for two posts a day, written from current rese
 3. Research. Search recent news on study abroad for Indian students: visas, deadlines, fees, scholarships, tests, loans, post-study work. Look at which questions the top results leave unanswered.
 4. Pick two topics, starting from the list in `MARKETING_PLAN.md`:
    - **One timely:** a rule change, deadline or announcement from the last few weeks.
-   - **One lasting:** a question students search for all year, such as cost, eligibility, documents or a comparison. Mix in Bengaluru and Karnataka topics.
+   - **One lasting:** a question students search for all year, such as cost, eligibility, documents or a comparison. Write for students in every state, and give examples from several cities.
 5. Open the official page for every rule, date and fee. News and consultancy blogs are leads, never the source.
 6. Write one Markdown file per post, named after the main search phrase. Copy the top section of an existing post.
 7. Run `npx vitest run`, `npx tsc --noEmit` and `npx eslint .`. Commit and push to `main`. The site redeploys and publishes the posts by itself in a few minutes.

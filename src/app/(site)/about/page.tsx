@@ -5,7 +5,7 @@ import { Copy, JsonLd, PageHero, Swoosh } from "@/components/ui/bits";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
 
-export const metadata = pageMeta("/about", "About us", "Sampurna Pathshala is an overseas education consultancy in Bengaluru. Read our mission, how we counsel students, and what we commit to.");
+export const metadata = pageMeta("/about", "About us", "Sampurna Pathshala is an overseas education consultancy for students across India, online or in Bengaluru. Read our mission, how we counsel and what we commit to.");
 const crumbs = [{ name: "About", href: "/about" }];
 
 export default async function About() {

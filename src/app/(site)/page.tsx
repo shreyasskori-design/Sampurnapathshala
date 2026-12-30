@@ -38,7 +38,8 @@ export default async function Home() {
               <Link href="/destinations" className="btn btn-primary">Explore study destinations</Link>
               <ConsultButton className="btn btn-line bg-white" />
             </div>
-            <p className="enter mt-6" style={{ "--d": "600ms" } as CSSProperties}><Link href="/universities" className="link font-semibold text-blue">Find your university</Link></p>
+            <p className="enter mt-6 text-slate" style={{ "--d": "600ms" } as CSSProperties}>For students across India, online or at our Bengaluru office.</p>
+            <p className="enter mt-3" style={{ "--d": "600ms" } as CSSProperties}><Link href="/universities" className="link font-semibold text-blue">Find your university</Link></p>
           </div>
           <div className="pb-10 lg:pb-0"><Globe stops={main.map(({ slug, name }) => ({ slug, name }))} /></div>
         </div>

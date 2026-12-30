@@ -80,6 +80,6 @@ The money must stay in the account for **at least 28 days in a row**, and that p
 
 May suits you if you have finished your degree, your marksheets are ready and your funds are nearly arranged. If you are still waiting for final results, or the course you want starts only in September, do not rush into a weaker choice just to leave earlier.
 
-Our page on [studying in the UK from Bengaluru](/study-in-uk-consultants-bangalore) explains how we help. You can also [book a free consultation](/consultation) and bring your marksheets. We will tell you plainly whether May is realistic.
+Our page on [studying in the UK from India](/study-in-uk-consultants) explains how we help. You can also [book a free consultation](/consultation) and bring your marksheets. We will tell you plainly whether May is realistic.
 
 *This is general information, not immigration advice. Universities can change dates or close a course early, so check the official page before you apply or pay.*

@@ -42,7 +42,7 @@ A few points about these figures:
 
 | Item | Amount |
 |---|---|
-| Tuberculosis test in Bengaluru, age 11 and over | ₹2,800 to ₹3,700 at the two clinics that show a price |
+| Tuberculosis test, age 11 and over | ₹2,800 to ₹3,700 at two approved clinics in Bengaluru; ask your nearest clinic |
 | English test, if you need one | Check the test's own website |
 | Transcripts and attestation | Depends on your university |
 | Flight, and warm clothes | Compare prices before you book |
@@ -88,6 +88,6 @@ Do not count on part-time work to pay your fees. Work hours are limited, and nob
 
 Ask three questions. Can the family manage if the pound rises? Would the degree still help if you came back to India straight after it? And could you repay the loan on an Indian salary? If any answer is no, a cheaper course or a September start with more time to prepare may be wiser.
 
-See the [confirmed May 2027 dates](/blog/uk-universities-may-2027-intake), or read how we help with [studying in the UK from Bengaluru](/study-in-uk-consultants-bangalore). To work out your own total, [book a free consultation](/consultation).
+See the [confirmed May 2027 dates](/blog/uk-universities-may-2027-intake), or read how we help with [studying in the UK from India](/study-in-uk-consultants). To work out your own total, [book a free consultation](/consultation).
 
 *Totals are our own sums from the published figures, read on 28 December 2026. This is general information, not financial or tax advice.*

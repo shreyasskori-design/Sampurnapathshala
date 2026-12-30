@@ -87,9 +87,11 @@ Show this list to the bank before it prints the letter. A letter in a parent's n
 - written consent from a sponsor who paid your fees or living costs in the last 12 months
 - consent from both parents and proof of the relationship, if you are under 18
 
-## The tuberculosis test in Bengaluru
+## The tuberculosis test
 
-Only certificates from approved clinics count. The UK government lists three in Bengaluru: Fortis Hospital on Bannerghatta Road (₹3,700 for age 11 and over), SCK Diagnostics in HSR Layout (₹2,800) and Elim Visa Medical Centre, which shows no price. Book ahead, and take the passport that you will use for the visa.
+Only certificates from approved clinics count. The UK government lists them in many cities, including Ahmedabad, Bengaluru, Chandigarh, Chennai, Hyderabad, Kochi, Kolkata, Ludhiana, Mumbai, New Delhi and Pune. Find yours on the [official list](https://www.gov.uk/government/publications/india-tuberculosis-test-clinics-for-a-uk-visa/tuberculosis-testing-in-india).
+
+Prices differ by clinic. In Bengaluru, for example, there are three: Fortis Hospital on Bannerghatta Road (₹3,700 for age 11 and over), SCK Diagnostics in HSR Layout (₹2,800) and Elim Visa Medical Centre, which shows no price. Book ahead, and take the passport that you will use for the visa.
 
 ## If you use a parent's account
 
@@ -116,6 +118,6 @@ A decision usually takes about three weeks from outside the UK.
 
 ## Get your papers checked
 
-[Book a free consultation](/consultation) and bring your offer letter and bank details in outline. Never send anyone your banking password. You can also read [what a UK master's costs in rupees](/blog/uk-masters-cost-in-rupees-may-2027), or how we help with [studying in the UK from Bengaluru](/study-in-uk-consultants-bangalore).
+[Book a free consultation](/consultation) and bring your offer letter and bank details in outline. Never send anyone your banking password. You can also read [what a UK master's costs in rupees](/blog/uk-masters-cost-in-rupees-may-2027), or how we help with [studying in the UK from India](/study-in-uk-consultants).
 
 *This is general information, not immigration advice. We read the official pages on 28 December 2026. Check GOV.UK on the day you apply, because rules change.*
