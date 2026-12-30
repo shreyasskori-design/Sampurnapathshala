@@ -66,6 +66,7 @@ export const helpPages: HelpPage[] = [
     ],
     guides: [
       { label: "dMAT: who needs it, dates and fees", href: "/blog/dmat-test-germany-masters-indian-students" },
+      { label: "APS certificate: documents, fee and time needed", href: "/blog/aps-certificate-germany-indian-students" },
       { label: "Study in Germany: fees, visa and work rules", href: "/destinations/germany" },
       { label: "Universities in Germany", href: "/destinations/germany/universities" },
       { label: "Documents for university applications", href: "/blog/documents-for-university-applications" },

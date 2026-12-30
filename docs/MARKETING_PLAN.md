@@ -24,21 +24,20 @@ Two posts live by 7 AM India time, following `BLOG_GUIDE.md`.
 
 ## Write these next
 
-Order set on 30 December 2026 for students across India. The UK May 2027 dates, the UCAS date, the UK cost in rupees and the UK visa papers are already published. Remove a topic here once its post is live. A timely rule change may take the first place on any day.
+Order set on 30 December 2026 for students across India. The UK May 2027 dates, the UCAS date, the UK cost in rupees, the UK visa papers, the APS certificate and VTU transcripts are already published. Remove a topic here once its post is live. A timely rule change may take the first place on any day.
 
 1. Australia in July 2027: which universities take students then, dates and costs.
 2. Canada in September 2027: dates and what to do now. Our planning date for a safe application is 1 March.
-3. APS certificate for Indian students: fees, documents and processing time.
-4. The USA in August 2027: dates, tests and costs. Our planning date is 1 April.
-5. A master's in the UK without IELTS: which proof universities and the visa accept.
-6. Education loan for studying abroad without collateral.
-7. Cost of a master's in Germany in rupees. Then Ireland.
-8. September 2027 in the UK: what to do each month.
-9. How to get transcripts from an Indian university: one guide that compares large universities in several states, such as Mumbai, Osmania, JNTU Hyderabad, Anna, Savitribai Phule Pune, Delhi and VTU. Name only those whose own site states the steps and the fee. Give a university its own post only when its process needs one.
-10. Can I study abroad with backlogs?
-11. Which country suits a master's in computer science.
-12. Study abroad after Class 12, starting with commerce, for CBSE, ICSE and state boards.
-13. How much study abroad consultants charge, and how they earn. Waits until Shreyas says how we are paid.
+3. The USA in August 2027: dates, tests and costs. Our planning date is 1 April.
+4. A master's in the UK without IELTS: which proof universities and the visa accept.
+5. Education loan for studying abroad without collateral.
+6. Cost of a master's in Germany in rupees. Then Ireland.
+7. September 2027 in the UK: what to do each month.
+8. How to get transcripts from an Indian university: one guide that compares large universities in several states, such as Mumbai, Osmania, JNTU Hyderabad, Anna, Savitribai Phule Pune and Delhi, and links to the VTU guide. Name only those whose own site states the steps and the fee. Give a university its own post only when its process needs one.
+9. Can I study abroad with backlogs?
+10. Which country suits a master's in computer science.
+11. Study abroad after Class 12, starting with commerce, for CBSE, ICSE and state boards.
+12. How much study abroad consultants charge, and how they earn. Waits until Shreyas says how we are paid.
 
 Name visa centres, test centres and clinics in several cities, or link to the official list, instead of naming only those in Bengaluru.
 

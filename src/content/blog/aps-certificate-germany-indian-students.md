@@ -92,6 +92,6 @@ We suggest starting **three months before** your first university deadline. If y
 
 With the certificate, you can complete university applications and later your visa file. The visa also needs proof of money. The German Missions currently ask for **EUR 11,904** for the first year, usually in a blocked account.
 
-See our page on [studying in Germany](/destinations/germany) for costs and work rules, or how we help [students going to Germany](/study-in-germany-consultants-bangalore). VTU graduates may also need our guide to [VTU transcripts](/blog/vtu-transcripts-for-studying-abroad). If you are not sure which route fits you, ask us in a [free consultation](/consultation), online from anywhere in India or at our Bengaluru office.
+See our page on [studying in Germany](/destinations/germany) for costs and work rules, or how we help [students going to Germany](/study-in-germany-consultants). VTU graduates may also need our guide to [VTU transcripts](/blog/vtu-transcripts-for-studying-abroad). If you are not sure which route fits you, ask us in a [free consultation](/consultation), online from anywhere in India or at our Bengaluru office.
 
 *Checked on 30 December 2026. We are not connected with APS India. Rules and fees can change, so confirm them on its website before you pay.*
