@@ -72,7 +72,7 @@ There are two parts. The core module tests reasoning with figure sequences, equa
 1. **Check your field** on the [current APS India page](https://aps-india.de/dmat/).
 2. **Compare the results date with your university deadlines.** If a deadline falls before 12 April, the January test is the safer choice.
 3. **Register by 4 January** if you need the January test.
-4. **Send your APS documents now.** APS India accepts them before the test and starts checking. It issues the certificate once your score is verified. Its own fee is a separate INR 18,000.
+4. **Send your APS documents now.** APS India accepts them before the test and starts checking. It issues the certificate once your score is verified. Its own fee is a separate INR 18,000. Our [APS certificate guide](/blog/aps-certificate-germany-indian-students) lists the papers to send.
 
 ## What the dMAT does not do
 
