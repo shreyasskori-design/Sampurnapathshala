@@ -2,7 +2,7 @@ import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { bengaluruPages } from "@/content/bengaluru-pages";
 
-describe("country pages for Bengaluru", () => {
+describe("country pages with local steps", () => {
   it.each(bengaluruPages)("$path fits a search result and names its sources", (page) => {
     expect(page.title.length).toBeLessThanOrEqual(60);
     expect(page.description.length).toBeGreaterThan(110);
@@ -12,6 +12,9 @@ describe("country pages for Bengaluru", () => {
   });
   it("keeps visas out of the text that advertisements lead to", () => {
     for (const p of bengaluruPages.filter((b) => b.nextStart)) expect(JSON.stringify([p.title, p.description, p.lead, p.facts, p.nextStart])).not.toMatch(/visa/i);
+  });
+  it("writes the pages for all of India without tying them to one city", () => {
+    for (const p of bengaluruPages.filter((b) => b.allIndia)) expect(`${p.path} ${p.title} ${JSON.stringify(p.local)}`).not.toMatch(/bangalore|bengaluru/i);
   });
   it("links only to guides that exist", () => {
     const seeded = fs.readFileSync("src/content/seed/articles.ts", "utf8");

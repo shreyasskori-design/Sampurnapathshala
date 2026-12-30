@@ -1,5 +1,5 @@
 /**
- * Pages for students in Bengaluru who already have a country in mind.
+ * Pages for students who already have a country in mind. A page with `allIndia` is written for students anywhere in India.
  * Each one holds only what the country page does not: the local steps, the order to do them in, and what to bring.
  * Read every source again before changing `checkedOn`.
  */
@@ -7,6 +7,8 @@ type Link = { label: string; url: string };
 export type BengaluruPage = {
   path: string; country: string; name: string; title: string; description: string; lead: string;
   photo: string; checkedOn: string;
+  /** For students across India: the text of the link from the country page. Leave out on a page about Bengaluru. */
+  allIndia?: string;
   facts: { label: string; value: string }[];
   first: { title: string; paragraphs: string[] };
   /** A start date worth acting on now. Remove it once its last application date has passed. */
@@ -151,11 +153,12 @@ export const bengaluruPages: BengaluruPage[] = [
     ],
   },
   {
-    path: "/study-in-australia-consultants-bangalore", country: "australia", name: "Australia",
-    title: "Study in Australia consultants in Bangalore",
-    description: "Australia counselling in North Bangalore: July and August 2027 starts, course choice, real costs in Australian dollars and applications. Free for students.",
-    lead: "Australia has a second main start in July, so you do not have to wait for February. We plan the course, the full cost and the dates with you, from our office in North Bengaluru or online.",
+    path: "/study-in-australia-consultants", country: "australia", name: "Australia",
+    title: "Study in Australia consultants for Indian students",
+    description: "July and August 2027 starts in Australia: application dates, course choice, real costs and the steps from India. Free guidance online or in Bengaluru.",
+    lead: "Australia has a second main start in July, so you do not have to wait for February. Wherever you live in India, we plan the course, the full cost and the dates with you, online or at our Bengaluru office.",
     photo: "/images/australia.jpg", checkedOn: "2026-12-30",
+    allIndia: "Starting in July 2027? See the dates, costs and steps",
     facts: [
       { label: "July and August 2027 starts", value: "Aim to apply by 31 March" },
       { label: "University closing dates we checked", value: "29 to 31 May 2027" },
@@ -191,7 +194,7 @@ export const bengaluruPages: BengaluruPage[] = [
     local: [
       { title: "Fingerprints and photo", text: "Since 26 October 2026, applicants in India may be asked for biometrics. Home Affairs tells you if you need them and how to give them, so wait for its instructions." },
       { title: "Health examination", text: "You may need one. My Health Declarations, the official online service, shows whether you do. Use only a clinic that Home Affairs has approved." },
-      { title: "Still in your final year?", text: "You can start planning now. Bring the marksheets you have, and we check what each university accepts before your final result." },
+      { title: "Still in your final year?", text: "You can start planning now. Share the marksheets you have, and we check what each university accepts before your final result." },
     ],
     bring: ["Class 10 and 12 marksheets", "Degree marksheets for every semester so far", "Any IELTS, PTE or TOEFL score", "A CV, if you have worked", "Your passport", "A rough yearly budget, including any loan"],
     faqs: [

@@ -48,7 +48,7 @@ export default async function CountryPage({ params }: Props) {
       <PageHero title={`Study in ${name}`} crumbs={crumbs} lead={country.summary}
         aside={<CountryShape slug={country.slug} marker className="enter mx-auto w-full max-w-[25rem]" />}>
         <div className="flex flex-wrap gap-3"><ConsultButton destination={country.name} /><a href="#visa" className="btn btn-line bg-white">Visa guidance</a></div>
-        {local && <p className="mt-5"><Link href={local.path} className="link font-semibold text-blue">In Bengaluru? See the steps you can do here</Link></p>}
+        {local && <p className="mt-5"><Link href={local.path} className="link font-semibold text-blue">{local.allIndia ?? "In Bengaluru? See the steps you can do here"}</Link></p>}
         <dl className="mt-9 flex flex-wrap gap-x-10 gap-y-3">
           {([["Capital", country.capital], ["Currency", country.currency], ["From Bengaluru", place ? `${distanceFromHome(place).toLocaleString("en-IN")} km to ${place.city}` : ""]] as const).map(([k, v]) => v && <div key={k}><dt className="text-[.95rem] text-slate">{k}</dt><dd className="font-semibold">{v}</dd></div>)}
         </dl>
