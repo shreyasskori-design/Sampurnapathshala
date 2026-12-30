@@ -1,7 +1,7 @@
-import { BengaluruCountry } from "@/components/site/bengaluru-country";
-import { bengaluruPage } from "@/content/bengaluru-pages";
+import { CountryHelp } from "@/components/site/country-help";
+import { helpPage } from "@/content/country-help";
 import { pageMeta } from "@/lib/seo";
 
-const page = bengaluruPage("australia")!;
+const page = helpPage("australia")!;
 export const metadata = pageMeta(page.path, page.title, page.description, { image: page.photo });
-export default function Page() { return <BengaluruCountry page={page} />; }
+export default function Page() { return <CountryHelp page={page} />; }

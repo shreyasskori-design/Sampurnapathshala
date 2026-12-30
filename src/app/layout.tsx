@@ -6,8 +6,8 @@ import "./globals.css";
 const marcellus = localFont({ src: "../fonts/marcellus-latin-400-normal.woff2", weight: "400", variable: "--font-marcellus", display: "swap" });
 const hanken = localFont({ src: "../fonts/hanken-grotesk-latin-wght-normal.woff2", weight: "100 900", variable: "--font-hanken", display: "swap" });
 
-const title = "Overseas Education Consultants in Bangalore | Sampurna Pathshala";
-const description = "Study abroad guidance from Bengaluru: country and course selection, university applications, scholarships, visa documents and departure support for Indian students.";
+const title = "Overseas Education Consultants in India | Sampurna Pathshala";
+const description = "Free study abroad guidance for students across India, online or in Bengaluru: courses, university applications, scholarships, visa papers and departure.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

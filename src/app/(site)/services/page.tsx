@@ -6,9 +6,10 @@ import { listServices } from "@/lib/queries";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import { BRAND, serviceDelivery, serviceStages, SITE_URL } from "@/lib/site";
 
-export const metadata = pageMeta("/services", "Our end-to-end study abroad services", "Counselling, university applications, education loans, visa support, accommodation, flights and arrival help, managed by one team in Bengaluru.");
+export const metadata = pageMeta("/services", "Our end-to-end study abroad services", "Counselling, university applications, education loans, visa support, accommodation, flights and arrival help, managed by one team for students across India.");
 const crumbs = [{ name: "Services", href: "/services" }];
 const faqs = [
+  { q: "Do I have to live in Bengaluru?", a: "No. We help students from every part of India by phone and video, and you can send documents online. You are welcome to visit our Bengaluru office if you can." },
   { q: "Can I use only one or two of these services?", a: "Yes. Some students come to us only for a loan or for visa interview practice. Tell us what you have already done, and we will start from there." },
   { q: "What does “with our partners” mean?", a: "We arrange the service through an established partnership. A bank decides on its own loan and a housing provider sets its own contract. Our team stays your point of contact." },
   { q: "Do these services cost anything?", a: "No. Our service is free for students, from the first consultation to your arrival. You pay only outside costs, such as tuition, application, test and visa fees, flights and rent, straight to the organisations that charge them." },
@@ -20,7 +21,7 @@ export default async function Services() {
   const stages = (Object.keys(serviceStages) as (keyof typeof serviceStages)[]).map((key) => ({ key, ...serviceStages[key], items: services.filter((s) => s.stage === key) })).filter((s) => s.items.length);
   return (
     <>
-      <PageHero title="Everything between here and your new campus" crumbs={crumbs} lead="We manage these services through our own operations, teams and established partnerships. You deal with one office in Bengaluru from the first conversation until you have settled in."><ConsultButton /></PageHero>
+      <PageHero title="Everything between here and your new campus" crumbs={crumbs} lead="We manage these services through our own operations, teams and established partnerships. You deal with one team, online or at our Bengaluru office, from the first conversation until you have settled in."><ConsultButton /></PageHero>
       <nav aria-label="Stages" className="sticky top-[4.75rem] z-20 border-b bg-white lg:top-[5.5rem]"><ul className="wrap flex gap-7 overflow-x-auto py-3.5 font-semibold">{stages.map((s) => <li key={s.key} className="shrink-0"><a href={`#${s.key}`} className="hover:text-blue">{s.name}</a></li>)}</ul></nav>
       <div className="wrap">
         {stages.map((stage) => (

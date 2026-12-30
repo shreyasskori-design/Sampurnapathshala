@@ -1,6 +1,8 @@
 # Marketing plan, 26 December 2026 to 25 January 2027
 
-Shreyas asked for thousands of visits a month, with Claude acting as marketing manager. Google gives a new domain little traffic at first, so search builds over months. Local search, WhatsApp and social media can bring visitors sooner. Never report a visitor or ranking figure that was not read from Search Console or the dashboard.
+**Audience, set by Shreyas on 30 December 2026: students from all of India**, helped online or at the Bengaluru office. Bengaluru is where the office is, not the limit of who we help.
+
+Shreyas asked for thousands of visits a month, with Claude acting as marketing manager. Google gives a new domain little traffic at first, so search builds over months. Guides that answer one exact question can reach the whole country long before we rank for "study abroad consultants". Local search around the office, WhatsApp and social media can bring visitors sooner. Never report a visitor or ranking figure that was not read from Search Console or the dashboard.
 
 ## Every day
 
@@ -18,28 +20,35 @@ Two posts live by 7 AM India time, following `BLOG_GUIDE.md`.
 1. Done 26 December: shorter search titles, readable search page, 14 "Universities in ..." lists, fuller Bangalore page, guides linked from country pages, IndexNow for Bing.
 2. Entry requirements, fees and intakes for the 30 universities Indian students ask about most. Each one then joins Google automatically.
 3. Pages for one course in one country, only where we have real programme data: master's in computer science in Germany, MBA in the UK, nursing in Ireland, data science in the USA.
-4. Karnataka content: transcripts, attestation, loans, offices, VTU and Bangalore University marks. Check each fact at the office that issues the rule.
+4. National content: transcripts, attestation, loans and visa steps that work the same in every state, with examples from several states. Check each fact at the office that issues the rule.
 
-## Write these first
+## Write these next
 
-Chosen on 26 December 2026 from Google's own search suggestions for India and a look at who ranks. Study abroad searches in Karnataka peaked in late January and February last season, so publish these by 20 January.
+Order set on 30 December 2026 for students across India. The UK May 2027 dates, the UCAS date, the UK cost in rupees and the UK visa papers are already published. Remove a topic here once its post is live. A timely rule change may take the first place on any day.
 
-1. VTU transcripts: how to apply online, fee and time. Then the same for Bangalore University.
-2. APS certificate for Indian students: fees, documents and processing time.
-3. Cost of a master's in Germany for Indian students, in rupees. Then the UK, then Ireland.
-4. Education loan for studying abroad without collateral.
-5. How much study abroad consultants charge, and how they earn. Say plainly how we are paid, once Shreyas confirms it.
-6. Can I study abroad with backlogs?
-7. Study abroad after Class 12, starting with commerce.
-8. September 2027 intake in the UK: dates and what to do each month.
-9. A master's in the UK without IELTS: which proof universities and the visa accept.
-10. Which country suits a master's in computer science.
+1. Australia in July 2027: which universities take students then, dates and costs.
+2. Canada in September 2027: dates and what to do now. Our planning date for a safe application is 1 March.
+3. APS certificate for Indian students: fees, documents and processing time.
+4. The USA in August 2027: dates, tests and costs. Our planning date is 1 April.
+5. A master's in the UK without IELTS: which proof universities and the visa accept.
+6. Education loan for studying abroad without collateral.
+7. Cost of a master's in Germany in rupees. Then Ireland.
+8. September 2027 in the UK: what to do each month.
+9. How to get transcripts from an Indian university: one guide that compares large universities in several states, such as Mumbai, Osmania, JNTU Hyderabad, Anna, Savitribai Phule Pune, Delhi and VTU. Name only those whose own site states the steps and the fee. Give a university its own post only when its process needs one.
+10. Can I study abroad with backlogs?
+11. Which country suits a master's in computer science.
+12. Study abroad after Class 12, starting with commerce, for CBSE, ICSE and state boards.
+13. How much study abroad consultants charge, and how they earn. Waits until Shreyas says how we are paid.
 
-Order set on 26 December, by intake: first UK universities with a May 2027 start (publish by 28 December, and name only universities whose own site shows May 2027 dates), then the UCAS date of 13 January (publish by 30 December), then the full cost of a UK May start in rupees, then papers and proof of funds for a UK May start, then 1, 2, 3, 8, 4, 6, 9, 7, 10. From February add Australia in July, then the USA in August and Canada in September. Topic 5 waits for Shreyas's answer on fees. Link every Germany post to `/study-in-germany-consultants-bangalore` and every UK post to `/study-in-uk-consultants-bangalore`.
+Name visa centres, test centres and clinics in several cities, or link to the official list, instead of naming only those in Bengaluru.
 
-## Pages for Bengaluru
+Link every UK post to `/study-in-uk-consultants`, every Germany post to `/study-in-germany-consultants` and every Australia post to `/study-in-australia-consultants`.
 
-`src/content/bengaluru-pages.ts` holds the Germany and UK pages. They carry only the local steps and the order to do them in; the country pages hold the rest. When a date there passes (dMAT 4 January and 1 March, UCAS 13 January, May start 15 March and 5 April), correct the page the same day and check its sources again. Add a country only when we have something local to say about it. No separate pages for areas of the city. The January advertisements lead to the UK page, so keep "visa" out of its title, description, introduction, key facts and May section.
+## Pages that say how we help
+
+`src/content/country-help.ts` holds the UK, Germany and Australia pages, written for students anywhere in India. They carry the steps to take from India and their order; the country pages hold the rest. The old addresses ending in `-bangalore` redirect to them. When a date there passes (dMAT 4 January and 1 March, UCAS 13 January, May start 15 March and 5 April, Australia 29 and 31 May), correct the page the same day and check its sources again. Keep "visa" out of the title, description, introduction, key facts and dates section of a page with a start date, because advertisements may lead there. Next: Canada, then the USA.
+
+`/study-abroad-consultants-bangalore` is the one page about Bengaluru, because the office is there. Do not make pages for other cities: we have no offices there, and Google removes near-identical city pages. The Google Business Profile also stays in Bengaluru.
 
 `/review` opens the Google review form. Ask every past student, not only the happy ones, and never offer anything in return.
 
@@ -57,7 +66,7 @@ Compare: Germany or Ireland; UK or Ireland; Canada or Australia; one-year or two
 
 Visa: refusal reasons and what to do next; interview questions for the US F-1; financial documents for the UK; dependants by country.
 
-Karnataka: transcripts from VTU; visa centres in Bengaluru; first-time flyer checklist from Bengaluru airport.
+Across India: transcripts by university; marks from CBSE, ICSE and state boards; visa and biometric centres by city; attestation and apostille; first-time flyer checklist.
 
 ## Not allowed
 

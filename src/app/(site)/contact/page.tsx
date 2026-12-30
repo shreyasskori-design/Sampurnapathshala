@@ -6,7 +6,7 @@ import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
 import { COMPANY_NAME, fullAddress, telHref } from "@/lib/site";
 
-export const metadata = pageMeta("/contact", "Contact our Bengaluru office", "Call, email or visit Sampurna Pathshala in Canara Bank Layout, Vidyaranyapura Post, Bengaluru 560097, or ask us to call you back.");
+export const metadata = pageMeta("/contact", "Contact us", "Students anywhere in India can call, write or meet us online. Our office is in Canara Bank Layout, Vidyaranyapura Post, Bengaluru 560097.");
 const crumbs = [{ name: "Contact", href: "/contact" }];
 
 export default async function Contact() {
@@ -14,7 +14,7 @@ export default async function Contact() {
   const address = fullAddress(c);
   return (
     <>
-      <PageHero title="Come and talk to us" crumbs={crumbs} lead="Call, write or visit our office in Bengaluru. Parents are always welcome."><div className="flex flex-wrap gap-3"><ConsultButton /><a href={telHref(c.phone)} className="btn btn-line bg-white">Call {c.phone}</a>{c.whatsapp && <WhatsAppLink number={c.whatsapp} className="btn btn-line bg-white">Chat on WhatsApp</WhatsAppLink>}</div></PageHero>
+      <PageHero title="Come and talk to us" crumbs={crumbs} lead="Call, write or meet us online from anywhere in India, or visit our office in Bengaluru. Parents are always welcome."><div className="flex flex-wrap gap-3"><ConsultButton /><a href={telHref(c.phone)} className="btn btn-line bg-white">Call {c.phone}</a>{c.whatsapp && <WhatsAppLink number={c.whatsapp} className="btn btn-line bg-white">Chat on WhatsApp</WhatsAppLink>}</div></PageHero>
       <div className="wrap grid gap-14 py-16 lg:grid-cols-[1fr_1.35fr] lg:gap-24 lg:py-24">
         <div>
           <h2 className="h-section">Our office</h2>

@@ -32,6 +32,8 @@ const nextConfig: NextConfig = {
     return [
       // Easy to say, print and send. Opens the review form of the Google Business Profile.
       { source: "/review", destination: "https://g.page/r/CVuVqIVnTbNPEAE/review", permanent: false },
+      // These pages were for Bengaluru only until 30 December 2026. Posts and messages still link to the old addresses.
+      { source: "/study-in-:country(uk|germany)-consultants-bangalore", destination: "/study-in-:country-consultants", permanent: true },
       { source: "/:path*", has: [{ type: "host", value: "www.sampurnapathshala.com" }], destination: "https://sampurnapathshala.com/:path*", permanent: true },
     ];
   },

@@ -191,14 +191,14 @@ export function Globe({ stops: all }: { stops: Stop[] }) {
   if (!stop || !place) return null;
   return (
     <div className="hero-globe">
-      <canvas ref={canvas} className="hero-canvas" role="img" aria-label={`Globe showing a route from Bengaluru to ${place.city}`} />
+      <canvas ref={canvas} className="hero-canvas" role="img" aria-label={`Globe showing a route from India to ${place.city}`} />
       <div className="hero-ticket" onPointerEnter={() => setAuto(false)} onFocus={() => setAuto(false)}>
         <div className="flex items-baseline justify-between gap-4">
-          <p className="text-slate">Bengaluru to {place.city}</p>
+          <p className="text-slate">India to {place.city}</p>
           <button type="button" className="text-sm font-semibold text-blue underline underline-offset-2" onClick={() => setAuto(!auto)}>{auto ? "Pause" : "Play"}</button>
         </div>
         <p className="font-display text-[1.75rem] leading-tight">{stop.name}</p>
-        <p className="mt-1 text-slate">{distanceFromHome(place).toLocaleString("en-IN")} km from home</p>
+        <p className="mt-1 text-slate">{distanceFromHome(place).toLocaleString("en-IN")} km from our Bengaluru office</p>
         <div className="mt-3 flex gap-1.5" role="group" aria-label="Choose a destination on the globe">
           {stops.map((s, i) => (
             <button key={s.slug} type="button" aria-label={s.name} title={s.name} aria-pressed={i === index} onClick={() => { setAuto(false); setIndex(i); }} className="group -my-2 flex-1 py-4">
