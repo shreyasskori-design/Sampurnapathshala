@@ -1,7 +1,7 @@
 ---
 title: "UK universities with a May 2027 intake: confirmed dates and deadlines"
 category: Admission updates
-excerpt: Five UK universities show a May 2027 start on their own websites. See the dates, the application deadlines from 15 March, and a week-by-week plan from India.
+excerpt: Seven UK universities show a May 2027 start on their own websites. See the dates, the application deadlines from 15 March, and a week-by-week plan from India.
 published: 2026-12-27T06:30:00+05:30
 image: /images/united-kingdom.jpg
 credit: "Photo: Sofía Marquet, Pexels licence"
@@ -11,13 +11,15 @@ source: Ulster University London and Birmingham, important dates | https://qa.ul
 source: Oxford Brookes University, International Business Management | https://www.brookes.ac.uk/courses/postgraduate/international-business-management
 source: University of Northampton, term dates | https://www.northampton.ac.uk/student-life/term-dates-and-closed-days/
 source: University of Portsmouth, key dates | https://www.port.ac.uk/about-us/key-dates
+source: University of Roehampton, term dates | https://www.roehampton.ac.uk/current-students/term-dates/
+source: Teesside University, semester dates | https://www.tees.ac.uk/sections/stud/semesterdates.cfm
 source: GOV.UK, Student visa | https://www.gov.uk/student-visa
 source: GOV.UK, money you need for a Student visa | https://www.gov.uk/student-visa/money
 checked: 2026-12-26
 ---
 If you missed the January start, you do not have to wait until September. Some UK universities also take new students in May, mostly for master's courses. **The earliest application deadline we found is 15 March 2027**, so there is still time, but not much to spare.
 
-We used only dates that the universities publish themselves, read on 26 December 2026.
+We used only dates that the universities publish themselves, read on 26 and 31 December 2026.
 
 ## Universities that show their May 2027 deadlines
 
@@ -33,8 +35,10 @@ We used only dates that the universities publish themselves, read on 26 December
 |---|---|---|
 | Northampton | Welcome week 24 to 28 May | Postgraduate |
 | Portsmouth | Induction week 24 to 28 May | Not shown |
+| Roehampton | Induction 10 to 14 May | Postgraduate business courses |
+| Teesside | Classes from 17 May | Postgraduate |
 
-For these two, ask the university for its last application date before you plan around it.
+For these four, ask the university for its last application date before you plan around it.
 
 You will see longer lists online. Some are out of date. Oxford Brookes is often named, for example, but when we checked its International Business Management master's, the page showed only January and September 2027. **Not every university or course starts in May**, so always check the course page itself.
 
