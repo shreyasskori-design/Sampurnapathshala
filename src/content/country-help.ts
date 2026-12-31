@@ -12,7 +12,7 @@ export type HelpPage = {
   facts: { label: string; value: string }[];
   first: { title: string; paragraphs: string[] };
   /** A start date worth acting on now. Remove it once its last application date has passed. */
-  nextStart?: { title: string; paragraphs: string[]; rows: { university: string; apply: string; conditions?: string; start: string }[] };
+  nextStart?: { title: string; paragraphs: string[]; rows: { university: string; apply: string; conditions?: string; start: string; courses?: string }[] };
   steps: { title: string; text: string }[];
   fromIndia: { title: string; text: string }[];
   bring: string[];
@@ -104,12 +104,15 @@ export const helpPages: HelpPage[] = [
     nextStart: {
       title: "Starting in May 2027",
       paragraphs: [
-        "Most UK courses start in September. Some universities also take students in May, usually for a smaller choice of courses. These two publish their May dates, and we read them on 26 December 2026.",
+        "Most UK courses start in September. Some universities also take students in May, usually for a smaller choice of courses. These five show May 2027 dates on their own websites, and we read them on 31 December 2026.",
         "Try to send a complete application by 28 February. That is our own advice, not a university deadline. It leaves time for the offer, the deposit and your papers. A course can close early if it fills up. If May is too tight, we plan for September instead.",
       ],
       rows: [
-        { university: "Cardiff Metropolitan University", apply: "15 March 2027", conditions: "22 March 2027", start: "Starts 17 May 2027" },
-        { university: "Coventry University", apply: "5 April 2027", conditions: "8 April 2027", start: "Enrol by 1 June 2027" },
+        { university: "Cardiff Metropolitan University", apply: "15 March 2027", conditions: "22 March 2027", start: "Starts 17 May 2027", courses: "Courses include the MBA and the MSc in Advanced Computer Science. Both ask for a 2:2 degree or equivalent, or a suitable professional qualification, and IELTS 6.0. The MBA also accepts five years of management experience." },
+        { university: "Coventry University", apply: "5 April 2027", conditions: "8 April 2027", start: "Enrol by 1 June 2027", courses: "Many master's courses. The MSc in Advanced Software Engineering, for example, costs £19,500 and asks for a 2:2 degree in computing and IELTS 6.5." },
+        { university: "Ulster University, London and Birmingham", apply: "15 March 2027", start: "Starts 17 May (bachelor's) or 24 May 2027 (master's)" },
+        { university: "University of Roehampton, London", apply: "Not published, so ask first", start: "Induction from 10 May 2027", courses: "Master's courses in business. Business Analytics costs £18,980 for the first year." },
+        { university: "Teesside University", apply: "Not published, so ask first", start: "Master's courses start 17 May 2027", courses: "Check that your course is open in May. Applied Artificial Intelligence is one that lists it, and asks for a 2:2 degree and IELTS 6.0." },
       ],
     },
     steps: [
@@ -128,7 +131,7 @@ export const helpPages: HelpPage[] = [
     bring: ["Class 10 and 12 marksheets", "Degree marksheets, if you have them", "Any IELTS, PTE or TOEFL score", "A CV, if you have worked", "Your passport", "A rough yearly budget, including any loan"],
     faqs: [
       { q: "Can I go to the UK without IELTS?", a: "Sometimes. A university may accept another test, or assess your English itself at the required level. The rule depends on the university and the course, so we check it for each one." },
-      { q: "Which UK universities start in May 2027?", a: "Cardiff Metropolitan and Coventry both list a May 2027 start on their websites. Others may offer it for some courses. We check the course page and its dates before we suggest one." },
+      { q: "Which UK universities start in May 2027?", a: "Cardiff Metropolitan, Coventry, Ulster (London and Birmingham), Roehampton and Teesside all show May 2027 dates on their websites. Others may offer it for some courses. We check the course page and its dates before we suggest one." },
       { q: "Is it too late for September 2027?", a: "No. The main UCAS date for bachelor's courses is 13 January 2027, and later applications are often possible. Many master's courses are still open in spring, but popular ones fill up." },
       { q: "Can I work while I study?", a: "On a full-time degree course at most universities, up to 20 hours a week in term time. Your visa states your own conditions." },
       { q: "What do you charge students?", a: "Nothing. Our service is free for students, from the first consultation to your arrival. You pay only outside costs, such as tuition, application and test fees, flights and rent, straight to the organisations that charge them." },
@@ -148,6 +151,14 @@ export const helpPages: HelpPage[] = [
       { label: "UCAS: dates and deadlines for 2027 entry", url: "https://www.ucas.com/applying/applying-to-university/dates-and-deadlines-for-uni-applications" },
       { label: "Cardiff Metropolitan University: dates for international applicants", url: "https://www.cardiffmet.ac.uk/international-students/important-dates/" },
       { label: "Coventry University: apply as an international student", url: "https://www.coventry.ac.uk/international-students-hub/apply/" },
+      { label: "Ulster University London and Birmingham: important dates", url: "https://qa.ulster.ac.uk/apply/important-dates/" },
+      { label: "University of Roehampton: term dates", url: "https://www.roehampton.ac.uk/current-students/term-dates/" },
+      { label: "Teesside University: semester dates", url: "https://www.tees.ac.uk/sections/stud/semesterdates.cfm" },
+      { label: "Cardiff Metropolitan University: MBA", url: "https://www.cardiffmet.ac.uk/courses/postgraduate/mba---master-of-business-administration/" },
+      { label: "Cardiff Metropolitan University: MSc Advanced Computer Science", url: "https://www.cardiffmet.ac.uk/courses/postgraduate/msc-advanced-computer-science/" },
+      { label: "Coventry University: MSc Advanced Software Engineering", url: "https://www.coventry.ac.uk/course-structure/pg/ees/advanced-software-engineering-msc/" },
+      { label: "University of Roehampton: MSc Business Analytics", url: "https://www.roehampton.ac.uk/study/postgraduate-taught-courses/business-analytics/" },
+      { label: "Teesside University: MSc Applied Artificial Intelligence", url: "https://www.tees.ac.uk/postgraduate_courses/computing_&_cyber_security/msc_applied_artificial_intelligence.cfm" },
       { label: "GOV.UK: Student visa", url: "https://www.gov.uk/student-visa" },
       { label: "GOV.UK: money you need", url: "https://www.gov.uk/student-visa/money" },
       { label: "GOV.UK: knowledge of English", url: "https://www.gov.uk/student-visa/knowledge-of-english" },
@@ -209,6 +220,7 @@ export const helpPages: HelpPage[] = [
       { q: "Can you guarantee a visa?", a: "No. The Department of Home Affairs decides. We help you prepare a complete and truthful application." },
     ],
     guides: [
+      { label: "Australia's July 2027 intake: dates, deadlines and costs", href: "/blog/australia-july-2027-intake-indian-students" },
       { label: "Study in Australia: fees, visa and work rules", href: "/destinations/australia" },
       { label: "Universities in Australia", href: "/destinations/australia/universities" },
       { label: "IELTS, PTE or TOEFL: which test", href: "/blog/ielts-pte-toefl-which-test" },

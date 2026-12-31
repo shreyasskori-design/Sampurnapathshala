@@ -31,7 +31,7 @@ export async function CountryHelp({ page }: { page: HelpPage }) {
         <h2 className="h-section">{page.nextStart.title}</h2>
         {page.nextStart.paragraphs.map((p) => <p key={p} className="mt-4 max-w-[68ch] text-slate">{p}</p>)}
         <ul className="mt-8 grid gap-x-16 md:grid-cols-2">{page.nextStart.rows.map((r) => <li key={r.university} className="border-t py-5"><h3 className="h-sub">{r.university}</h3>
-          <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1"><dt className="text-slate">Apply by</dt><dd className="font-semibold">{r.apply}</dd>{r.conditions && <><dt className="text-slate">Meet conditions by</dt><dd className="font-semibold">{r.conditions}</dd></>}</dl><p className="mt-3 font-semibold">{r.start}</p></li>)}</ul>
+          <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1"><dt className="text-slate">Apply by</dt><dd className="font-semibold">{r.apply}</dd>{r.conditions && <><dt className="text-slate">Meet conditions by</dt><dd className="font-semibold">{r.conditions}</dd></>}</dl><p className="mt-3 font-semibold">{r.start}</p>{r.courses && <p className="mt-2 text-slate">{r.courses}</p>}</li>)}</ul>
       </section>}
       <section className="bg-sky py-16 lg:py-24"><div className="wrap">
         <h2 className="h-section max-w-[24ch]">The order we work in</h2>
