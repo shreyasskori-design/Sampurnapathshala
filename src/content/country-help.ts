@@ -142,7 +142,7 @@ export const helpPages: HelpPage[] = [
       { label: "What a UK master's costs in rupees", href: "/blog/uk-masters-cost-in-rupees-may-2027" },
       { label: "Documents and proof of funds for the student visa", href: "/blog/uk-student-visa-documents-proof-of-funds-india" },
       { label: "UCAS deadline, 13 January 2027", href: "/blog/ucas-deadline-13-january-2027-indian-students" },
-      { label: "Graduate visa: 2 years or 18 months?", href: "/blog/uk-graduate-visa-2-years-or-18-months" },
+      { label: "Graduate visa: now 18 months, with costs and rules", href: "/blog/uk-graduate-visa-2-years-or-18-months" },
       { label: "Study in the UK: fees, visa and work rules", href: "/destinations/united-kingdom" },
       { label: "Universities in the UK", href: "/destinations/united-kingdom/universities" },
       { label: "IELTS, PTE or TOEFL: which test", href: "/blog/ielts-pte-toefl-which-test" },
