@@ -2,7 +2,7 @@ import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { indexNowKey, readSitemap } from "@/lib/indexnow";
 import { openingHoursLd, pageMeta } from "@/lib/seo";
-import { mentions, readNext, shortName } from "@/lib/site";
+import { guideCountry, mentions, readNext, shortName } from "@/lib/site";
 
 describe("search engines", () => {
   it("keeps the brand on short titles only", () => {
@@ -27,5 +27,11 @@ describe("search engines", () => {
     expect(shortName(uk)).toBe("the UK");
     expect(mentions(uk, "UK Graduate visa: 2 years or 18 months?")).toBe(true);
     expect(mentions({ slug: "germany", name: "Germany" }, "UK Graduate visa")).toBe(false);
+  });
+  it("fills in a country only when a guide is about one", () => {
+    const list = [{ slug: "united-kingdom", name: "United Kingdom" }, { slug: "germany", name: "Germany" }];
+    expect(guideCountry("UK universities with a May 2027 intake", list)?.slug).toBe("united-kingdom");
+    expect(guideCountry("UK or Germany for a master's?", list)).toBeUndefined();
+    expect(guideCountry("IELTS, PTE or TOEFL: which test", list)).toBeUndefined();
   });
 });

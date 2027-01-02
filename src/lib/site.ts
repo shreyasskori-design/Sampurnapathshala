@@ -131,6 +131,12 @@ export const shortName = (c: { slug: string; name: string }) => shortNames[c.slu
 export const mentions = (c: { slug: string; name: string }, text: string) =>
   [c.name, shortName(c).replace("the ", "")].some((n) => new RegExp(`\\b${n}\\b`).test(text));
 
+/** The one country a guide's title is about. Undefined when it names none or several. */
+export function guideCountry<T extends { slug: string; name: string }>(title: string, countries: T[]) {
+  const named = countries.filter((c) => mentions(c, title));
+  return named.length === 1 ? named[0] : undefined;
+}
+
 type Guide = { slug: string; title: string; excerpt: string; category: string };
 /** What to read after a guide: first about the same country, then the same category, then the newest. */
 export function readNext<T extends Guide>(guide: Guide, all: T[], countries: { slug: string; name: string }[], count = 3): T[] {
