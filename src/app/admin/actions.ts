@@ -11,11 +11,12 @@ import { db, errorCode, t, transaction, type Tx } from "@/db";
 import { parseForm, publishingRules, type Errors } from "@/lib/admin/parse";
 import { decode, readLeads } from "@/lib/admin/lead-file";
 import { resources, settingGroups } from "@/lib/admin/resources";
-import { audit, can, createSession, destroySession, endSessions, makeResetToken, readResetToken, requireUser, RESET_MINUTES, type Role } from "@/lib/auth";
+import { audit, can, createSession, destroySession, deviceId, endSessions, forgetDevice, makeResetToken, readResetToken, rememberDevice, requireUser, RESET_MINUTES, safeNext, type Role } from "@/lib/auth";
 import { mailProvider, processOutbox, queueEmail, sendNow } from "@/lib/email";
 import { hashPassword, passwordProblem, verifyPassword } from "@/lib/password";
 import { figureMetrics } from "@/lib/performance";
 import { channels, likelihoods, lostReasons, milestonesFor, nextFollowUp } from "@/lib/pipeline";
+import { deviceSchema, sendToDevices } from "@/lib/push";
 import { makeReference } from "@/lib/reference";
 import { clientIp, logError, rateLimit } from "@/lib/security";
 import { normalisePhone } from "@/lib/forms";
@@ -42,7 +43,7 @@ export async function signIn(_: FormState, form: FormData): Promise<FormState> {
   await db.update(t.users).set({ lastLoginAt: new Date() }).where(eq(t.users.id, user.id));
   await createSession(user.id);
   await audit(user.id, "Signed in");
-  redirect(user.mustChangePassword ? "/admin/account?first=1" : "/admin");
+  redirect(user.mustChangePassword ? "/admin/account?first=1" : safeNext(text(form, "next", 300)));
 }
 /** Emails a reset link. The answer is the same for every address, so nobody can find out who has an account. */
 export async function requestReset(_: FormState, form: FormData): Promise<FormState> {
@@ -99,6 +100,39 @@ export async function changePassword(_: FormState, form: FormData): Promise<Form
   await audit(me.id, "Changed own password");
   refresh(); // clears the temporary password notice
   return { ok: true, message: "Password changed. Other devices have been signed out." };
+}
+
+/* ---------- Alerts on a phone ---------- */
+export async function saveDevice(input: unknown): Promise<FormState> {
+  const me = await requireUser("leads");
+  const device = deviceSchema.safeParse(input);
+  if (!device.success) return { message: "This browser's alerts are not supported. Use Chrome on Android, or the home-screen app on iPhone." };
+  if (!(await rateLimit("device", String(me.id), 20, 3600))) return { message: "Too many attempts. Please wait an hour." };
+  const old = await deviceId();
+  const row = { id: randomBytes(24).toString("base64url"), userId: me.id, ...device.data };
+  await transaction(async (tx) => {
+    if (old) await tx.delete(t.pushDevices).where(eq(t.pushDevices.id, old));
+    await tx.delete(t.pushDevices).where(eq(t.pushDevices.endpoint, row.endpoint));
+    await tx.insert(t.pushDevices).values(row);
+  });
+  await rememberDevice(row.id);
+  await audit(me.id, "Switched phone alerts on", row.label);
+  refresh();
+  return { ok: true, message: "Alerts are on for this device." };
+}
+export async function removeDevice(): Promise<FormState> {
+  const me = await requireUser("leads");
+  await forgetDevice();
+  await audit(me.id, "Switched phone alerts off");
+  refresh();
+  return { ok: true, message: "Alerts are off for this device." };
+}
+export async function testDevice(): Promise<FormState> {
+  const me = await requireUser("leads");
+  if (!(await rateLimit("device-test", String(me.id), 10, 900))) return { message: "Too many tests. Please wait 15 minutes." };
+  const rows = await db.select().from(t.pushDevices).where(and(eq(t.pushDevices.id, (await deviceId()) ?? ""), eq(t.pushDevices.userId, me.id)));
+  const sent = await sendToDevices(rows, { title: "Alerts are working", body: "New enquiries will appear here.", path: "/admin/enquiries", tag: "test" });
+  return sent ? { ok: true, message: "Test sent. It should arrive in a few seconds." } : { message: "The test could not be sent. Switch alerts off and on again." };
 }
 
 const roleSchema = z.enum(t.roles);

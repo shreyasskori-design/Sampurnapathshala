@@ -29,6 +29,13 @@
       "when": 1798441993269,
       "tag": "0003_programme_details",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1798873036493,
+      "tag": "0004_staff_alerts",
+      "breakpoints": true
     }
   ]
 }

@@ -4,6 +4,7 @@ import { Card, Page, Table } from "@/components/admin/bits";
 import { Bars } from "@/components/admin/ui";
 import { db, t } from "@/db";
 import { can, requireUser } from "@/lib/auth";
+import { alertsOn } from "@/lib/push";
 import { closedStatuses } from "@/lib/pipeline";
 import { mailProvider } from "@/lib/email";
 import { leadKinds, enquiryStatuses, formatDate, formatDateTime, indianDay } from "@/lib/site";
@@ -15,7 +16,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
   const [me, { denied }] = await Promise.all([requireUser(), searchParams]);
   const leads = can(me.role, "leads");
   const since = indianDay(29);
-  const [views, pages, perDay, byStatus, byDestination, latest, due, next, queue, clicks] = await Promise.all([
+  const [views, pages, perDay, byStatus, byDestination, latest, due, next, queue, clicks, alerts] = await Promise.all([
     db.select({ day: t.pageViews.day, n: sum(t.pageViews.views).mapWith(Number) }).from(t.pageViews).where(and(gte(t.pageViews.day, since), notLike(t.pageViews.path, "/click/%"))).groupBy(t.pageViews.day),
     db.select({ path: t.pageViews.path, n: sum(t.pageViews.views).mapWith(Number) }).from(t.pageViews).where(and(gte(t.pageViews.day, since), notLike(t.pageViews.path, "/click/%"))).groupBy(t.pageViews.path).orderBy(desc(sum(t.pageViews.views))).limit(8),
     db.select({ day: enquiryDay, n: count() }).from(t.enquiries).where(gte(t.enquiries.createdAt, new Date(`${since}T00:00:00+05:30`))).groupBy(enquiryDay),
@@ -26,6 +27,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
     db.select({ id: t.appointments.id, at: t.appointments.startsAt, name: t.enquiries.name, enquiryId: t.enquiries.id, mode: t.appointments.mode }).from(t.appointments).innerJoin(t.enquiries, eq(t.enquiries.id, t.appointments.enquiryId)).where(and(eq(t.appointments.status, "scheduled"), gte(t.appointments.startsAt, new Date()))).orderBy(t.appointments.startsAt).limit(6),
     db.select({ n: count() }).from(t.emailOutbox).where(inArray(t.emailOutbox.status, ["queued", "failed"])),
     db.select({ path: t.pageViews.path, n: sum(t.pageViews.views).mapWith(Number) }).from(t.pageViews).where(and(gte(t.pageViews.day, since), like(t.pageViews.path, "/click/%"))).groupBy(t.pageViews.path),
+    leads ? alertsOn(me.id) : true,
   ]);
   const statuses = Object.fromEntries(byStatus.map((s) => [s.status, s.n]));
   const series = (rows: { day: string; n: number }[]) => {
@@ -37,6 +39,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
       <div className="space-y-6">
         {denied && <p role="alert" className="rounded-md bg-[#fbeceb] px-4 py-3 font-semibold text-danger">Your role does not include that page.</p>}
         {can(me.role, "system") && !mailProvider() && <p className="rounded-md bg-[#fbf6ea] px-4 py-3"><strong className="font-semibold">Email is not connected.</strong> Every enquiry is saved here, but {queue[0].n} messages are waiting to be sent. See the deployment guide.</p>}
+        {leads && !alerts && <p className="rounded-md bg-sky px-4 py-3 lg:hidden"><strong className="font-semibold">Hear about new enquiries at once.</strong> <Link href="/admin/phone" className="font-semibold text-blue underline">Set up alerts on this phone</Link></p>}
         {leads && <>
           <ul className="grid gap-px overflow-hidden rounded-lg border bg-line sm:grid-cols-2 xl:grid-cols-4">{Object.entries(enquiryStatuses).map(([k, v]) => <li key={k} className="bg-white"><Link href={`/admin/enquiries?status=${k}`} className="flex items-baseline justify-between gap-3 px-4 py-3.5 hover:bg-sky"><span className="text-[.97rem]">{v}</span><strong className="text-xl font-semibold">{statuses[k] ?? 0}</strong></Link></li>)}</ul>
           <div className="grid gap-6 xl:grid-cols-2">

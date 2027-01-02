@@ -28,6 +28,8 @@ MySQL 8 or MariaDB 10.6+, on Hostinger. The source of truth is `src/db/schema.ts
 | `appointments` | Scheduled consultations | id, enquiry_id, counsellor_id, starts_at, mode, details, status, created_at |
 | `subscribers` | Newsletter list and consent | id, email, name, country, status, token, consent_text, created_at, confirmed_at, unsubscribed_at |
 | `email_outbox` | Email waiting, sent or failed | id, dedupe_key, recipient, reply_to, subject, html, text, status, attempts, last_error, next_attempt_at, created_at, sent_at |
+| `push_devices` | Phones on which staff switched alerts on | id, user_id, endpoint, p256dh, auth, label, created_at |
+| `push_alerts` | What was already announced, kept for 30 days | key, created_at |
 | `settings` | Contact details, map, home and About text, founder, popup | key, value, updated_at |
 | `media` | Uploaded pictures | id, filename, mime, width, height, alt, data, created_at |
 | `monthly_figures` | Spend, followers and other figures typed in each month | month, metric, value |

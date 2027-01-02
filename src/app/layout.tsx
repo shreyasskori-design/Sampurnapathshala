@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   title: { default: title, template: `%s | ${BRAND}` },
   description,
   applicationName: BRAND,
+  // A file in public, not manifest.ts, because that would also replace the staff app's own manifest.
+  manifest: "/manifest.webmanifest",
   openGraph: { type: "website", siteName: BRAND, locale: "en_IN", title, description, images: [{ url: "/brand/share.png", width: 1200, height: 630, alt: BRAND }] },
   twitter: { card: "summary_large_image", title, description, images: ["/brand/share.png"] },
   icons: { icon: [{ url: "/favicon.ico", sizes: "48x48" }, { url: "/brand/favicon.svg", type: "image/svg+xml" }] },

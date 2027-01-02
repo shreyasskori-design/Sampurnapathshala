@@ -403,6 +403,25 @@ export const emailOutbox = mysqlTable("email_outbox", {
   sentAt: time("sent_at"),
 }, (t) => [index("email_outbox_due_idx").on(t.status, t.nextAttemptAt)]);
 
+/* ---------- Staff phone alerts ---------- */
+/** One row for each phone or browser on which a staff member switched alerts on. */
+export const pushDevices = mysqlTable("push_devices", {
+  // Random, and kept in a cookie on that device, so it can be switched off or replaced.
+  id: varchar({ length: 43 }).primaryKey(),
+  userId: int("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  endpoint: text().notNull(),
+  p256dh: varchar({ length: 120 }).notNull(),
+  auth: varchar({ length: 60 }).notNull(),
+  label: varchar({ length: 60 }).notNull().default(""),
+  createdAt: now("created_at"),
+}, (t) => [index("push_devices_user_idx").on(t.userId)]);
+
+/** Remembers what has been announced, so that each alert goes out once. */
+export const pushAlerts = mysqlTable("push_alerts", {
+  key: varchar({ length: 60 }).primaryKey(),
+  createdAt: now("created_at"),
+});
+
 /* ---------- Site ---------- */
 export const settings = mysqlTable("settings", {
   key: varchar({ length: 191 }).primaryKey(),

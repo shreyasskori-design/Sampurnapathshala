@@ -4,7 +4,11 @@
  * Needs a MySQL or MariaDB server in TEST_ADMIN_URL. The script creates and removes its own database,
  * starts its own web server and mail server, and never touches real data.
  */
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
+import { createECDH, randomBytes } from "node:crypto";
+import fs from "node:fs";
+import https from "node:https";
+import { createRequire } from "node:module";
 import net from "node:net";
 import { chromium, type Browser, type Page } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
@@ -48,9 +52,25 @@ async function check(group: string, test: string, run: () => Promise<unknown>) {
 const equal = (a: unknown, b: unknown, what = "value") => { if (a !== b) throw new Error(`${what}: expected ${JSON.stringify(b)}, got ${JSON.stringify(a)}`); return true; };
 const until = async (what: string, f: () => Promise<boolean> | boolean, ms = 12000) => { const end = Date.now() + ms; while (Date.now() < end) { if (await f()) return true; await new Promise((r) => setTimeout(r, 150)); } throw new Error(`Timed out: ${what}`); };
 
+/* Stands in for Google's and Apple's alert services, and reads each alert as a phone would. */
+const certs = fs.mkdtempSync("/tmp/e2e-push-"), pushPort = port + 2000;
+execFileSync("openssl", ["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2", "-subj", "/CN=localhost", "-addext", "subjectAltName=DNS:localhost", "-keyout", `${certs}/key.pem`, "-out", `${certs}/cert.pem`], { stdio: "ignore" });
+const ece = createRequire(import.meta.url)("http_ece") as { decrypt: (body: Buffer, options: object) => Buffer };
+const phone = createECDH("prime256v1"); phone.generateKeys(); const phoneAuth = randomBytes(16);
+const alerts: { title: string; body: string; path: string; tag: string }[] = [];
+let pushStatus = 201;
+const pushServer = https.createServer({ key: fs.readFileSync(`${certs}/key.pem`), cert: fs.readFileSync(`${certs}/cert.pem`) }, (request, response) => {
+  const parts: Buffer[] = [];
+  request.on("data", (d) => parts.push(d)).on("end", () => {
+    if (pushStatus === 201 && /^vapid t=.+, ?k=.+/.test(request.headers.authorization ?? "")) alerts.push(JSON.parse(ece.decrypt(Buffer.concat(parts), { version: "aes128gcm", privateKey: phone, authSecret: phoneAuth }).toString()));
+    response.writeHead(pushStatus).end();
+  });
+});
+await new Promise<void>((r) => pushServer.listen(pushPort, r));
+
 const setup = await createConnection(adminUrl); await setup.query(`create database ${name}`);
 await new Promise<void>((r) => smtp.listen(smtpPort, "127.0.0.1", r));
-const env = { ...process.env, DATABASE_URL: url.href, DATABASE_SSL: "false", NEXT_PUBLIC_SITE_URL: base, APP_SECRET: "e2e-secret-e2e-secret-e2e-secret-e2e", AUTO_MIGRATE: "true", ADMIN_EMAIL: "owner@example.test", ADMIN_INITIAL_PASSWORD: password, SMTP_HOST: "127.0.0.1", SMTP_PORT: String(smtpPort), SMTP_USER: "", RESEND_API_KEY: "", LEADS_NOTIFY_TO: "team@example.test", CRON_SECRET: "e2e-cron", NODE_ENV: "production" as const };
+const env = { ...process.env, DATABASE_URL: url.href, DATABASE_SSL: "false", NEXT_PUBLIC_SITE_URL: base, APP_SECRET: "e2e-secret-e2e-secret-e2e-secret-e2e", AUTO_MIGRATE: "true", ADMIN_EMAIL: "owner@example.test", ADMIN_INITIAL_PASSWORD: password, SMTP_HOST: "127.0.0.1", SMTP_PORT: String(smtpPort), SMTP_USER: "", RESEND_API_KEY: "", LEADS_NOTIFY_TO: "team@example.test", CRON_SECRET: "e2e-cron", NODE_EXTRA_CA_CERTS: `${certs}/cert.pem`, NODE_ENV: "production" as const };
 const server = spawn("node_modules/.bin/next", ["start", "-p", String(port)], { env, stdio: ["ignore", "pipe", "pipe"] });
 let log = ""; server.stdout.on("data", (d) => (log += d)); server.stderr.on("data", (d) => (log += d));
 const db = await createConnection({ uri: url.href, timezone: "Z", typeCast: (field, next) => { if (field.type === "TINY" && field.length === 1) { const v = field.string(); return v === null ? null : v === "1"; } if (field.type === "DATE") return field.string(); return next(); } });
@@ -141,7 +161,7 @@ try {
     await check("Security", "A finished lead cannot be overwritten with the same submission id", async () => { const submissionId = crypto.randomUUID(), h = { "x-forwarded-for": "10.9.9.3" }; await post({ submissionId, name: "First Person" }, h); await post({ submissionId, name: "Second Person" }, h); return equal((await one("select name from enquiries where submission_id=?", [submissionId])).name, "First Person"); });
     await check("Security", "Rate limit stops repeated submissions", async () => { const send = async () => (await post({}, { "x-forwarded-for": "10.9.9.4" })).status; let last = 0; for (let i = 0; i < 40; i++) last = await send(); equal(last, 200, "forty students on one network"); for (let i = 0; i < 81; i++) last = await send(); equal(last, 429); await db.query("delete from enquiries where email='sec@example.test'"); return true; });
     await check("Security", "Security headers and a nonce-based content policy are present", async () => { const r = await fetch(base); const csp = r.headers.get("content-security-policy") ?? ""; if (!/script-src 'self' 'nonce-[^']+' 'strict-dynamic'/.test(csp) || /script-src[^;]*unsafe-inline/.test(csp)) throw new Error(csp); for (const h of ["strict-transport-security", "x-content-type-options", "x-frame-options", "referrer-policy", "permissions-policy"]) if (!r.headers.get(h)) throw new Error(`missing ${h}`); return equal(r.headers.get("x-powered-by"), null); });
-    await check("Security", "Every admin page and export is closed to visitors", async () => { for (const p of ["", "/enquiries", "/enquiries/new", "/enquiries/1", "/performance", "/calendar", "/content/universities", "/content/universities/new", "/subscribers", "/media", "/settings", "/team", "/account", "/system"]) { const r = await fetch(`${base}/admin${p}`, { redirect: "manual" }); if (r.status !== 307 || !r.headers.get("location")?.includes("/admin/login")) throw new Error(`/admin${p}: ${r.status}`); } for (const k of ["enquiries", "subscribers", "registrations?event=1"]) equal((await fetch(`${base}/admin/export/${k}`)).status, 403, k); });
+    await check("Security", "Every admin page and export is closed to visitors", async () => { for (const p of ["", "/enquiries", "/enquiries/new", "/enquiries/1", "/phone", "/performance", "/calendar", "/content/universities", "/content/universities/new", "/subscribers", "/media", "/settings", "/team", "/account", "/system"]) { const r = await fetch(`${base}/admin${p}`, { redirect: "manual" }); if (r.status !== 307 || !r.headers.get("location")?.includes("/admin/login")) throw new Error(`/admin${p}: ${r.status}`); } for (const k of ["enquiries", "subscribers", "registrations?event=1"]) equal((await fetch(`${base}/admin/export/${k}`)).status, 403, k); });
   };
 
   /* ---------------------------------------------------------------- admin */
@@ -236,8 +256,41 @@ try {
     for (const [role, allowed, denied] of [["counsellor", "/admin/enquiries", ["/admin/content/universities", "/admin/performance", "/admin/settings", "/admin/team", "/admin/system"]], ["editor", "/admin/content/universities", ["/admin/enquiries", "/admin/subscribers", "/admin/settings", "/admin/team"]]] as const)
       await check("Roles", `${role} sees only what the role allows`, async () => { const temp = await add(role, role); const q = await fresh({ extraHTTPHeaders: { "x-forwarded-for": `10.5.0.${role.length}` } }); await signIn(q, `${role}@example.test`, temp); await q.getByLabel("Current password").fill(temp); await q.getByLabel(/^New password(?! again)/).fill(newPassword); await q.getByLabel("New password again").fill(newPassword); await q.getByRole("button", { name: "Change password" }).click(); await q.getByText("Password changed").waitFor(); await q.goto(base + allowed); equal(new URL(q.url()).pathname, allowed); for (const d of denied) { await q.goto(base + d); equal(new URL(q.url()).pathname, "/admin", d); } return equal((await q.request.get(`${base}/admin/export/enquiries`)).status(), 403, "export"); });
     await check("Leads", "Erasure needs the reference and removes everything", async () => { await p.goto(`${base}/admin/enquiries/${eid}`); await p.getByLabel(/to confirm/).fill("wrong"); await p.getByRole("button", { name: "Erase permanently" }).click(); await p.getByRole("alert").filter({ hasText: "to confirm" }).waitFor(); await p.getByLabel(/to confirm/).fill("SP-E2ETEST"); await p.getByRole("button", { name: "Erase permanently" }).click(); await p.getByText("permanently erased").waitFor(); return equal((await one("select (select count(*) from enquiries where id=?) + (select count(*) from enquiry_notes where enquiry_id=?) n", [eid, eid])).n, 0); });
-    await check("Admin", "Every admin page opens without an error", async () => { for (const x of ["", "/enquiries", "/enquiries?due=1", "/performance", "/calendar", "/subscribers", "/media", "/settings", "/team", "/account", "/system", "/content/legal", ...["universities", "programmes", "countries", "courses", "scholarships", "articles", "events", "testimonials", "services", "banners"].flatMap((k) => [`/content/${k}`, `/content/${k}/new`])]) { const r = await p.goto(`${base}/admin${x}`); equal(r!.status(), 200, x); } });
-    await check("Admin", "Admin pages pass automated accessibility checks", async () => { const bad: string[] = []; for (const x of ["", "/enquiries", "/enquiries/new", `/enquiries/${(await one("select id from enquiries where kind='staff'")).id}`, "/performance", "/settings", "/team", "/content/universities/new"]) { await p.goto(`${base}/admin${x}`); const r = await new AxeBuilder({ page: p }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze(); bad.push(...r.violations.map((v) => `${x || "/"} ${v.id}: ${v.nodes[0].target}`)); } if (bad.length) throw new Error(bad.join("; ")); });
+    await check("Staff app", "The dashboard installs as its own app, and the website does not change", async () => {
+      await p.goto(`${base}/admin`); const href = await p.locator("link[rel=manifest]").getAttribute("href"); equal(href, "/staff/manifest.webmanifest", "manifest");
+      const m = await (await fetch(base + href)).json(); equal(m.start_url, "/admin"); equal(m.display, "standalone"); for (const i of m.icons) equal((await fetch(base + i.src)).status, 200, i.src);
+      equal((await fetch(`${base}/staff-sw.js`)).status, 200, "worker"); return equal((await (await fetch(base)).text()).includes('href="/manifest.webmanifest"'), true, "public manifest");
+    });
+    const waiting = (path: string) => alerts.filter((x) => x.path === path);
+    await check("Staff app", "Alerts are switched on, a test arrives, and a new enquiry shows no contact details", async () => {
+      const q = await p.context().newPage(); await q.setViewportSize({ width: 390, height: 844 });
+      const keys = { p256dh: phone.getPublicKey().toString("base64url"), auth: phoneAuth.toString("base64url") };
+      // Written as text, because the script runner adds helpers to functions that the page does not have. A test browser has no alert service of its own.
+      await q.addInitScript(`Notification.requestPermission = async () => "granted"; PushManager.prototype.getSubscription = async () => null;
+        PushManager.prototype.subscribe = async () => ({ toJSON: () => (${JSON.stringify({ endpoint: "https://fcm.googleapis.com/fcm/send/e2e", keys })}) });`);
+      await q.goto(`${base}/admin`); await q.getByRole("link", { name: "Set up alerts on this phone" }).click(); await q.getByRole("button", { name: "Turn alerts on" }).click(); await q.getByText("Alerts are on for this device.").first().waitFor();
+      equal((await one("select count(*) n from push_devices")).n, 1, "devices"); await db.query("update push_devices set endpoint=?", [`https://localhost:${pushPort}/phone`]);
+      await q.getByRole("button", { name: "Send a test" }).click(); await until("test alert", () => alerts.some((x) => x.tag === "test"));
+      const r = await fetch(`${base}/api/enquiries`, { method: "POST", headers: { "Content-Type": "application/json", Origin: base, "x-forwarded-for": "10.8.8.1" }, body: JSON.stringify({ name: "Meera Push", email: "push@example.test", phone: "9876500011", destination: "Germany", message: "private words", consent: true, kind: "general", submissionId: crypto.randomUUID(), startedAt: Date.now() - 9000 }) }); equal(r.status, 200, "enquiry");
+      const lead = `/admin/enquiries/${(await one("select id from enquiries where email='push@example.test'")).id}`; await until("lead alert", () => waiting(lead).length > 0);
+      const [a] = waiting(lead); equal(a.title, "New enquiry"); equal(a.body.startsWith("Meera, Germany"), true, a.body); equal(/Push|98765|example|private/.test(JSON.stringify(a)), false, "private details"); await q.close(); return a.body;
+    });
+    await check("Staff app", "An unfinished form and the day's follow-ups are announced once", async () => {
+      await db.query("insert into enquiries (reference,submission_id,kind,name,email,phone,consent_text,complete,created_at) values ('SP-E2EPART',uuid(),'general','Left Early','part@example.test','+919800000009','x',false,utc_timestamp()-interval 30 minute)");
+      const lead = `/admin/enquiries/${(await one("select id from enquiries where reference='SP-E2EPART'")).id}`;
+      for (let i = 0; i < 2; i++) equal((await fetch(`${base}/api/cron/outbox`, { headers: { authorization: "Bearer e2e-cron" } })).status, 200, "cron");
+      await until("unfinished alert", () => waiting(lead).length > 0); equal(waiting(lead).length, 1, "alerts"); return equal(waiting(lead)[0].title, "Enquiry started, not finished");
+    });
+    await check("Staff app", "An alert opened while signed out leads to the student after signing in, and never to another website", async () => {
+      const q = await fresh({ extraHTTPHeaders: { "x-forwarded-for": "10.8.8.2" } }); await q.goto(`${base}/admin/enquiries/${eid}`); equal(new URL(q.url()).searchParams.get("next"), `/admin/enquiries/${eid}`);
+      await q.getByLabel("Email").fill("owner@example.test"); await q.getByLabel("Password").fill(newPassword); await q.getByRole("button", { name: "Sign in" }).click(); await q.waitForURL(`**/admin/enquiries/${eid}`);
+      await q.goto(`${base}/admin/login?next=${encodeURIComponent("//evil.example/admin")}`); return equal(q.url(), `${base}/admin`, "outside address");
+    });
+    await check("Staff app", "A phone that no longer exists is forgotten", async () => {
+      pushStatus = 410; await p.goto(`${base}/admin/phone`); await p.getByRole("button", { name: "Send a test" }).click(); await until("device removed", async () => !(await one("select 1 from push_devices"))); pushStatus = 201; return true;
+    });
+    await check("Admin", "Every admin page opens without an error", async () => { for (const x of ["", "/enquiries", "/enquiries?due=1", "/performance", "/calendar", "/subscribers", "/media", "/settings", "/team", "/account", "/phone", "/system", "/content/legal", ...["universities", "programmes", "countries", "courses", "scholarships", "articles", "events", "testimonials", "services", "banners"].flatMap((k) => [`/content/${k}`, `/content/${k}/new`])]) { const r = await p.goto(`${base}/admin${x}`); equal(r!.status(), 200, x); } });
+    await check("Admin", "Admin pages pass automated accessibility checks", async () => { const bad: string[] = []; for (const x of ["", "/enquiries", "/enquiries/new", "/phone", `/enquiries/${(await one("select id from enquiries where kind='staff'")).id}`, "/performance", "/settings", "/team", "/content/universities/new"]) { await p.goto(`${base}/admin${x}`); const r = await new AxeBuilder({ page: p }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze(); bad.push(...r.violations.map((v) => `${x || "/"} ${v.id}: ${v.nodes[0].target}`)); } if (bad.length) throw new Error(bad.join("; ")); });
     await check("Admin", "Signing out ends the session", async () => { const cookies = await p.context().cookies(); await p.goto(`${base}/admin`); await p.getByRole("button", { name: "Sign out" }).last().click(); await p.waitForURL("**/admin/login"); const r = await fetch(`${base}/admin`, { redirect: "manual", headers: { cookie: cookies.map((c) => `${c.name}=${c.value}`).join("; ") } }); return equal(r.status, 307, "old cookie"); });
     await check("Security", "A forgotten password is reset by an email link that works once, and strangers learn nothing", async () => {
       const q = await fresh({ extraHTTPHeaders: { "x-forwarded-for": "10.7.7.8" } }); const chosen = "a fresh staff password";
@@ -290,7 +343,7 @@ try {
 } catch (error) {
   results.push({ group: "Setup", test: "Test run", ok: false, detail: (error as Error).message });
 } finally {
-  await browser?.close(); server.kill(); smtp.close(); await db.end().catch(() => {});
+  await browser?.close(); server.kill(); smtp.close(); pushServer.close(); fs.rmSync(certs, { recursive: true }); await db.end().catch(() => {});
   await new Promise((r) => setTimeout(r, 400));
   await setup.query(`drop database if exists ${name}`); await setup.end();
 }

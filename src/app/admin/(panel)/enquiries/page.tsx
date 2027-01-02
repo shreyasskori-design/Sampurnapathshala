@@ -23,7 +23,9 @@ export default async function Enquiries({ searchParams }: { searchParams: Promis
   return (
     <Page title="Enquiries" intro={`${total} ${total === 1 ? "person" : "people"} in this view`} actions={<><Link href="/admin/enquiries/new" className="btn btn-primary btn-sm">Add a lead</Link><Link href="/admin/enquiries/import" className="btn btn-line btn-sm">Upload a CSV</Link>{can(me.role, "leads.export") && <a href={`/admin/export/enquiries?${query()}`} className="btn btn-line btn-sm">Export this view to CSV</a>}</>}>
       {erased && <p role="status" className="mb-5 rounded-md bg-[#eef6dd] px-4 py-2.5 font-semibold text-leafink">The enquiry has been permanently erased.</p>}
-      <form className="mb-6 grid gap-3 rounded-lg bg-ivory p-4 sm:grid-cols-2 xl:grid-cols-4">
+      {/* On a phone the filters stay folded, so that the students come first. */}
+      <input id="show-filters" type="checkbox" className="peer sr-only md:hidden" /><label htmlFor="show-filters" className="btn btn-line btn-sm mb-5 cursor-pointer peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 md:hidden">Search and filter</label>
+      <form className="mb-6 hidden gap-3 rounded-lg bg-ivory p-4 peer-checked:grid sm:grid-cols-2 md:grid xl:grid-cols-4">
         <input name="q" type="search" defaultValue={f.q} aria-label="Search" placeholder="Name, phone, email, reference" className="field" />
         <select name="status" aria-label="Status" defaultValue={f.status ?? ""} className="field"><option value="">Any status</option>{Object.entries(enquiryStatuses).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
         <select name="kind" aria-label="Type" defaultValue={f.kind ?? ""} className="field"><option value="">Any type</option>{Object.entries(leadKinds).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
@@ -34,14 +36,21 @@ export default async function Enquiries({ searchParams }: { searchParams: Promis
         <div className="flex flex-wrap items-center gap-4"><label className="flex items-center gap-2"><input type="checkbox" name="due" value="1" defaultChecked={!!f.due} className="size-4 accent-blue" />Due now</label>
         <button className="btn btn-primary btn-sm">Filter</button></div>
       </form>
-      <Table head={["Name", "Contact", "Interest", "Wants to start", "Status", "Counsellor", "Follow up", "Received"]} empty="No enquiries match.">
+      <ul className="space-y-3 md:hidden">{rows.map(({ e, owner }) => <li key={e.id} className="rounded-lg border p-4">
+        <div className="flex items-start justify-between gap-3"><Link href={`/admin/enquiries/${e.id}`} className="text-lg font-semibold text-blue">{e.name}</Link><span className="tag shrink-0 bg-sky">{enquiryStatuses[e.status]}</span></div>
+        <p className="mt-1">{[e.destination, e.intake].filter(Boolean).join(", ") || e.subject || "No country chosen yet"}</p>
+        <p className="mt-0.5 text-sm text-slate">{e.followUpOn ? `Follow up ${formatDate(e.followUpOn)}` : "No follow-up date"}, {owner ?? "not assigned"}</p>
+        {!e.complete && <span className="tag mt-2 bg-gold/25">Form not finished</span>}<StartTag advice={startAdvice(e)} />
+        <div className="mt-3 grid grid-cols-2 gap-2"><a href={`tel:${e.phone}`} className="btn btn-primary btn-sm">Call<span className="sr-only"> {e.name}</span></a><a href={`https://wa.me/${(e.whatsapp || e.phone).replace(/\D/g, "")}`} target="_blank" rel="noopener" className="btn btn-line btn-sm">WhatsApp<span className="sr-only"> {e.name}</span></a></div>
+      </li>)}{!rows.length && <li className="rounded-lg border border-dashed p-8 text-center text-slate">No enquiries match.</li>}</ul>
+      <div className="hidden md:block"><Table head={["Name", "Contact", "Interest", "Wants to start", "Status", "Counsellor", "Follow up", "Received"]} empty="No enquiries match.">
         {rows.map(({ e, owner }) => <tr key={e.id} className="hover:bg-ivory">
           <td><Link href={`/admin/enquiries/${e.id}`} className="font-semibold text-blue hover:underline">{e.name}</Link><span className="block text-sm text-slate">{e.reference}</span>{!e.complete && <span className="tag mt-1 bg-gold/25">Form not finished</span>}</td>
           <td><a href={`tel:${e.phone}`} className="whitespace-nowrap hover:underline">{e.phone}</a><span className="block text-sm text-slate">{e.email}</span></td>
           <td>{[e.destination, e.course].filter(Boolean).join(", ") || e.subject || "Not given"}<span className="block text-sm text-slate">{leadKinds[e.kind as keyof typeof leadKinds]}, {channels[e.channel as Channel] ?? e.channel}</span></td>
           <td className="whitespace-nowrap">{e.intake || "Not given"}<StartTag advice={startAdvice(e)} /></td>
           <td>{enquiryStatuses[e.status]}</td><td>{owner ?? "Not assigned"}</td><td className="whitespace-nowrap">{formatDate(e.followUpOn)}</td><td className="whitespace-nowrap">{formatDateTime(e.createdAt)}</td></tr>)}
-      </Table>
+      </Table></div>
       <Pager page={page} pages={pages} href={(p) => `/admin/enquiries?${query({ page: p })}`} />
     </Page>
   );

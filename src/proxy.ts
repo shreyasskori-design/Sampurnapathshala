@@ -13,11 +13,13 @@ export function proxy(request: NextRequest) {
     "font-src 'self'",
     `connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com${dev ? " ws:" : ""}`,
     "frame-src https://www.google.com https://www.youtube-nocookie.com https://challenges.cloudflare.com",
-    "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'",
+    "worker-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'",
     ...(secure ? ["upgrade-insecure-requests"] : []),
   ].join("; ");
   const headers = new Headers(request.headers);
   headers.set("x-nonce", nonce);
+  // Lets the sign-in page send staff on to the page they asked for.
+  headers.set("x-path", request.nextUrl.pathname + request.nextUrl.search);
   headers.set("content-security-policy", csp);
   const response = NextResponse.next({ request: { headers } });
   response.headers.set("Content-Security-Policy", csp);
@@ -28,4 +30,4 @@ export function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: [{ source: "/((?!_next/static|_next/image|brand/|images/|media/|shapes/|world-110m.json|favicon.ico).*)" }] };
+export const config = { matcher: [{ source: "/((?!_next/static|_next/image|brand/|staff/|staff-sw.js|images/|media/|shapes/|world-110m.json|favicon.ico).*)" }] };

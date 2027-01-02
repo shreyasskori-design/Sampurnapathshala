@@ -3,6 +3,7 @@ import { lt } from "drizzle-orm";
 import { db, t } from "@/db";
 import { queueAutomaticEmail } from "@/lib/automation";
 import { processOutbox } from "@/lib/email";
+import { sendDueAlerts } from "@/lib/push";
 
 export const dynamic = "force-dynamic";
 
@@ -14,5 +15,6 @@ export async function GET(request: Request) {
   if (!secret || given.length !== wanted.length || !timingSafeEqual(given, wanted)) return new Response("Unauthorised", { status: 401 });
   await db.delete(t.rateLimits).where(lt(t.rateLimits.resetAt, new Date()));
   await queueAutomaticEmail();
+  await sendDueAlerts();
   return Response.json(await processOutbox(50));
 }

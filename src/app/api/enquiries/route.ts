@@ -5,6 +5,7 @@ import { processOutbox, queueEmail } from "@/lib/email";
 import { enquirySchema, type EnquiryInput } from "@/lib/forms";
 import { channelOf, firstFollowUp } from "@/lib/pipeline";
 import { publicForm } from "@/lib/public-api";
+import { announceLead } from "@/lib/push";
 import { makeReference } from "@/lib/reference";
 import { SITE_URL, consentText, enquiryKinds, formatDate } from "@/lib/site";
 
@@ -60,5 +61,7 @@ export const POST = publicForm("enquiry", enquirySchema, { max: 120, seconds: 90
     return row;
   });
   after(() => processOutbox());
+  // An unfinished form is announced later, by the timer, if the student does not come back to it.
+  if (data.complete) after(() => announceLead({ id: saved.id, ...data }));
   return { ok: true, reference: saved.reference };
 });
